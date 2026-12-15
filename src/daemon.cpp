@@ -1097,12 +1097,12 @@ void MtSyncDaemon::on_job_completed(size_t index, bool success, const std::strin
     if (m_running_job_count < 0) m_running_job_count = 0;
     update_tray_animation();
 
-    // Only update attention state when all jobs are truly done.
-    // Calling set_attention() mid-run emits NewStatus which can cause
-    // some desktop environments (GNOME AppIndicator extension) to reset
-    // and re-cache the icon, breaking the spinner display.
+    // Only update attention state when all jobs are truly done. NeedsAttention
+    // flags a failure; a successful run leaves the tray in its normal state.
+    // (Hosts draw the attention icon while NeedsAttention is set — see
+    // AttentionIconPixmap in tray.cpp.)
     if (m_running_job_count == 0)
-        m_tray->set_attention(success);
+        m_tray->set_attention(!success);
 }
 
 void MtSyncDaemon::update_tray_animation() {

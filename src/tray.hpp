@@ -75,6 +75,9 @@ public:
     GDBusConnection* m_connection = nullptr;
     guint m_sni_reg_id = 0;
     guint m_menu_reg_id = 0;
+    guint m_watcher_watch_id = 0;
+    bool  m_name_owned       = false;  // we own com.mtsync.Daemon
+    bool  m_watcher_present  = false;  // org.kde.StatusNotifierWatcher is on the bus
 };
 
 } // namespace mtsync

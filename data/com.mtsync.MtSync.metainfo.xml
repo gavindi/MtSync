@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.29" date="2026-12-16">
+      <description>
+        <p>The tray icon no longer turns into three dots after a job finishes successfully. It also comes back on its own after GNOME Shell or the AppIndicator extension restarts.</p>
+      </description>
+    </release>
     <release version="0.9.28" date="2026-12-16">
       <description>
         <p>Login no longer stalls when a "Mount at Start-up" remote can't be reached. Mt. Sync now checks that the remote responds before mounting it, and keeps retrying in the background until it does. Mounts whose network drops now fail in seconds instead of hanging.</p>

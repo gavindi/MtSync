@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.29 — Tray Icon Three-Dots Fix
+
+- **Fixed: tray icon turned into three dots ([#24](https://github.com/gavindi/MtSync/issues/24))**: after any sync, copy or move job finished successfully, the tray icon changed to three grey dots and stayed that way until the next job started. Scheduled and watch-triggered jobs finish in the background, so the change looked random. The daemon was marking the tray item "needs attention" after every successful run, but provided no icon for that state. The GNOME AppIndicator extension then fell back to its placeholder, `image-loading-symbolic`. The tray now always provides the Mt. Sync icon for the attention state
+- **Attention means failure**: the tray item is now marked "needs attention" only when a job fails, not when it succeeds. The mark clears when the next job starts
+- **Tray icon returns after a shell restart**: Mt. Sync now watches for the system tray host (`org.kde.StatusNotifierWatcher`) and registers its icon again each time the host appears. If the daemon starts at login before the AppIndicator extension, or the extension or GNOME Shell restarts, the icon now comes back without restarting the daemon
+
 ## 0.9.28 — Startup Mounts Wait for the Network
 
 - **Fixed: login stalled when a mount's remote was unreachable**: with "Start daemon on login" on, the daemon mounted every **Mount at Start-up** job as soon as it started, whether or not the remote could be reached. If the network wasn't up yet or the server was down, the FUSE mount was still created. GNOME (file manager, trash and mount monitors) then queried it, and rclone held each query for minutes while it retried the connection, so the desktop sat waiting before it appeared

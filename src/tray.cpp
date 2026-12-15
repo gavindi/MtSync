@@ -123,15 +123,18 @@ static GVariant* handle_get_prop_sni(GDBusConnection*, const gchar*, const gchar
         return g_variant_new_string("");
     if (g_strcmp0(prop, "AttentionMovieName") == 0)
         return g_variant_new_string("");
-    if (g_strcmp0(prop, "IconPixmap") == 0) {
+    // AttentionIconPixmap must never be empty: while Status is NeedsAttention
+    // the GNOME AppIndicator extension draws only the attention icon, and an
+    // empty one falls back to "image-loading-symbolic" (three dots, #24).
+    if (g_strcmp0(prop, "IconPixmap") == 0 ||
+        g_strcmp0(prop, "AttentionIconPixmap") == 0) {
         if (g_tray && g_tray->is_animating())
             return g_tray->frame_pixmap();
         if (g_tray && g_tray->has_idle_icon())
             return g_tray->get_idle_icon_pixmap();
         return g_variant_new("a(iiay)", nullptr);
     }
-    if (g_strcmp0(prop, "OverlayIconPixmap") == 0 ||
-        g_strcmp0(prop, "AttentionIconPixmap") == 0)
+    if (g_strcmp0(prop, "OverlayIconPixmap") == 0)
         return g_variant_new("a(iiay)", nullptr);
     if (g_strcmp0(prop, "ItemIsMenu") == 0)
         return g_variant_new_boolean(FALSE);
@@ -457,10 +460,7 @@ void on_bus_acquired(GDBusConnection* conn, const gchar*, gpointer data) {
     }
 }
 
-void on_name_acquired(GDBusConnection* conn, const gchar* name, gpointer) {
-    g_debug("Tray: acquired name %s", name);
-
-    // Name is now owned — safe to register with the StatusNotifierWatcher
+void register_with_watcher(GDBusConnection* conn) {
     g_dbus_connection_call(conn,
         SNI_WATCHER_SVC, SNI_WATCHER_OBJ, SNI_WATCHER_IFACE,
         "RegisterStatusNotifierItem",
@@ -482,8 +482,41 @@ void on_name_acquired(GDBusConnection* conn, const gchar* name, gpointer) {
         nullptr);
 }
 
-void on_name_lost(GDBusConnection*, const gchar* name, gpointer) {
+void on_name_acquired(GDBusConnection* conn, const gchar* name, gpointer data) {
+    g_debug("Tray: acquired name %s", name);
+    auto* self = static_cast<mtsync::TrayIcon*>(data);
+    self->m_name_owned = true;
+
+    // Name is now owned — safe to register with the StatusNotifierWatcher.
+    // If no watcher is running yet, on_watcher_appeared registers later.
+    if (self->m_watcher_present)
+        register_with_watcher(conn);
+}
+
+void on_name_lost(GDBusConnection*, const gchar* name, gpointer data) {
+    static_cast<mtsync::TrayIcon*>(data)->m_name_owned = false;
     g_warning("Tray: lost name %s - another instance may be running", name);
+}
+
+// The StatusNotifierWatcher (GNOME's AppIndicator extension, KDE's plasmashell)
+// may start after the daemon at login, or restart with the shell. Its item list
+// does not survive a restart, so register again every time it appears.
+void on_watcher_appeared(GDBusConnection* conn, const gchar*, const gchar* owner, gpointer data) {
+    auto* self = static_cast<mtsync::TrayIcon*>(data);
+    self->m_watcher_present = true;
+    g_debug("Tray: StatusNotifierWatcher appeared (%s)", owner);
+    if (self->m_name_owned)
+        register_with_watcher(conn);
+}
+
+void on_watcher_vanished(GDBusConnection*, const gchar*, gpointer data) {
+    auto* self = static_cast<mtsync::TrayIcon*>(data);
+    if (self->m_watcher_present)
+        g_message("Tray: StatusNotifierWatcher went away; will register again when it returns");
+    else
+        g_message("Tray: no StatusNotifierWatcher yet; the icon appears once one starts "
+                  "(is the AppIndicator/KStatusNotifierItem extension enabled?)");
+    self->m_watcher_present = false;
 }
 
 } // namespace
@@ -505,6 +538,16 @@ TrayIcon::TrayIcon() {
         this,
         nullptr
     );
+
+    m_watcher_watch_id = g_bus_watch_name(
+        G_BUS_TYPE_SESSION,
+        SNI_WATCHER_SVC,
+        G_BUS_NAME_WATCHER_FLAGS_NONE,
+        on_watcher_appeared,
+        on_watcher_vanished,
+        this,
+        nullptr
+    );
 }
 
 TrayIcon::~TrayIcon() {
@@ -514,6 +557,8 @@ TrayIcon::~TrayIcon() {
         g_dbus_connection_unregister_object(m_connection, m_menu_reg_id);
     if (m_sni_reg_id > 0 && m_connection)
         g_dbus_connection_unregister_object(m_connection, m_sni_reg_id);
+    if (m_watcher_watch_id > 0)
+        g_bus_unwatch_name(m_watcher_watch_id);
     if (m_owner_id > 0)
         g_bus_unown_name(m_owner_id);
     if (m_connection)
