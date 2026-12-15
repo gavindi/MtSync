@@ -212,6 +212,7 @@ JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
         else if (state == "FAILED")    lbl->add_css_class("log-failed");
         else if (state == "SKIPPED")   lbl->add_css_class("log-skipped");
         else if (state == "RETRYING")  lbl->add_css_class("log-retrying");
+        else if (state == "DEFERRED")  lbl->add_css_class("log-retrying");
         else if (state == "STOPPED")   lbl->add_css_class("log-stopped");
     });
     auto state_col = Gtk::ColumnViewColumn::create(_("State"), state_factory);

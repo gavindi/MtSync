@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.28 — Startup Mounts Wait for the Network
+
+- **Fixed: login stalled when a mount's remote was unreachable**: with "Start daemon on login" on, the daemon mounted every **Mount at Start-up** job as soon as it started, whether or not the remote could be reached. If the network wasn't up yet or the server was down, the FUSE mount was still created. GNOME (file manager, trash and mount monitors) then queried it, and rclone held each query for minutes while it retried the connection, so the desktop sat waiting before it appeared
+- **Mounts check the remote first**: before mounting, Mt. Sync now lists the remote's top level using short timeouts (10s to connect, one retry). An unreachable remote never gets a mount. A manual **Run** fails within seconds with `FAILED … remote unreachable: <reason>` in the Activity Log
+- **Startup mounts retry in the background**: if a **Mount at Start-up** remote can't be reached when the daemon starts, the Activity Log shows one **DEFERRED** entry. Mt. Sync then retries after 30s, 60s, 120s and 240s, then every 5 minutes, and straight away when the system reports the network has come up. The mount appears once the remote responds. Clicking **Run**, editing the job, or turning off Mount at Start-up replaces the pending retry
+- **Live mounts fail fast when the network drops**: mounts are now created with a 15s connect timeout and 3 low-level retries instead of rclone's 60s × 10, so file access on a mount whose network has gone away returns an error in seconds instead of hanging for up to 10 minutes
+- **No orphaned mounts**: if the mount request to rclone times out, Mt. Sync now asks rclone to unmount, so a mount that completes late isn't left behind untracked. A failed mount is also no longer shown as "Mounted" the next time the window opens
+
 ## 0.9.27 — Google Drive Rate-Limit Hint
 
 - **Hint for Google Drive "Quota exceeded" errors**: Google Drive remotes that use rclone's built-in client ID share one per-minute request quota with every other rclone user. When that quota runs out, Browse and sync fail with `Error 403: Quota exceeded ... project_number:202264815644 ... rateLimitExceeded`. Mt. Sync now recognizes this error and shows a hint above it on the Browse tab: try again later, or create your own client ID and enter it on the remote, then **Authorize** and **Update**. The hint is also added to the job's error log, which opens when you double-click the entry in the Activity Log. The check is in a new `rclone::error_hint()` helper (`src/rclone/error_hints.cpp`), so hints for other errors can be added in one place

@@ -145,7 +145,7 @@ The Add/Edit Job dialog is split into three tabs.
 | **Dry Run** | **On by default.** Simulates the transfer without moving any data — great for checking what would happen. Turn this **off** when you are ready to perform the real transfer |
 | **Bi-directional** | (Sync only) Sync changes in both directions |
 | **Enable Checksum** | Verifies every file's integrity byte-for-byte after transfer. Slower, but catches corruption |
-| **Mount at Start-up** | (Mount only) Automatically re-mount this location each time Mt. Sync's daemon starts |
+| **Mount at Start-up** | (Mount only) Automatically re-mount this location each time Mt. Sync's daemon starts. The remote is mounted only once it responds. If it can't be reached (for example, the network isn't up yet at login), the Activity Log shows **DEFERRED** and Mt. Sync keeps retrying in the background, straight away when the network comes up and otherwise every few minutes |
 | **VFS Cache Mode** | (Mount only) Controls local file caching. `off` = no cache; `minimal` = metadata only; `writes` = cache writes; `full` = full read/write cache (best performance, uses local storage) |
 
 ### Schedule Tab

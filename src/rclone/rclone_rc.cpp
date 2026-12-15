@@ -334,6 +334,15 @@ void RcloneRc::mount_async(const std::string& src, const std::string& mountpoint
                             const std::string& vfs_cache_mode,
                             AsyncCallback<std::monostate> callback) {
     json body = {{"fs", src}, {"mountPoint", mountpoint}};
+    // With rclone's defaults (60s connect timeout x 10 low-level retries) a
+    // mount whose network drops blocks each stat() on it for minutes, stalling
+    // file managers and GNOME's mount monitors. The backend keeps these from
+    // the call's context, so access fails in seconds instead.
+    // Durations go in as nanoseconds: rclone 1.69's _config rejects "15s".
+    body["_config"] = {
+        {"ConnectTimeout", int64_t{15} * 1'000'000'000},
+        {"LowLevelRetries", 3},
+    };
     if (!vfs_cache_mode.empty()) {
         // rclone RC mount/mount accepts vfsOpt.CacheMode as integer:
         // 0=off, 1=minimal, 2=writes, 3=full

@@ -83,6 +83,16 @@ std::string format_duration(double seconds) {
     return std::format("{}h {}m {}s", hrs, rem_mins, secs);
 }
 
+// rclone's stderr can run to many lines; the activity log holds one line per
+// entry, so keep only the last non-empty line (where rclone puts the reason).
+std::string last_line(const std::string& s) {
+    auto end = s.find_last_not_of(" \t\r\n");
+    if (end == std::string::npos) return "";
+    auto start = s.find_last_of('\n', end);
+    start = (start == std::string::npos) ? 0 : start + 1;
+    return s.substr(start, end - start + 1);
+}
+
 static std::string sanitize_filename(const std::string& s) {
     std::string out;
     for (unsigned char c : s)
@@ -180,7 +190,16 @@ MtSyncDaemon::MtSyncDaemon() {
             } else if (msg_type == "update_job") {
                 auto index = payload.value("index", static_cast<size_t>(-1));
                 if (index < m_jobs.size()) {
+                    bool was_deferred = index < m_job_state.size()
+                        && m_job_state[index].retry_count > 0
+                        && m_jobs[index].type == rclone::JobType::Mount;
+                    clear_mount_deferral(index);
                     m_jobs[index] = payload.value("job", rclone::Job{});
+                    // A deferred startup mount keeps waiting for its remote after an
+                    // edit, unless the edit turned mount-at-startup off.
+                    if (was_deferred && m_jobs[index].type == rclone::JobType::Mount
+                        && m_jobs[index].mount_at_startup && !m_jobs[index].active)
+                        schedule_mount_retry(index, 1000);
                     save_jobs();
                     schedule_all_jobs();
                     setup_all_watches();
@@ -226,6 +245,7 @@ MtSyncDaemon::MtSyncDaemon() {
             } else if (msg_type == "stop_job") {
                 auto index = payload.value("index", static_cast<size_t>(-1));
                 if (index < m_jobs.size() && m_jobs[index].type == rclone::JobType::Mount) {
+                    clear_mount_deferral(index);
                     std::string job_uuid = m_jobs[index].id;
                     m_manager.rc().unmount_async(m_jobs[index].destination, [this, index, job_uuid](auto) {
                         if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return;
@@ -315,8 +335,9 @@ MtSyncDaemon::MtSyncDaemon() {
                     m_jobs[i].running = true;
                     m_jobs[i].active = true;
                 } else if (m_jobs[i].mount_at_startup) {
-                    // Not mounted but flagged for auto-mount — start it
-                    on_run_job(i);
+                    // Not mounted but flagged for auto-mount — start it once the
+                    // remote is reachable (see start_mount)
+                    on_run_job(i, "startup");
                 }
             }
 
@@ -330,6 +351,14 @@ MtSyncDaemon::MtSyncDaemon() {
 
     schedule_all_jobs();
     setup_all_watches();
+
+    // Deferred startup mounts retry as soon as the network comes (back) up,
+    // instead of waiting out their backoff timer.
+    m_net_monitor = Gio::NetworkMonitor::get_default();
+    if (m_net_monitor) {
+        m_net_changed_conn = m_net_monitor->signal_network_changed().connect(
+            sigc::mem_fun(*this, &MtSyncDaemon::on_network_changed));
+    }
 
     // Periodically verify mount liveness via rclone RC (every 60s).
     // Detects mounts that silently died (network loss, rclone crash)
@@ -384,6 +413,7 @@ void MtSyncDaemon::stop() {
     }
     m_mount_health_timer.disconnect();
     m_log_prune_timer.disconnect();
+    m_net_changed_conn.disconnect();
     m_job_state.clear();
 
     m_ipc_server.reset();
@@ -553,29 +583,13 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
     m_tray->set_attention(false);
 
     if (job.type == rclone::JobType::Mount) {
-        // Mount jobs are persistent state, not active transfers — don't count them
+        // Mount jobs are persistent state, not active transfers — don't count them.
+        // A manual run replaces any pending deferred startup attempt.
+        clear_mount_deferral(index);
         m_jobs[index].active = true;
         json response_payload = {{"index", index}};
         m_ipc_server->send_to_all(make_response(ipc::ResponseType::JobStarted, response_payload));
-        m_manager.rc().mount_async(job.source, job.destination, job.vfs_cache_mode,
-            [this, index, job_uuid](auto result) {
-                if (index < m_job_state.size()) m_job_state[index].submitting = false;
-                if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return;
-                json response_payload = {{"index", index}};
-                if (result.has_value()) {
-                    response_payload["success"] = true;
-                    m_jobs[index].active = true;
-                    m_ipc_server->send_to_all(make_response(ipc::ResponseType::JobCompleted, response_payload));
-                    activity_log::append_line(std::format("COMPLETED {} [MOUNT] SUCCESS", m_jobs[index].id));
-                } else {
-                    response_payload["success"] = false;
-                    m_jobs[index].active = false;
-                    m_ipc_server->send_to_all(make_response(ipc::ResponseType::JobCompleted, response_payload));
-                    activity_log::append_line(std::format("FAILED    {} [MOUNT] {}",
-                        m_jobs[index].id, result.error()));
-                    g_warning("Mount %zu failed: %s", index, result.error().c_str());
-                }
-            });
+        start_mount(index, trigger == "startup");
         return;
     }
 
@@ -817,6 +831,134 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
             break;
         case rclone::JobType::Mount:
             break; // handled by early-return above
+    }
+}
+
+void MtSyncDaemon::start_mount(size_t index, bool defer_on_unreachable) {
+    if (index >= m_jobs.size()) return;
+    if (index >= m_job_state.size()) m_job_state.resize(index + 1);
+    m_job_state[index].submitting = true;
+    std::string job_uuid = m_jobs[index].id;
+    unsigned gen = m_job_state[index].mount_gen;
+
+    // Probe in a separate rclone process with short timeouts (RcloneCli::lsjson)
+    // so a dead remote fails in seconds and the rcd's Fs cache isn't touched.
+    m_manager.cli().lsjson(m_jobs[index].source,
+        [this, index, job_uuid, gen, defer_on_unreachable](auto probe) {
+            if (!m_running) return;
+            if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return;
+            if (index >= m_job_state.size()) return;
+            if (m_job_state[index].mount_gen != gen) {
+                // Stopped, edited, or re-run while the probe was in flight.
+                m_job_state[index].submitting = false;
+                return;
+            }
+            if (!probe.has_value()) {
+                m_job_state[index].submitting = false;
+                auto reason = last_line(probe.error());
+                if (defer_on_unreachable) defer_mount(index, reason);
+                else on_mount_failed(index, "remote unreachable: " + reason);
+                return;
+            }
+
+            auto& job = m_jobs[index];
+            std::string mount_point = job.destination;
+            m_manager.rc().mount_async(job.source, job.destination, job.vfs_cache_mode,
+                [this, index, job_uuid, mount_point](auto result) {
+                    if (!m_running) return;
+                    if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return;
+                    if (index < m_job_state.size()) m_job_state[index].submitting = false;
+                    if (!result.has_value()) {
+                        // A transport error (e.g. the 20s request timeout) doesn't mean
+                        // rclone gave up: it may still finish the mount. Ask it to
+                        // unmount so no FUSE mount is left behind that nothing tracks.
+                        if (result.error().starts_with("HTTP error:"))
+                            m_manager.rc().unmount_async(mount_point, [](auto) {});
+                        on_mount_failed(index, result.error());
+                        return;
+                    }
+                    clear_mount_deferral(index);
+                    m_jobs[index].active = true;
+                    m_jobs[index].running = true;
+                    save_jobs();
+                    json response_payload = {{"index", index}, {"success", true}};
+                    m_ipc_server->send_to_all(make_response(ipc::ResponseType::JobCompleted, response_payload));
+                    activity_log::append_line(std::format("COMPLETED {} [MOUNT] SUCCESS", m_jobs[index].id));
+                });
+        });
+}
+
+void MtSyncDaemon::on_mount_failed(size_t index, const std::string& error) {
+    if (index >= m_jobs.size()) return;
+    clear_mount_deferral(index);
+    m_jobs[index].active = false;
+    m_jobs[index].running = false;
+    save_jobs();
+    json response_payload = {{"index", index}, {"success", false}};
+    m_ipc_server->send_to_all(make_response(ipc::ResponseType::JobCompleted, response_payload));
+    activity_log::append_line(std::format("FAILED    {} [MOUNT] {}", m_jobs[index].id, error));
+    g_warning("Mount %zu failed: %s", index, error.c_str());
+}
+
+void MtSyncDaemon::defer_mount(size_t index, const std::string& reason) {
+    if (index >= m_jobs.size() || index >= m_job_state.size()) return;
+    auto& state = m_job_state[index];
+    auto& job = m_jobs[index];
+    if (state.retry_count == 0) {
+        // Report once; later attempts retry quietly until the mount succeeds.
+        activity_log::append_line(std::format("DEFERRED  {} [MOUNT] {} unreachable, will retry: {}",
+            job.id, job.source, reason));
+        job.active = false;
+        job.running = false;
+        save_jobs();
+        json response_payload = {{"index", index}, {"success", false}};
+        m_ipc_server->send_to_all(make_response(ipc::ResponseType::JobCompleted, response_payload));
+    }
+    // 30s, 60s, 120s, 240s, then every 5 minutes. A network-changed signal
+    // retries sooner (on_network_changed).
+    int shift = std::min(state.retry_count, 4);
+    unsigned int delay_ms = std::min(30000u << shift, 300000u);
+    state.retry_count++;
+    schedule_mount_retry(index, delay_ms);
+}
+
+void MtSyncDaemon::schedule_mount_retry(size_t index, unsigned int delay_ms) {
+    if (index >= m_jobs.size()) return;
+    if (index >= m_job_state.size()) m_job_state.resize(index + 1);
+    std::string job_uuid = m_jobs[index].id;
+    m_job_state[index].retry_timer.disconnect();
+    m_job_state[index].retry_timer = Glib::signal_timeout().connect(
+        [this, index, job_uuid]() -> bool {
+            if (!m_running) return false;
+            if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return false;
+            auto& job = m_jobs[index];
+            if (job.type != rclone::JobType::Mount || !job.mount_at_startup || job.active)
+                return false;
+            // An abandoned probe may still be finishing (e.g. after an edit):
+            // check again at this timer's interval rather than drop the retry.
+            if (index < m_job_state.size() && m_job_state[index].submitting) return true;
+            start_mount(index, true);
+            return false;
+        }, delay_ms);
+}
+
+void MtSyncDaemon::clear_mount_deferral(size_t index) {
+    if (index >= m_jobs.size() || index >= m_job_state.size()) return;
+    if (m_jobs[index].type != rclone::JobType::Mount) return;
+    m_job_state[index].retry_timer.disconnect();
+    m_job_state[index].retry_count = 0;
+    m_job_state[index].mount_gen++;
+}
+
+void MtSyncDaemon::on_network_changed(bool available) {
+    if (!m_running || !available) return;
+    for (size_t i = 0; i < m_jobs.size() && i < m_job_state.size(); ++i) {
+        if (m_jobs[i].type != rclone::JobType::Mount) continue;
+        if (m_job_state[i].retry_count == 0 || m_jobs[i].active || m_job_state[i].submitting)
+            continue;
+        // Short delay: network-changed fires in bursts while links, DHCP and
+        // DNS settle; each call pushes the retry back, which debounces them.
+        schedule_mount_retry(i, 2000);
     }
 }
 

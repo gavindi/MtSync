@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.28" date="2026-12-16">
+      <description>
+        <p>Login no longer stalls when a "Mount at Start-up" remote can't be reached. Mt. Sync now checks that the remote responds before mounting it, and keeps retrying in the background until it does. Mounts whose network drops now fail in seconds instead of hanging.</p>
+      </description>
+    </release>
     <release version="0.9.27" date="2026-11-05">
       <description>
         <p>Google Drive "Quota exceeded" (rateLimitExceeded) errors now come with a hint: the remote is using rclone's shared built-in client ID. Try again later, or enter your own client ID and secret on the remote, then Authorize and Update. The User Manual explains how.</p>

@@ -29,6 +29,7 @@
 #include <memory>
 #include <nlohmann/json.hpp>
 #include <sigc++/sigc++.h>
+#include <giomm/networkmonitor.h>
 
 namespace fs = std::filesystem;
 namespace rclone = mtsync::rclone;
@@ -49,6 +50,17 @@ private:
     void schedule_all_jobs();
     void schedule_job(size_t index);
     void on_run_job(size_t index, const std::string& trigger = "");
+
+    // Mount jobs: probe the remote, then mount. An unreachable remote never gets
+    // a FUSE mount, since a mount rclone can't serve blocks every stat() on it
+    // (GNOME's file monitors included) for minutes. With defer_on_unreachable,
+    // a failed probe schedules a background retry instead of failing the job.
+    void start_mount(size_t index, bool defer_on_unreachable);
+    void defer_mount(size_t index, const std::string& reason);
+    void schedule_mount_retry(size_t index, unsigned int delay_ms);
+    void clear_mount_deferral(size_t index);
+    void on_mount_failed(size_t index, const std::string& error);
+    void on_network_changed(bool available);
     void on_job_completed(size_t index, bool success, const std::string& error_msg = "",
                            const std::string& output_log = "");
 
@@ -66,7 +78,8 @@ private:
         uint8_t           submitting     = 0; // on_run_job called but RC hasn't returned ID yet
         uint8_t           poll_in_flight = 0; // poll HTTP request pending, skip next tick
         int               poll_failures  = 0; // consecutive failed status polls; job may still be alive on rcd
-        int               retry_count    = 0;
+        int               retry_count    = 0; // transfer retries; for mounts, deferred startup attempts
+        unsigned          mount_gen      = 0; // bumped to abandon an in-flight mount probe
         bool              bisync_force_resync   = false; // consumed once by on_run_job to add resync:true
         bool              bisync_resync_retried = false; // single-shot guard against retry loops
         rclone::SyncStats last_stats;
@@ -90,6 +103,9 @@ private:
 
     sigc::connection m_mount_health_timer;
     sigc::connection m_log_prune_timer;
+
+    Glib::RefPtr<Gio::NetworkMonitor> m_net_monitor;
+    sigc::connection m_net_changed_conn;
 
     void update_tray_animation();
 
