@@ -19,7 +19,11 @@
 #pragma once
 
 #include "settings.hpp"
+#include <adwaita.h>
+#include <functional>
 #include <gtkmm.h>
+#include <string>
+#include <vector>
 
 namespace mtsync {
 
@@ -52,25 +56,38 @@ private:
     // Activity log
     Gtk::Widget* m_log_retention_row     = nullptr;
 
-    // Signal handler IDs for clean disconnect in destructor
-    gulong m_sig_autostart       = 0;
-    gulong m_sig_minimized        = 0;
-    gulong m_sig_tray             = 0;
-    gulong m_sig_bandwidth        = 0;
-    gulong m_sig_checksums        = 0;
-    gulong m_sig_transfers        = 0;
-    gulong m_sig_retries          = 0;
-    gulong m_sig_watch_debounce   = 0;
-    gulong m_sig_watch_max_wait   = 0;
-    gulong m_sig_rclone_path      = 0;
-    gulong m_sig_global_flags     = 0;
-    gulong m_sig_notify_start     = 0;
-    gulong m_sig_notify_completion= 0;
-    gulong m_sig_notify_errors    = 0;
-    gulong m_sig_log_retention    = 0;
+    // An editable text row. Edits are committed on Enter, when focus leaves
+    // the row, or when the page is hidden — not on every keystroke.
+    struct CommitResult {
+        bool        changed = false;  // stored setting differs from before
+        std::string error;            // non-empty: value rejected, nothing saved
+    };
+    struct EntryField {
+        Gtk::Widget* row = nullptr;
+        // Validates the row's trimmed text and, if valid, writes it into m_settings.
+        std::function<CommitResult(const std::string& text)> commit;
+        // The text that represents the currently stored value (used to revert).
+        std::function<std::string()> stored_text;
+    };
+    std::vector<EntryField> m_entries;
+
+    // Objects whose signal handlers point at this view; disconnected in the destructor.
+    std::vector<GObject*> m_signal_sources;
+    sigc::connection      m_unmap_conn;
+    AdwToast*             m_error_toast = nullptr;  // owned ref, or nullptr
+
+    enum class CommitMode { Interactive, Silent };
 
     void setup_ui();
     void save();
+    void add_entry_field(Gtk::Widget* row,
+                         std::function<CommitResult(const std::string&)> commit,
+                         std::function<std::string()> stored_text);
+    EntryField* find_entry_field(GtkWidget* row);
+    // Returns true if the row's value is valid (and saved if it changed).
+    bool commit_entry(EntryField& field, CommitMode mode);
+    void show_error_toast(const std::string& message);
+    void clear_entry_focus();
     static void write_autostart(bool enable);
 };
 

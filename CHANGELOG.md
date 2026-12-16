@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.30 — Settings Fields Save on Enter
+
+- **Fixed: Settings fields stayed highlighted after editing ([#21](https://github.com/gavindi/MtSync/issues/21))**: after typing in a Settings text field, the accent-coloured focus outline stayed after pressing Enter or clicking elsewhere, so it wasn't clear whether the edit was finished or saved. Enter was not handled, and GTK does not move focus when you click blank space, labels or group titles. Pressing **Enter** now saves the value and clears the highlight. Clicking anywhere on the Settings page outside a text field does the same
+- **Text fields save when you finish editing**: Settings text fields saved on every keystroke, so half-typed values were stored (for example `3` on the way to `30`). They now save on Enter, when focus leaves the field (Tab, clicking another control, switching windows), or when you leave the Settings tab. Switches still save as soon as you toggle them
+- **Invalid numbers are reported**: Parallel transfers, Retries on failure, Watch mode debounce, Watch mode max wait and Delete entries older than (days) silently ignored invalid input: `abc` kept the old value while the field still showed `abc`, and `12abc` was saved as `12`. An invalid value now outlines the field in red, shows a toast with the allowed values, and isn't saved. If you leave the Settings tab with an invalid value, the field goes back to the last saved value. Values over 36500 days are now rejected instead of being clamped
+- **Fixed: activity log retention not applied on Enter**: pressing Enter in "Delete entries older than (days)" was meant to prune the activity log immediately, but the handler was connected to a signal that never fired, so pruning waited until you left the Settings tab. Old entries are now pruned as soon as a new value is saved
+- **Translations**: the new error messages are translated in `po/fr.po` and `po/de.po`
+
 ## 0.9.29 — Tray Icon Three-Dots Fix
 
 - **Fixed: tray icon turned into three dots ([#24](https://github.com/gavindi/MtSync/issues/24))**: after any sync, copy or move job finished successfully, the tray icon changed to three grey dots and stayed that way until the next job started. Scheduled and watch-triggered jobs finish in the background, so the change looked random. The daemon was marking the tray item "needs attention" after every successful run, but provided no icon for that state. The GNOME AppIndicator extension then fell back to its placeholder, `image-loading-symbolic`. The tray now always provides the Mt. Sync icon for the attention state

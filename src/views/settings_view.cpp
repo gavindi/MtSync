@@ -21,11 +21,13 @@
 #include "sandbox.hpp"
 #include "widgets/adw_wrapper.hpp"
 #include <adwaita.h>
-#include <algorithm>
+#include <charconv>
 #include <filesystem>
 #include <fstream>
 #include <format>
 #include <glibmm/i18n.h>
+#include <limits>
+#include <optional>
 
 namespace mtsync {
 
@@ -38,21 +40,123 @@ SettingsView::SettingsView(Settings& settings)
 }
 
 SettingsView::~SettingsView() {
-    g_signal_handler_disconnect(m_autostart_row->gobj(),        m_sig_autostart);
-    g_signal_handler_disconnect(m_minimized_row->gobj(),        m_sig_minimized);
-    g_signal_handler_disconnect(m_tray_row->gobj(),             m_sig_tray);
-    g_signal_handler_disconnect(m_bandwidth_row->gobj(),        m_sig_bandwidth);
-    g_signal_handler_disconnect(m_checksums_row->gobj(),        m_sig_checksums);
-    g_signal_handler_disconnect(m_transfers_row->gobj(),        m_sig_transfers);
-    g_signal_handler_disconnect(m_retries_row->gobj(),          m_sig_retries);
-    g_signal_handler_disconnect(m_watch_debounce_row->gobj(),   m_sig_watch_debounce);
-    g_signal_handler_disconnect(m_watch_max_wait_row->gobj(),   m_sig_watch_max_wait);
-    g_signal_handler_disconnect(m_rclone_path_row->gobj(),      m_sig_rclone_path);
-    g_signal_handler_disconnect(m_global_flags_row->gobj(),     m_sig_global_flags);
-    g_signal_handler_disconnect(m_notify_start_row->gobj(),     m_sig_notify_start);
-    g_signal_handler_disconnect(m_notify_completion_row->gobj(),m_sig_notify_completion);
-    g_signal_handler_disconnect(m_notify_errors_row->gobj(),    m_sig_notify_errors);
-    g_signal_handler_disconnect(m_log_retention_row->gobj(),    m_sig_log_retention);
+    // Children are destroyed after this destructor runs, and destroying a
+    // focused entry emits focus-leave; drop every handler that points here first.
+    m_unmap_conn.disconnect();
+    for (auto* obj : m_signal_sources)
+        g_signal_handlers_disconnect_by_data(obj, this);
+    if (m_error_toast)
+        g_object_unref(m_error_toast);
+}
+
+namespace {
+
+std::string trimmed(const std::string& s) {
+    const char* ws = " \t\n\r\f\v";
+    auto first = s.find_first_not_of(ws);
+    if (first == std::string::npos) return {};
+    auto last = s.find_last_not_of(ws);
+    return s.substr(first, last - first + 1);
+}
+
+// Whole-string integer parse: "12abc", "", "1.5" and overflow are rejected.
+std::optional<int> parse_int(const std::string& s) {
+    int v = 0;
+    auto [ptr, ec] = std::from_chars(s.data(), s.data() + s.size(), v);
+    if (ec != std::errc{} || ptr != s.data() + s.size()) return std::nullopt;
+    return v;
+}
+
+} // namespace
+
+void SettingsView::add_entry_field(Gtk::Widget* row,
+                                   std::function<CommitResult(const std::string&)> commit,
+                                   std::function<std::string()> stored_text) {
+    m_entries.push_back({row, std::move(commit), std::move(stored_text)});
+
+    // Enter: commit, and on success drop focus so the edit visibly ends.
+    g_signal_connect(row->gobj(), "entry-activated",
+        G_CALLBACK(+[](AdwEntryRow* r, gpointer data) {
+            auto* self = static_cast<SettingsView*>(data);
+            auto* field = self->find_entry_field(GTK_WIDGET(r));
+            if (field && self->commit_entry(*field, CommitMode::Interactive))
+                self->clear_entry_focus();
+        }), this);
+
+    // Typing only clears a previous error outline; nothing is saved until commit.
+    g_signal_connect(row->gobj(), "changed",
+        G_CALLBACK(+[](GtkEditable* e, gpointer) {
+            gtk_widget_remove_css_class(GTK_WIDGET(e), "error");
+        }), this);
+
+    // Focus left the row (Tab, click elsewhere, window deactivated): commit.
+    auto* focus = gtk_event_controller_focus_new();
+    g_signal_connect(focus, "leave",
+        G_CALLBACK(+[](GtkEventControllerFocus* c, gpointer data) {
+            auto* self = static_cast<SettingsView*>(data);
+            auto* w = gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(c));
+            auto* field = self->find_entry_field(w);
+            if (!field) return;
+            // While the page is being hidden, the unmap handler reverts bad
+            // values silently instead of toasting over another page.
+            self->commit_entry(*field, self->get_mapped() ? CommitMode::Interactive
+                                                          : CommitMode::Silent);
+        }), this);
+    gtk_widget_add_controller(row->gobj(), focus);
+
+    m_signal_sources.push_back(G_OBJECT(row->gobj()));
+    m_signal_sources.push_back(G_OBJECT(focus));
+}
+
+SettingsView::EntryField* SettingsView::find_entry_field(GtkWidget* row) {
+    for (auto& f : m_entries)
+        if (f.row->gobj() == row) return &f;
+    return nullptr;
+}
+
+bool SettingsView::commit_entry(EntryField& field, CommitMode mode) {
+    std::string text = trimmed(adw::entry_row_get_text(field.row));
+    int old_retention = m_settings.activity_log_retention_days;
+
+    CommitResult r = field.commit(text);
+    if (!r.error.empty()) {
+        if (mode == CommitMode::Silent) {
+            // Page is going away: put back the stored value rather than leave
+            // a rejected value on screen that doesn't match what's saved.
+            adw::entry_row_set_text(field.row, field.stored_text().c_str());
+            field.row->remove_css_class("error");
+        } else {
+            field.row->add_css_class("error");
+            show_error_toast(r.error);
+        }
+        return false;
+    }
+
+    field.row->remove_css_class("error");
+    if (r.changed) {
+        save();
+        if (m_settings.activity_log_retention_days != old_retention)
+            activity_log::prune(m_settings.activity_log_retention_days);
+    }
+    return true;
+}
+
+void SettingsView::show_error_toast(const std::string& message) {
+    auto* overlay = gtk_widget_get_ancestor(GTK_WIDGET(gobj()), ADW_TYPE_TOAST_OVERLAY);
+    if (!overlay) return;
+    // One error at a time: replace the previous toast instead of queueing.
+    if (m_error_toast) {
+        adw_toast_dismiss(m_error_toast);
+        g_object_unref(m_error_toast);
+    }
+    m_error_toast = adw_toast_new(message.c_str());
+    g_object_ref(m_error_toast);
+    adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(overlay), m_error_toast);
+}
+
+void SettingsView::clear_entry_focus() {
+    if (auto* root = gtk_widget_get_root(GTK_WIDGET(gobj())))
+        gtk_root_set_focus(root, nullptr);
 }
 
 void SettingsView::save() {
@@ -242,7 +346,7 @@ void SettingsView::setup_ui() {
 
     // ── Signal wiring (after all member pointers are stored) ──────────────────
 
-    m_sig_autostart = g_signal_connect(m_autostart_row->gobj(), "notify::active",
+    g_signal_connect(m_autostart_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
             self->m_settings.start_daemon_on_login =
@@ -251,7 +355,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    m_sig_minimized = g_signal_connect(m_minimized_row->gobj(), "notify::active",
+    g_signal_connect(m_minimized_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
             self->m_settings.start_minimized =
@@ -259,7 +363,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    m_sig_tray = g_signal_connect(m_tray_row->gobj(), "notify::active",
+    g_signal_connect(m_tray_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
             self->m_settings.shutdown_daemon_on_close =
@@ -267,15 +371,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    m_sig_bandwidth = g_signal_connect(m_bandwidth_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            self->m_settings.default_bandwidth =
-                adw::entry_row_get_text(self->m_bandwidth_row);
-            self->save();
-        }), this);
-
-    m_sig_checksums = g_signal_connect(m_checksums_row->gobj(), "notify::active",
+    g_signal_connect(m_checksums_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
             self->m_settings.verify_checksums =
@@ -283,63 +379,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    m_sig_transfers = g_signal_connect(m_transfers_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            try {
-                int v = std::stoi(adw::entry_row_get_text(self->m_transfers_row));
-                if (v > 0) self->m_settings.parallel_transfers = v;
-            } catch (...) {}
-            self->save();
-        }), this);
-
-    m_sig_retries = g_signal_connect(m_retries_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            try {
-                int v = std::stoi(adw::entry_row_get_text(self->m_retries_row));
-                if (v >= 0) self->m_settings.retries = v;
-            } catch (...) {}
-            self->save();
-        }), this);
-
-    m_sig_watch_debounce = g_signal_connect(m_watch_debounce_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            try {
-                int v = std::stoi(adw::entry_row_get_text(self->m_watch_debounce_row));
-                if (v > 0) self->m_settings.watch_debounce_ms = v;
-            } catch (...) {}
-            self->save();
-        }), this);
-
-    m_sig_watch_max_wait = g_signal_connect(m_watch_max_wait_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            try {
-                int v = std::stoi(adw::entry_row_get_text(self->m_watch_max_wait_row));
-                if (v > 0) self->m_settings.watch_max_wait_ms = v;
-            } catch (...) {}
-            self->save();
-        }), this);
-
-    m_sig_rclone_path = g_signal_connect(m_rclone_path_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            self->m_settings.rclone_path =
-                adw::entry_row_get_text(self->m_rclone_path_row);
-            self->save();
-        }), this);
-
-    m_sig_global_flags = g_signal_connect(m_global_flags_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            self->m_settings.global_rclone_flags =
-                adw::entry_row_get_text(self->m_global_flags_row);
-            self->save();
-        }), this);
-
-    m_sig_notify_start = g_signal_connect(m_notify_start_row->gobj(), "notify::active",
+    g_signal_connect(m_notify_start_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
             self->m_settings.notify_on_start =
@@ -347,7 +387,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    m_sig_notify_completion = g_signal_connect(m_notify_completion_row->gobj(), "notify::active",
+    g_signal_connect(m_notify_completion_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
             self->m_settings.notify_on_completion =
@@ -355,7 +395,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    m_sig_notify_errors = g_signal_connect(m_notify_errors_row->gobj(), "notify::active",
+    g_signal_connect(m_notify_errors_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
             self->m_settings.notify_on_errors =
@@ -363,28 +403,95 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    m_sig_log_retention = g_signal_connect(m_log_retention_row->gobj(), "changed",
-        G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            try {
-                int v = std::stoi(adw::entry_row_get_text(self->m_log_retention_row));
-                if (v >= 0) self->m_settings.activity_log_retention_days = std::min(v, 36500);
-            } catch (...) {}
-            self->save();
-        }), this);
+    for (auto* row : {m_autostart_row, m_minimized_row, m_tray_row, m_checksums_row,
+                      m_notify_start_row, m_notify_completion_row, m_notify_errors_row})
+        m_signal_sources.push_back(G_OBJECT(row->gobj()));
 
-    // Only prune once editing is committed: pruning on every keystroke could
-    // delete entries using a half-typed value ("3" on the way to "30").
-    g_signal_connect(m_log_retention_row->gobj(), "apply",
-        G_CALLBACK(+[](AdwEntryRow*, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            activity_log::prune(self->m_settings.activity_log_retention_days);
-        }), this);
+    // ── Text rows: validated, committed on Enter / focus leave / page hide ────
 
-    // Also prune when leaving the Settings page, so a value typed without
-    // pressing Enter still takes effect without waiting for the daily check.
-    signal_unmap().connect([this]() {
-        activity_log::prune(m_settings.activity_log_retention_days);
+    auto free_text = [this](std::string Settings::* member) {
+        return [this, member](const std::string& text) {
+            CommitResult r;
+            r.changed = (m_settings.*member != text);
+            m_settings.*member = text;
+            return r;
+        };
+    };
+    auto stored_string = [this](std::string Settings::* member) {
+        return [this, member]() { return m_settings.*member; };
+    };
+    auto bounded_int = [this](int Settings::* member, int min, int max, const char* error) {
+        return [this, member, min, max, error](const std::string& text) {
+            CommitResult r;
+            auto v = parse_int(text);
+            if (!v || *v < min || *v > max) {
+                r.error = _(error);
+                return r;
+            }
+            r.changed = (m_settings.*member != *v);
+            m_settings.*member = *v;
+            return r;
+        };
+    };
+    auto stored_int = [this](int Settings::* member) {
+        return [this, member]() { return std::format("{}", m_settings.*member); };
+    };
+    constexpr int no_max = std::numeric_limits<int>::max();
+
+    add_entry_field(m_bandwidth_row,
+        free_text(&Settings::default_bandwidth), stored_string(&Settings::default_bandwidth));
+    add_entry_field(m_transfers_row,
+        bounded_int(&Settings::parallel_transfers, 1, no_max,
+            N_("Parallel transfers must be a whole number, 1 or more.")),
+        stored_int(&Settings::parallel_transfers));
+    add_entry_field(m_retries_row,
+        bounded_int(&Settings::retries, 0, no_max,
+            N_("Retries on failure must be a whole number, 0 or more.")),
+        stored_int(&Settings::retries));
+    add_entry_field(m_watch_debounce_row,
+        bounded_int(&Settings::watch_debounce_ms, 1, no_max,
+            N_("Watch mode debounce must be a whole number of milliseconds, 1 or more.")),
+        stored_int(&Settings::watch_debounce_ms));
+    add_entry_field(m_watch_max_wait_row,
+        bounded_int(&Settings::watch_max_wait_ms, 1, no_max,
+            N_("Watch mode max wait must be a whole number of milliseconds, 1 or more.")),
+        stored_int(&Settings::watch_max_wait_ms));
+    add_entry_field(m_log_retention_row,
+        bounded_int(&Settings::activity_log_retention_days, 0, 36500,
+            N_("Days to keep activity log entries must be a whole number from 0 to 36500.")),
+        stored_int(&Settings::activity_log_retention_days));
+    add_entry_field(m_rclone_path_row,
+        free_text(&Settings::rclone_path), stored_string(&Settings::rclone_path));
+    add_entry_field(m_global_flags_row,
+        free_text(&Settings::global_rclone_flags), stored_string(&Settings::global_rclone_flags));
+
+    // Clicking anywhere on the page that isn't a text row ends editing. GTK
+    // doesn't move focus on clicks on blank space, labels or group titles, so
+    // without this the focus outline stays on the last edited row. The gesture
+    // runs in the capture phase and never claims the click, so switches and
+    // other widgets still receive it.
+    auto* click = gtk_gesture_click_new();
+    gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(click), GTK_PHASE_CAPTURE);
+    g_signal_connect(click, "pressed",
+        G_CALLBACK(+[](GtkGestureClick*, int, double x, double y, gpointer data) {
+            auto* self = static_cast<SettingsView*>(data);
+            auto* page = GTK_WIDGET(self->gobj());
+            auto* picked = gtk_widget_pick(page, x, y, GTK_PICK_DEFAULT);
+            if (picked && gtk_widget_get_ancestor(picked, ADW_TYPE_ENTRY_ROW))
+                return;  // clicked into a text row: normal focus handling
+            auto* root = gtk_widget_get_root(page);
+            auto* focus = root ? gtk_root_get_focus(root) : nullptr;
+            if (focus && gtk_widget_get_ancestor(focus, ADW_TYPE_ENTRY_ROW)
+                      && gtk_widget_is_ancestor(focus, page))
+                gtk_root_set_focus(root, nullptr);  // focus-leave commits the row
+        }), this);
+    gtk_widget_add_controller(GTK_WIDGET(gobj()), GTK_EVENT_CONTROLLER(click));
+    m_signal_sources.push_back(G_OBJECT(click));
+
+    // Leaving the page (other tab, window closed) commits whatever was typed.
+    m_unmap_conn = signal_unmap().connect([this]() {
+        for (auto& field : m_entries)
+            commit_entry(field, CommitMode::Silent);
     });
 }
 

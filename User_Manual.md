@@ -277,6 +277,8 @@ Older entries can also be removed automatically — see **Settings → Activity 
 
 Open the **Settings** tab to configure application-wide behaviour.
 
+Switches save as soon as you toggle them. Text fields save when you finish editing: press **Enter**, press **Tab**, click anywhere outside the field, or switch to another tab. The field's highlight disappears once the value is saved. If a number is not valid (for example `abc`, or `0` for Parallel transfers), the field is outlined in red, a message explains the allowed values, and nothing is saved. Correct the value and press **Enter** again. If you leave the Settings tab with an invalid value, the field goes back to the last saved value.
+
 ### Notifications
 
 | Setting | Description |
@@ -312,7 +314,7 @@ These are the defaults applied to all new jobs. Individual jobs can override the
 |---------|-------------|
 | **Delete entries older than (days)** | Automatically delete activity log entries and their linked error log files once they are older than this many days. Enter `0` to keep everything |
 
-Retention is applied when the daemon starts, once a day while it runs, and immediately when you change the value. Deleting log history does not affect your jobs or transferred files.
+Retention is applied when the daemon starts, once a day while it runs, and immediately when you save a new value. Deleting log history does not affect your jobs or transferred files.
 
 ### rclone
 
