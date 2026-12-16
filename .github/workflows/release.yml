@@ -57,16 +57,26 @@ jobs:
           ref: ${{ inputs.tag }}
 
       - name: Install build dependencies
+        # Retried with a fresh index: while Ubuntu publishes a security update,
+        # the index can name a .deb that security.ubuntu.com doesn't serve yet
+        # (404), and a later apt-get update picks up a consistent state.
         run: |
-          apt-get update
-          apt-get install -y \
-            cmake g++ pkg-config \
-            libgtkmm-4.0-dev \
-            libadwaita-1-dev \
-            libsoup-3.0-dev \
-            libcairo2-dev \
-            nlohmann-json3-dev \
-            gettext
+          for attempt in 1 2 3 4; do
+            apt-get update
+            if apt-get install -y \
+                cmake g++ pkg-config \
+                libgtkmm-4.0-dev \
+                libadwaita-1-dev \
+                libsoup-3.0-dev \
+                libcairo2-dev \
+                nlohmann-json3-dev \
+                gettext; then
+              exit 0
+            fi
+            echo "::warning::apt-get install failed (attempt $attempt), retrying in 60s"
+            sleep 60
+          done
+          exit 1
 
       - name: Configure
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
