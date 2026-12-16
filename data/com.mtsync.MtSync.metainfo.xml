@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.32" date="2026-12-17">
+      <description>
+        <p>Google Drive, Amazon S3, Internet Archive, Mail.ru Cloud and Put.io now show their logos in the provider list when adding a remote, and Google Photos, Google Cloud Storage and premiumize.me remotes show theirs in the Remotes and Browse tabs. Akamai NetStorage, iCloud Drive and Cloudinary have new logos, and FTP, SFTP, SMB, WebDAV, HTTP and other non-brand types have their own icons.</p>
+      </description>
+    </release>
     <release version="0.9.31" date="2026-12-17">
       <description>
         <p>The main window now has a single title bar. The tabs and the minimise, maximise and close buttons share one bar that matches the rest of the window, instead of a separate grey strip above it.</p>

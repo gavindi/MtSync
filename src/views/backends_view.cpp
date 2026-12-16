@@ -19,61 +19,18 @@
 #include "views/backends_view.hpp"
 #include "views/backend_edit_view.hpp"
 #include "widgets/adw_wrapper.hpp"
+#include "widgets/provider_icon.hpp"
 #include <glibmm/i18n.h>
 #include <sstream>
 #include <iomanip>
-#include <unordered_map>
 
 namespace mtsync {
 
 namespace {
 
-static const char* remote_type_symbolic(const std::string& type) {
-    if (type == "crypt")   return "channel-secure-symbolic";
-    if (type == "local")   return "drive-harddisk-symbolic";
-    if (type == "alias"   ||
-        type == "union"   ||
-        type == "chunker" ||
-        type == "combine" ||
-        type == "cache"   ||
-        type == "compress") return "folder-symbolic";
-    if (type == "sftp" ||
-        type == "ftp"  ||
-        type == "ftps") return "utilities-terminal-symbolic";
-    if (type == "smb") return "folder-remote-symbolic";
-    return "network-server-symbolic";
-}
-
-static bool resource_exists(const std::string& path) {
-    GBytes* b = g_resources_lookup_data(path.c_str(),
-                    G_RESOURCE_LOOKUP_FLAGS_NONE, nullptr);
-    if (b) { g_bytes_unref(b); return true; }
-    return false;
-}
-
-// Maps rclone type strings to icon resource names where they differ
-static const std::string& icon_name_for_type(const std::string& type) {
-    static const std::unordered_map<std::string, std::string> overrides = {
-        {"googlephotos", "gphotos"},
-    };
-    auto it = overrides.find(type);
-    return it != overrides.end() ? it->second : type;
-}
-
 static Gtk::Image* make_remote_icon(const std::string& type) {
-    bool dark = adw_style_manager_get_dark(adw_style_manager_get_default());
-    std::string base = "/io/github/mtsync/provider-icons/" + icon_name_for_type(type);
-    std::string res;
-    if (dark && resource_exists(base + "-dark.svg"))
-        res = base + "-dark.svg";
-    else if (resource_exists(base + ".svg"))
-        res = base + ".svg";
-
     auto* img = Gtk::make_managed<Gtk::Image>();
-    if (!res.empty())
-        gtk_image_set_from_resource(GTK_IMAGE(img->gobj()), res.c_str());
-    else
-        img->set_from_icon_name(remote_type_symbolic(type));
+    set_provider_icon(img, type);
     img->set_pixel_size(20);
     img->set_valign(Gtk::Align::CENTER);
     return img;

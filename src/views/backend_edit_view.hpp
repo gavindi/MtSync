@@ -36,24 +36,24 @@ public:
     static Glib::RefPtr<ProviderItem> create(int index, const std::string& name,
                                               const std::string& prefix,
                                               const std::string& description,
-                                              const std::string& icon_name);
+                                              const std::string& type);
 
     int get_index() const { return m_index; }
     const std::string& get_name() const { return m_name; }
     const std::string& get_prefix() const { return m_prefix; }
     const std::string& get_description() const { return m_description; }
-    const std::string& get_icon_name() const { return m_icon_name; }
+    const std::string& get_type() const { return m_type; }
 
 protected:
     ProviderItem(int index, const std::string& name, const std::string& prefix,
-                 const std::string& description, const std::string& icon_name);
+                 const std::string& description, const std::string& type);
 
 private:
     int m_index;
     std::string m_name;
     std::string m_prefix;
     std::string m_description;
-    std::string m_icon_name;
+    std::string m_type;
 };
 
 class BackendEditView : public Gtk::Box {

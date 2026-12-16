@@ -17,6 +17,7 @@
  */
 
 #include "widgets/browser_pane.hpp"
+#include "widgets/provider_icon.hpp"
 #include "sandbox.hpp"
 #include "rclone/error_hints.hpp"
 #include <adwaita.h>
@@ -96,26 +97,6 @@ static void apply_unreadable_state(const Glib::RefPtr<Gtk::ListItem>& item, bool
         child->set_tooltip_text(unreadable
             ? _("Can't be read: permission denied or unavailable") : "");
     }
-}
-
-static void set_remote_icon(Gtk::Image* img, const std::string& type) {
-    bool dark = adw_style_manager_get_dark(adw_style_manager_get_default());
-    std::string base = "/io/github/mtsync/provider-icons/" + type;
-    auto try_res = [&](const std::string& path) -> bool {
-        GBytes* b = g_resources_lookup_data(path.c_str(),
-                        G_RESOURCE_LOOKUP_FLAGS_NONE, nullptr);
-        if (b) { g_bytes_unref(b); gtk_image_set_from_resource(GTK_IMAGE(img->gobj()), path.c_str()); return true; }
-        return false;
-    };
-    if (dark && try_res(base + "-dark.svg")) return;
-    if (try_res(base + ".svg")) return;
-    // symbolic fallback
-    if (type == "local")   { img->set_from_icon_name("drive-harddisk-symbolic");   return; }
-    if (type == "crypt")   { img->set_from_icon_name("channel-secure-symbolic");    return; }
-    if (type == "sftp" || type == "ftp" || type == "ftps")
-                           { img->set_from_icon_name("utilities-terminal-symbolic"); return; }
-    if (type == "smb")     { img->set_from_icon_name("folder-remote-symbolic");     return; }
-    img->set_from_icon_name("network-server-symbolic");
 }
 
 static void install_mime_icon_css() {
@@ -286,7 +267,7 @@ void BrowserPane::setup_header() {
             type = m_remotes[pos - 1].type;
         }
         if (lbl) lbl->set_text(Glib::ustring(name));
-        if (img) set_remote_icon(img, type);
+        if (img) set_provider_icon(img, type);
     });
     m_remote_dropdown->set_factory(factory);
     nav_bar->append(*m_remote_dropdown);

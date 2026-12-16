@@ -65,5 +65,11 @@
     <file preprocess="xml-stripblanks">putio-dark.svg</file>
     <file preprocess="xml-stripblanks">premiumize.svg</file>
     <file preprocess="xml-stripblanks">premiumize-dark.svg</file>
+    <file preprocess="xml-stripblanks">netstorage.svg</file>
+    <file preprocess="xml-stripblanks">netstorage-dark.svg</file>
+    <file preprocess="xml-stripblanks">iclouddrive.svg</file>
+    <file preprocess="xml-stripblanks">iclouddrive-dark.svg</file>
+    <file preprocess="xml-stripblanks">cloudinary.svg</file>
+    <file preprocess="xml-stripblanks">cloudinary-dark.svg</file>
   </gresource>
 </gresources>

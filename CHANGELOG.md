@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.32 — Provider Icons Fixed
+
+- **Fixed: missing provider icons ([#25](https://github.com/gavindi/MtSync/issues/25))**: when adding a remote, the provider list showed the generic server icon for **Google Drive**, **Amazon S3**, **Internet Archive**, **Mail.ru Cloud** and **Put.io**, even though Mt. Sync ships logos for them. The list looked for names like "google drive" and "put.io", but rclone calls these providers `drive`, `s3`, `internetarchive`, `mailru` and `putio`. They now show their logos
+- **Fixed: missing icons in the Remotes and Browse tabs**: remotes of type **Google Photos**, **Google Cloud Storage** and **premiumize.me** showed the generic server icon in the Remotes list and the Browse remote dropdown, because rclone stores their type as `google photos`, `google cloud storage` and `premiumizeme`. They now show their logos
+- **One icon lookup**: the provider list, the Remotes list and the Browse dropdown each had their own copy of the icon lookup, with different gaps. They now share one, so a remote has the same icon everywhere, in light and dark mode
+- **New logos**: added Simple Icons logos for **Akamai NetStorage**, **iCloud Drive** and **Cloudinary**, with light and dark variants. iCloud Drive and Cloudinary appear when your rclone version offers them
+- **Icons for non-brand types**: **WebDAV** now uses the remote-folder icon (like SMB), **HTTP** a web icon, **Compress** a package icon, **Hasher** the lock icon (like Crypt), and **Chunker**, **Combine**, **Union**, **Alias** and **Cache** a folder icon, instead of the generic server icon. FTP, SFTP, SMB and Local are unchanged. Providers that have no logo in Simple Icons (such as 1Fichier, HiDrive, PikPak and SugarSync) still use the generic server icon
+
 ## 0.9.31 — Single Title Bar
 
 - **Fixed: separate grey title bar ([#26](https://github.com/gavindi/MtSync/issues/26))**: the main window had two bars stacked at the top: GTK's default title bar showing "Mt. Sync" and the minimise, maximise and close buttons, and below it the app's header bar with the Browse, Jobs, Remotes, Settings and About tabs. The two bars were drawn in different shades, so the top one looked like a separate strip. They are now one bar: the tabs sit in the centre and the window buttons sit at the edge, following the desktop's button layout setting. The bar matches the rest of the window. The window title no longer appears in the bar, but the taskbar, Alt+Tab and the window list still show "Mt. Sync"

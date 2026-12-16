@@ -5,6 +5,9 @@ on:
     branches:
       - build
 
+# Container images are the official Docker Hub library images, pulled from
+# AWS's mirror (public.ecr.aws/docker/library) because Docker Hub sometimes
+# refuses anonymous pulls from GitHub runner IPs ("toomanyrequests").
 jobs:
   # ── DEB ────────────────────────────────────────────────────────────────────
   build-deb:
@@ -14,7 +17,7 @@ jobs:
       matrix:
         ubuntu: ['24.04', '25.10', '26.04']
     container:
-      image: ubuntu:${{ matrix.ubuntu }}
+      image: public.ecr.aws/docker/library/ubuntu:${{ matrix.ubuntu }}
     steps:
       - uses: actions/checkout@v4
 
@@ -51,7 +54,7 @@ jobs:
     name: Build RPM
     runs-on: ubuntu-24.04
     container:
-      image: fedora:41
+      image: public.ecr.aws/docker/library/fedora:41
     steps:
       - uses: actions/checkout@v4
 
@@ -91,7 +94,7 @@ jobs:
     name: Build AppImage
     runs-on: ubuntu-latest
     container:
-      image: ubuntu:22.04
+      image: public.ecr.aws/docker/library/ubuntu:22.04
     steps:
       - uses: actions/checkout@v4
 
@@ -140,11 +143,11 @@ jobs:
               -e DEBIAN_FRONTEND=noninteractive "$1" bash -ec "$2 && ./mtsync_*.AppImage --help"
             echo "::endgroup::"
           }
-          run ubuntu:22.04  "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run debian:12     "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run ubuntu:24.04  "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run debian:13     "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run fedora:latest "dnf install -y -q $RPM_LIBS"
+          run public.ecr.aws/docker/library/ubuntu:22.04 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run public.ecr.aws/docker/library/debian:12 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run public.ecr.aws/docker/library/ubuntu:24.04 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run public.ecr.aws/docker/library/debian:13 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run public.ecr.aws/docker/library/fedora:latest "dnf install -y -q $RPM_LIBS"
 
       # Reproduce the AppImage catalog's launch test: run under firejail
       # --appimage on a bare X server and expect a window within 30 s. The
