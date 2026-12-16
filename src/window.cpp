@@ -71,10 +71,15 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     adw_view_stack_page_set_icon_name(page5, "help-about-symbolic");
 
     auto* switcher = adw::view_switcher(m_view_stack);
+    // The header bar carries the window buttons and is the window's only
+    // title bar. An invisible titlebar widget stops GTK drawing its default
+    // one above it (the same thing AdwApplicationWindow does internally).
     auto* header = adw::header_bar();
-    adw::header_bar_set_show_start_title_buttons(header, false);
-    adw::header_bar_set_show_end_title_buttons(header, false);
     adw::header_bar_set_title_widget(header, switcher);
+
+    auto* no_titlebar = Gtk::make_managed<Gtk::Box>();
+    no_titlebar->set_visible(false);
+    set_titlebar(*no_titlebar);
 
     // Toast overlay wraps the view stack
     m_toast_overlay = adw::toast_overlay();

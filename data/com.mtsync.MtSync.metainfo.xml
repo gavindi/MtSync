@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.31" date="2026-12-17">
+      <description>
+        <p>The main window now has a single title bar. The tabs and the minimise, maximise and close buttons share one bar that matches the rest of the window, instead of a separate grey strip above it.</p>
+      </description>
+    </release>
     <release version="0.9.30" date="2026-12-16">
       <description>
         <p>Settings text fields now save when you press Enter or click outside the field, and the highlight goes away once the value is saved. Invalid numbers are outlined in red with a message explaining the allowed values, instead of being silently ignored.</p>

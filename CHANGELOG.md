@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.31 — Single Title Bar
+
+- **Fixed: separate grey title bar ([#26](https://github.com/gavindi/MtSync/issues/26))**: the main window had two bars stacked at the top: GTK's default title bar showing "Mt. Sync" and the minimise, maximise and close buttons, and below it the app's header bar with the Browse, Jobs, Remotes, Settings and About tabs. The two bars were drawn in different shades, so the top one looked like a separate strip. They are now one bar: the tabs sit in the centre and the window buttons sit at the edge, following the desktop's button layout setting. The bar matches the rest of the window. The window title no longer appears in the bar, but the taskbar, Alt+Tab and the window list still show "Mt. Sync"
+
 ## 0.9.30 — Settings Fields Save on Enter
 
 - **Fixed: Settings fields stayed highlighted after editing ([#21](https://github.com/gavindi/MtSync/issues/21))**: after typing in a Settings text field, the accent-coloured focus outline stayed after pressing Enter or clicking elsewhere, so it wasn't clear whether the edit was finished or saved. Enter was not handled, and GTK does not move focus when you click blank space, labels or group titles. Pressing **Enter** now saves the value and clears the highlight. Clicking anywhere on the Settings page outside a text field does the same
