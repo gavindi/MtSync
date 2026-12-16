@@ -227,7 +227,10 @@ jobs:
         with:
           bundle: mtsync_${{ inputs.tag }}_x86_64.flatpak
           manifest-path: packaging/com.mtsync.MtSync.yml
-          cache-key: flatpak-builder-${{ github.sha }}
+          # Keyed on the manifest, not the commit: later runs reuse downloaded
+          # sources and built dependencies, so a brief outage at an upstream
+          # host (e.g. cairographics.org) doesn't fail the build.
+          cache-key: flatpak-builder-${{ hashFiles('packaging/com.mtsync.MtSync.yml') }}
           upload-artifact: false
 
       - uses: actions/upload-artifact@v4
