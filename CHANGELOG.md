@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Release Build Retries
+## 0.9.33 — Release Build Retries
 
 - **Release builds retry package downloads**: the Ubuntu 24.04 deb build failed because security.ubuntu.com returned 404 for Python 3.12 packages (`3.12.3-1ubuntu0.19`) named in the package index it had just fetched. This happens for a short time while Ubuntu publishes a security update. The deb jobs in `release.yml` now retry installing build dependencies up to four times, refreshing the package index and waiting 60 seconds between attempts. No change to the app
 

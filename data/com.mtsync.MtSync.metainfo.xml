@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.33" date="2026-12-17">
+      <description>
+        <p>Packaging-only release: the release builds now retry downloading their build dependencies when an Ubuntu package server briefly returns an error. The app itself is unchanged from 0.9.32.</p>
+      </description>
+    </release>
     <release version="0.9.32" date="2026-12-17">
       <description>
         <p>Google Drive, Amazon S3, Internet Archive, Mail.ru Cloud and Put.io now show their logos in the provider list when adding a remote, and Google Photos, Google Cloud Storage and premiumize.me remotes show theirs in the Remotes and Browse tabs. Akamai NetStorage, iCloud Drive and Cloudinary have new logos, and FTP, SFTP, SMB, WebDAV, HTTP and other non-brand types have their own icons.</p>
