@@ -21,6 +21,7 @@
 #include "views/log_view_dialog.hpp"
 #include "log/activity_log.hpp"
 #include "rclone/cron_utils.hpp"
+#include "rclone/rclone_manager.hpp"
 #include "widgets/adw_wrapper.hpp"
 #include <glibmm/i18n.h>
 #include <nlohmann/json.hpp>
@@ -28,6 +29,7 @@
 #include <fstream>
 #include <sstream>
 #include <deque>
+#include <algorithm>
 #include <format>
 #include <regex>
 #include <string_view>
@@ -112,7 +114,28 @@ JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
     add_btn->add_css_class("circular");
     add_btn->set_tooltip_text(_("Add a new sync, copy, move, or mount job"));
     add_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobView::show_add_dialog));
-    adw::preferences_group_set_header_suffix(header_group, add_btn);
+
+    m_job_actions = Gio::SimpleActionGroup::create();
+    m_job_actions->add_action("import", sigc::mem_fun(*this, &JobView::on_import_jobs));
+    m_job_actions->add_action("export", sigc::mem_fun(*this, &JobView::on_export_jobs));
+    insert_action_group("jobs", m_job_actions);
+
+    auto menu = Gio::Menu::create();
+    menu->append(_("Import Jobs…"), "jobs.import");
+    menu->append(_("Export Jobs…"), "jobs.export");
+    auto* menu_btn = Gtk::make_managed<Gtk::MenuButton>();
+    menu_btn->set_icon_name("view-more-symbolic");
+    menu_btn->add_css_class("flat");
+    menu_btn->add_css_class("circular");
+    menu_btn->set_valign(Gtk::Align::CENTER);
+    menu_btn->set_tooltip_text(_("Import jobs from a file, or export jobs to one"));
+    menu_btn->set_menu_model(menu);
+
+    add_btn->set_valign(Gtk::Align::CENTER);
+    auto* header_btns = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 6);
+    header_btns->append(*add_btn);
+    header_btns->append(*menu_btn);
+    adw::preferences_group_set_header_suffix(header_group, header_btns);
     groups_box->append(*header_group);
 
     m_group_sync  = adw::preferences_group();
@@ -1083,6 +1106,420 @@ void JobView::on_daemon_message(const nlohmann::json& msg) {
             refresh_log();
         }
     }
+}
+
+// ── Import and export ──────────────────────────────────────────────────────
+
+namespace {
+
+// Fill the "%d" in a message already chosen with ngettext().
+std::string format_count(const char* format, int n) {
+    auto* text = g_strdup_printf(format, n);
+    std::string out = text;
+    g_free(text);
+    return out;
+}
+
+const char* type_name(rclone::JobType t) {
+    switch (t) {
+        case rclone::JobType::Sync:  return _("Sync");
+        case rclone::JobType::Copy:  return _("Copy");
+        case rclone::JobType::Move:  return _("Move");
+        case rclone::JobType::Mount: return _("Mount");
+    }
+    return "";
+}
+
+Glib::RefPtr<Gio::ListStore<Gtk::FileFilter>> json_filters() {
+    auto json_filter = Gtk::FileFilter::create();
+    json_filter->set_name(_("Mt. Sync jobs (JSON)"));
+    json_filter->add_suffix("json");
+    json_filter->add_mime_type("application/json");
+    auto all_filter = Gtk::FileFilter::create();
+    all_filter->set_name(_("All files"));
+    all_filter->add_pattern("*");
+    auto filters = Gio::ListStore<Gtk::FileFilter>::create();
+    filters->append(json_filter);
+    filters->append(all_filter);
+    return filters;
+}
+
+// Largest import file accepted; a jobs file is a few kilobytes.
+constexpr gsize kMaxImportBytes = 16 * 1024 * 1024;
+
+} // namespace
+
+void JobView::show_toast(const std::string& message) {
+    auto* overlay = gtk_widget_get_ancestor(GTK_WIDGET(gobj()), ADW_TYPE_TOAST_OVERLAY);
+    if (!overlay) return;
+    adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(overlay), adw_toast_new(message.c_str()));
+}
+
+void JobView::show_alert(const std::string& heading, const std::string& body) {
+    auto* dlg = ADW_ALERT_DIALOG(adw_alert_dialog_new(heading.c_str(), body.c_str()));
+    adw_alert_dialog_add_response(dlg, "close", _("Close"));
+    adw_alert_dialog_set_default_response(dlg, "close");
+    adw_alert_dialog_set_close_response(dlg, "close");
+    if (auto* root = get_root())
+        adw_dialog_present(ADW_DIALOG(dlg), GTK_WIDGET(root->gobj()));
+}
+
+void JobView::on_export_jobs() {
+    if (m_jobs.empty()) {
+        show_toast(_("There are no jobs to export"));
+        return;
+    }
+
+    // The dialog works on a snapshot, so jobs changing while it is open
+    // can't shift which job a checkbox stands for.
+    struct ExportPick {
+        JobView* view;
+        std::vector<rclone::Job> jobs;
+        std::vector<GtkCheckButton*> checks;
+    };
+    auto* pick = new ExportPick{this, m_jobs, {}};
+
+    auto* dlg = ADW_ALERT_DIALOG(adw_alert_dialog_new(
+        _("Export Jobs"),
+        _("Choose the jobs to save to a file. The file holds each job's settings and the names of the remotes it uses, not the remotes' passwords or tokens.")));
+    adw_alert_dialog_add_response(dlg, "cancel", _("Cancel"));
+    adw_alert_dialog_add_response(dlg, "export", _("Export…"));
+    adw_alert_dialog_set_response_appearance(dlg, "export", ADW_RESPONSE_SUGGESTED);
+    adw_alert_dialog_set_default_response(dlg, "export");
+    adw_alert_dialog_set_close_response(dlg, "cancel");
+
+    auto* list = Gtk::make_managed<Gtk::ListBox>();
+    list->set_selection_mode(Gtk::SelectionMode::NONE);
+    list->add_css_class("boxed-list");
+
+    auto update_enabled = [pick, dlg]() {
+        bool any = false;
+        for (auto* c : pick->checks)
+            any = any || gtk_check_button_get_active(c);
+        adw_alert_dialog_set_response_enabled(dlg, "export", any);
+    };
+
+    for (const auto& job : pick->jobs) {
+        auto* row = adw_action_row_new();
+        adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row), job_display_name(job).c_str());
+        adw_preferences_row_set_use_markup(ADW_PREFERENCES_ROW(row), FALSE);
+        auto subtitle = std::string(type_name(job.type)) + " · " + job.source + " → " + job.destination;
+        adw_action_row_set_subtitle(ADW_ACTION_ROW(row), subtitle.c_str());
+        adw_action_row_set_subtitle_lines(ADW_ACTION_ROW(row), 1);
+
+        auto* check = gtk_check_button_new();
+        gtk_check_button_set_active(GTK_CHECK_BUTTON(check), TRUE);
+        gtk_widget_set_valign(check, GTK_ALIGN_CENTER);
+        adw_action_row_add_prefix(ADW_ACTION_ROW(row), check);
+        adw_action_row_set_activatable_widget(ADW_ACTION_ROW(row), check);
+        pick->checks.push_back(GTK_CHECK_BUTTON(check));
+
+        auto* cb = new std::function<void()>(update_enabled);
+        g_signal_connect_data(check, "toggled",
+            G_CALLBACK(+[](GtkCheckButton*, gpointer data) {
+                (*static_cast<std::function<void()>*>(data))();
+            }),
+            cb,
+            +[](gpointer data, GClosure*) { delete static_cast<std::function<void()>*>(data); },
+            GConnectFlags(0));
+
+        gtk_list_box_append(GTK_LIST_BOX(list->gobj()), row);
+    }
+
+    auto* scroll = Gtk::make_managed<Gtk::ScrolledWindow>();
+    scroll->set_policy(Gtk::PolicyType::NEVER, Gtk::PolicyType::AUTOMATIC);
+    scroll->set_propagate_natural_height(true);
+    scroll->set_max_content_height(360);
+    scroll->set_child(*list);
+    adw_alert_dialog_set_extra_child(dlg, GTK_WIDGET(scroll->gobj()));
+
+    g_signal_connect_data(dlg, "response",
+        G_CALLBACK(+[](AdwAlertDialog*, const char* response, gpointer data) {
+            auto* pick = static_cast<ExportPick*>(data);
+            if (std::string_view(response) != "export") return;
+            std::vector<rclone::Job> chosen;
+            for (size_t i = 0; i < pick->checks.size() && i < pick->jobs.size(); ++i)
+                if (gtk_check_button_get_active(pick->checks[i]))
+                    chosen.push_back(pick->jobs[i]);
+            if (!chosen.empty())
+                pick->view->write_export(std::move(chosen));
+        }),
+        pick,
+        +[](gpointer data, GClosure*) { delete static_cast<ExportPick*>(data); },
+        GConnectFlags(0));
+
+    if (auto* root = get_root())
+        adw_dialog_present(ADW_DIALOG(dlg), GTK_WIDGET(root->gobj()));
+}
+
+void JobView::write_export(std::vector<rclone::Job> jobs) {
+    auto file_dialog = Gtk::FileDialog::create();
+    file_dialog->set_title(_("Export Jobs"));
+    file_dialog->set_initial_name("mtsync-jobs.json");
+    file_dialog->set_filters(json_filters());
+    file_dialog->set_modal(true);
+
+    auto* parent = dynamic_cast<Gtk::Window*>(get_root());
+    auto on_chosen = [this, file_dialog, chosen = std::move(jobs)](
+            const Glib::RefPtr<Gio::AsyncResult>& result) {
+        Glib::RefPtr<Gio::File> file;
+        try {
+            file = file_dialog->save_finish(result);
+        } catch (const Gtk::DialogError&) {
+            return; // cancelled
+        } catch (const Glib::Error& e) {
+            show_alert(_("Could Not Export Jobs"), e.what());
+            return;
+        }
+        if (!file) return;
+
+        auto now = Glib::DateTime::create_now_local().format_iso8601();
+        auto text = jobs::export_jobs(chosen, MTSYNC_VERSION, now).dump(2) + "\n";
+        try {
+            std::string new_etag;
+            file->replace_contents(text, "", new_etag);
+        } catch (const Glib::Error& e) {
+            show_alert(_("Could Not Export Jobs"), e.what());
+            return;
+        }
+        int n = static_cast<int>(chosen.size());
+        show_toast(format_count(ngettext("Exported %d job", "Exported %d jobs", static_cast<unsigned long>(n)), n));
+    };
+    if (parent)
+        file_dialog->save(*parent, on_chosen);
+    else
+        file_dialog->save(on_chosen);
+}
+
+void JobView::on_import_jobs() {
+    auto file_dialog = Gtk::FileDialog::create();
+    file_dialog->set_title(_("Import Jobs"));
+    file_dialog->set_filters(json_filters());
+    file_dialog->set_modal(true);
+
+    auto* parent = dynamic_cast<Gtk::Window*>(get_root());
+    auto on_chosen = [this, file_dialog](const Glib::RefPtr<Gio::AsyncResult>& result) {
+        Glib::RefPtr<Gio::File> file;
+        try {
+            file = file_dialog->open_finish(result);
+        } catch (const Gtk::DialogError&) {
+            return; // cancelled
+        } catch (const Glib::Error& e) {
+            show_alert(_("Could Not Import Jobs"), e.what());
+            return;
+        }
+        if (!file) return;
+
+        file->load_contents_async([this, file](const Glib::RefPtr<Gio::AsyncResult>& res) {
+            char* contents = nullptr;
+            gsize length = 0;
+            try {
+                file->load_contents_finish(res, contents, length);
+            } catch (const Glib::Error& e) {
+                show_alert(_("Could Not Import Jobs"), e.what());
+                return;
+            }
+            std::string text;
+            if (contents && length <= kMaxImportBytes)
+                text.assign(contents, length);
+            g_free(contents);
+            if (length > kMaxImportBytes) {
+                show_alert(_("Could Not Import Jobs"),
+                           _("The file is too large to be a Mt. Sync jobs file."));
+                return;
+            }
+
+            auto parsed = jobs::parse_import(text);
+            if (!parsed) {
+                show_alert(_("Could Not Import Jobs"), parsed.error());
+                return;
+            }
+            apply_import(std::move(parsed.value()));
+        });
+    };
+    if (parent)
+        file_dialog->open(*parent, on_chosen);
+    else
+        file_dialog->open(on_chosen);
+}
+
+void JobView::apply_import(jobs::ImportResult result) {
+    std::vector<rclone::Job> fresh, conflicts;
+    for (auto& job : result.jobs) {
+        bool exists = std::any_of(m_jobs.begin(), m_jobs.end(),
+            [&](const rclone::Job& j) { return j.id == job.id; });
+        (exists ? conflicts : fresh).push_back(std::move(job));
+    }
+
+    if (conflicts.empty()) {
+        finish_import(std::move(fresh), {}, ConflictChoice::Skip, result.invalid);
+        return;
+    }
+
+    std::string names;
+    for (const auto& job : conflicts)
+        names += "\n• " + job_display_name(job);
+
+    int n = static_cast<int>(conflicts.size());
+    auto heading = format_count(ngettext("%d Job Already Exists", "%d Jobs Already Exist", static_cast<unsigned long>(n)), n);
+    auto body = std::string(ngettext(
+        "This job in the file is already in your job list:",
+        "These jobs in the file are already in your job list:",
+        static_cast<unsigned long>(n))) + names;
+    body += "\n\n";
+    body += _("Skip keeps your jobs as they are. Import as Copies adds the file's versions as new jobs. Replace overwrites your jobs with the file's versions.");
+
+    auto* dlg = ADW_ALERT_DIALOG(adw_alert_dialog_new(heading.c_str(), body.c_str()));
+    adw_alert_dialog_add_response(dlg, "cancel",  _("Cancel"));
+    adw_alert_dialog_add_response(dlg, "skip",    _("Skip"));
+    adw_alert_dialog_add_response(dlg, "copies",  _("Import as Copies"));
+    adw_alert_dialog_add_response(dlg, "replace", _("Replace"));
+    adw_alert_dialog_set_response_appearance(dlg, "replace", ADW_RESPONSE_DESTRUCTIVE);
+    adw_alert_dialog_set_default_response(dlg, "skip");
+    adw_alert_dialog_set_close_response(dlg, "cancel");
+
+    struct Pending {
+        JobView* view;
+        std::vector<rclone::Job> fresh;
+        std::vector<rclone::Job> conflicts;
+        int invalid;
+    };
+    auto* pending = new Pending{this, std::move(fresh), std::move(conflicts), result.invalid};
+
+    g_signal_connect_data(dlg, "response",
+        G_CALLBACK(+[](AdwAlertDialog*, const char* response, gpointer data) {
+            auto* p = static_cast<Pending*>(data);
+            std::string_view r(response);
+            ConflictChoice choice;
+            if      (r == "skip")    choice = ConflictChoice::Skip;
+            else if (r == "copies")  choice = ConflictChoice::Copies;
+            else if (r == "replace") choice = ConflictChoice::Replace;
+            else return; // cancelled: import nothing
+            p->view->finish_import(std::move(p->fresh), std::move(p->conflicts), choice, p->invalid);
+        }),
+        pending,
+        +[](gpointer data, GClosure*) { delete static_cast<Pending*>(data); },
+        GConnectFlags(0));
+
+    if (auto* root = get_root())
+        adw_dialog_present(ADW_DIALOG(dlg), GTK_WIDGET(root->gobj()));
+}
+
+void JobView::finish_import(std::vector<rclone::Job> fresh, std::vector<rclone::Job> conflicts,
+                            ConflictChoice choice, int invalid) {
+    int skipped = 0, replaced = 0;
+    std::vector<rclone::Job> imported; // every job that ends up in the list, for the remote check
+
+    if (choice == ConflictChoice::Skip) {
+        skipped = static_cast<int>(conflicts.size());
+    } else if (choice == ConflictChoice::Copies) {
+        for (auto& job : conflicts) {
+            job.id = jobs::generate_uuid();
+            fresh.push_back(std::move(job));
+        }
+    } else {
+        for (auto& job : conflicts) {
+            // Look the job up again: the list may have changed while the dialog was open.
+            auto it = std::find_if(m_jobs.begin(), m_jobs.end(),
+                [&](const rclone::Job& j) { return j.id == job.id; });
+            if (it == m_jobs.end()) {
+                fresh.push_back(std::move(job));
+                continue;
+            }
+            // Keep this computer's run state for the job (a mount stays shown as mounted).
+            job.active      = it->active;
+            job.running     = it->running;
+            job.last_start  = it->last_start;
+            job.last_run    = it->last_run;
+            job.last_status = it->last_status;
+            auto index = static_cast<size_t>(it - m_jobs.begin());
+            *it = job;
+            imported.push_back(job);
+            ++replaced;
+            if (m_daemon_proxy && m_daemon_proxy->is_connected())
+                m_daemon_proxy->update_job(index, m_jobs[index], [](auto) {});
+        }
+        if (replaced > 0) {
+            save_jobs();
+            rebuild_ui();
+        }
+    }
+
+    int added = static_cast<int>(fresh.size());
+    for (auto& job : fresh) {
+        imported.push_back(job);
+        add_job_no_run(std::move(job)); // never runs it: imported jobs wait for review
+    }
+
+    if (added == 0 && replaced == 0) {
+        show_import_summary(added, replaced, skipped, invalid, {});
+        return;
+    }
+
+    std::vector<std::string> used;
+    for (const auto& job : imported)
+        for (auto& name : jobs::remotes_used(job))
+            if (std::find(used.begin(), used.end(), name) == used.end())
+                used.push_back(std::move(name));
+
+    if (used.empty()) {
+        show_import_summary(added, replaced, skipped, invalid, {});
+        return;
+    }
+
+    m_manager.cli().list_remotes(
+        [this, added, replaced, skipped, invalid, used = std::move(used)](auto remotes) {
+            std::vector<std::string> missing;
+            if (remotes.has_value()) {
+                for (const auto& name : used) {
+                    bool found = std::any_of(remotes->begin(), remotes->end(),
+                        [&](const rclone::RemoteInfo& r) { return r.name == name; });
+                    if (!found) missing.push_back(name);
+                }
+            }
+            show_import_summary(added, replaced, skipped, invalid, std::move(missing));
+        });
+}
+
+void JobView::show_import_summary(int added, int replaced, int skipped, int invalid,
+                                  std::vector<std::string> missing_remotes) {
+    std::string body;
+    auto add_line = [&body](const std::string& line) {
+        if (!body.empty()) body += "\n";
+        body += line;
+    };
+
+    if (added > 0)
+        add_line(format_count(ngettext("%d job was added.", "%d jobs were added.", static_cast<unsigned long>(added)), added));
+    if (replaced > 0)
+        add_line(format_count(ngettext("%d job was replaced.", "%d jobs were replaced.", static_cast<unsigned long>(replaced)), replaced));
+    if (skipped > 0)
+        add_line(format_count(ngettext("%d job that already exists was skipped.", "%d jobs that already exist were skipped.", static_cast<unsigned long>(skipped)), skipped));
+    if (invalid > 0)
+        add_line(format_count(ngettext("%d entry in the file was not a valid job and was left out.", "%d entries in the file were not valid jobs and were left out.", static_cast<unsigned long>(invalid)), invalid));
+
+    if (added + replaced > 0) {
+        body += "\n\n";
+        body += _("Schedules, watch mode and mount at start-up are turned off on imported jobs, so nothing runs until you check them. Edit a job to turn them back on.");
+    }
+
+    if (!missing_remotes.empty()) {
+        std::string names;
+        for (const auto& name : missing_remotes) {
+            if (!names.empty()) names += ", ";
+            names += name;
+        }
+        body += "\n\n";
+        auto* text = g_strdup_printf(
+            ngettext("This remote is not set up on this computer: %s. Add it in the Remotes tab before running the jobs that use it.",
+                     "These remotes are not set up on this computer: %s. Add them in the Remotes tab before running the jobs that use them.",
+                     static_cast<unsigned long>(missing_remotes.size())),
+            names.c_str());
+        body += text;
+        g_free(text);
+    }
+
+    show_alert(added + replaced > 0 ? _("Jobs Imported") : _("No Jobs Imported"), body);
 }
 
 } // namespace mtsync

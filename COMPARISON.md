@@ -119,7 +119,7 @@ RcloneView 1.7.
 | Automatic retry of failed jobs | Yes, configurable count, exponential backoff 2s/4s/8s capped at 60s | Yes, default 3, honours `--retries`/`--retries-sleep`; not for bisync *(1.7)* |
 | Retry countdown with cancel | Not present | Yes, in Transfers *(1.7)* |
 | Batch jobs (multi-step workflows) | Not present | **Plus**, out of beta: retry from failed step, run in background, templates *(1.7)* |
-| Job import/export | Not present (copy `jobs.json`) | **Plus** *(1.7)* |
+| Job import/export | Yes, free: pick jobs to export; import asks about existing jobs (skip, copy, replace), turns schedules and watches off, names missing remotes (0.9.37) | **Plus** *(1.7)* |
 | Web API for jobs | Not present (IPC is internal) | Yes *(1.7)* |
 | Remote control from Slack, Discord, Telegram | Not present | **Plus**; now reports why a job did not start *(1.7)* |
 
@@ -212,9 +212,10 @@ GUI reattaches to work in flight. A Flutter or Tauri competitor cannot add this 
 
 **Scheduling and auto-mount are free, and the schedule editor is better.** RcloneView keeps job
 scheduling and auto re-mount behind the $19.80/year Plus tier, and 1.7 moved batch jobs and
-import/export there too. Mt. Sync gives scheduling away with a richer editor: presets, per-field
-clearing, weekday and month grids, and a live preview showing the raw cron expression, a
-plain-English description, a marked calendar and the next 15 run times.
+import/export there too. Mt. Sync 0.9.37 added job import/export for free. Mt. Sync gives
+scheduling away with a richer editor: presets, per-field clearing, weekday and month grids, and a
+live preview showing the raw cron expression, a plain-English description, a marked calendar and
+the next 15 run times.
 
 **Unattended mount robustness.** Before mounting, Mt. Sync checks that the remote can be reached
 with short timeouts. It retries startup mounts in the background instead of stalling login, fails
@@ -282,7 +283,7 @@ features onto the paid side that Mt. Sync does not have.
 | Auto re-mount on startup | Free, via the daemon |
 | Folder comparison with filter | Free, 5 status toggles |
 | Batch jobs *(Plus from 1.7, 7-day trial)* | Not present |
-| Job import/export *(1.7)* | Not present (copy `jobs.json`) |
+| Job import/export *(1.7)* | Free (0.9.37) |
 | Remote import/export *(1.7)* | Not present (Mt. Sync uses `rclone.conf` directly) |
 | Multi-window per connection | Not present |
 | Customisable themes | System light/dark only |
@@ -290,10 +291,11 @@ features onto the paid side that Mt. Sync does not have.
 | Mobile photo and video backup, streaming | Not present |
 | Chat-app remote control | Not present |
 
-Three of the eleven paid features are free in Mt. Sync. They are the three a serious user hits
-first: scheduling, auto-mount and filtered comparison. The claim *the automation RcloneView sells,
-Mt. Sync gives away* still holds for scheduling and mounts. It no longer covers multi-step
-automation, now that RcloneView's batch jobs are a finished, paid feature.
+Four of the eleven paid features are free in Mt. Sync. Three are the ones a serious user hits
+first: scheduling, auto-mount and filtered comparison. The fourth, job import/export, arrived in
+0.9.37. The claim *the automation RcloneView sells, Mt. Sync gives away* still holds for
+scheduling and mounts. It no longer covers multi-step automation, now that RcloneView's batch jobs
+are a finished, paid feature.
 
 ## Positioning implications
 
@@ -309,8 +311,8 @@ automation, now that RcloneView's batch jobs are a finished, paid feature.
    chunk size, read-only, poll interval) and a media-streaming preset is a bounded UI job. It
    neutralises 1.7's most visible addition.
 
-4. **Make the paywall comparison explicit.** Name scheduling, auto-mount and filtered compare as
-   free. That is concrete, checkable, and lands harder than any adjective.
+4. **Make the paywall comparison explicit.** Name scheduling, auto-mount, filtered compare and job
+   import/export as free. That is concrete, checkable, and lands harder than any adjective.
 
 5. **Close the credential-security gap.** Config encryption and an app lock are in a competitor's
    *free* tier. The keyring integration RClone Manager ships is the obvious reference.

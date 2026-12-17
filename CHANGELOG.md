@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.37 — Job Import and Export
+
+- **Export jobs**: the new **⋮** menu next to the **+** button in the Jobs tab has **Export Jobs…**. It lists every job with a checkbox, all ticked. Untick the jobs you don't want, click **Export…** and choose where to save the file (`mtsync-jobs.json` by default). The file holds each job's settings and the names of the remotes it uses. It doesn't hold the remotes themselves or their passwords and tokens, which stay in rclone's config. Run state (running, mounted, last run time and result) is left out
+- **Import jobs**: **Import Jobs…** in the same menu reads a file made by Export. A copy of `~/.config/mtsync/jobs.json` works too. Imported jobs are added without running
+- **Nothing runs until you check it**: imported jobs arrive with **Schedule**, **Watch for Changes** and **Mount at Start-up** turned off, because paths and remotes can differ between computers and a Sync job deletes files at its destination. The cron fields and watch settings are kept, so turning the switch back on in the job's edit dialog restores them
+- **Jobs you already have**: if the file contains jobs with the same ID as jobs in your list (for example, importing the same file twice), Mt. Sync lists them and asks: **Skip** keeps your jobs, **Import as Copies** adds the file's versions as new jobs, **Replace** overwrites your jobs with the file's versions. **Cancel** imports nothing
+- **Import summary**: afterwards a dialog says how many jobs were added, replaced or skipped. It names any remote the imported jobs use that isn't set up on this computer, so you can add it in the Remotes tab before running them
+- **Bad files are refused**: a file that isn't JSON, isn't a Mt. Sync jobs file, or was made by a newer Mt. Sync is refused with a message. Entries that aren't valid jobs (missing source or destination, or an unknown job type) are left out and counted in the summary. An unknown job type is never imported as Sync
+- **Translations**: the new text is translated in `po/fr.po` and `po/de.po`
+
 ## 0.9.36 — Title Bar Logo
 
 - **Logo in the title bar**: the left end of the window's title bar now shows a small Mt. Sync logo, before the tabs. Hover over it to see the app name

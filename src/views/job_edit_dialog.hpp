@@ -120,7 +120,6 @@ private:
     void on_dry_run();
     void on_commit();
     void on_save();
-    static std::string generate_uuid();
 };
 
 } // namespace mtsync

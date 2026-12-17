@@ -19,6 +19,7 @@
 #pragma once
 
 #include "daemon_proxy.hpp"
+#include "jobs/job_transfer.hpp"
 #include "rclone/rclone_types.hpp"
 #include "widgets/file_row.hpp"
 #include <adwaita.h>
@@ -98,6 +99,20 @@ private:
     void update_log_delete_button();
     std::string format_speed(double bytes_per_sec);
     void on_daemon_message(const nlohmann::json& msg);
+
+    // Import and export (Jobs header menu)
+    Glib::RefPtr<Gio::SimpleActionGroup> m_job_actions;
+    void on_export_jobs();
+    void write_export(std::vector<rclone::Job> jobs);
+    void on_import_jobs();
+    void apply_import(jobs::ImportResult result);
+    enum class ConflictChoice { Skip, Copies, Replace };
+    void finish_import(std::vector<rclone::Job> jobs, std::vector<rclone::Job> conflicts,
+                       ConflictChoice choice, int invalid);
+    void show_import_summary(int added, int replaced, int skipped, int invalid,
+                             std::vector<std::string> missing_remotes);
+    void show_alert(const std::string& heading, const std::string& body);
+    void show_toast(const std::string& message);
 };
 
 } // namespace mtsync

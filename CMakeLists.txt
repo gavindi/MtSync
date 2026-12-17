@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(MtSync VERSION 0.9.36 LANGUAGES C CXX)
+project(MtSync VERSION 0.9.37 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -126,6 +126,7 @@ target_include_directories(mtsync PRIVATE
 target_compile_definitions(mtsync PRIVATE
     GETTEXT_PACKAGE="${GETTEXT_PACKAGE}"
     LOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}"
+    MTSYNC_VERSION="${PROJECT_VERSION}"
 )
 
 target_link_libraries(mtsync PRIVATE

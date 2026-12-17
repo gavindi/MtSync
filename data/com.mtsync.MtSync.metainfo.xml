@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.37" date="2026-12-17">
+      <description>
+        <p>Jobs can now be exported to a file and imported from one, from the menu in the Jobs tab. Export lets you pick which jobs to save. Import asks what to do with jobs you already have, turns off schedules, watch mode and mount at start-up until you check the jobs, and names any remotes that are not set up on this computer.</p>
+      </description>
+    </release>
     <release version="0.9.36" date="2026-12-17">
       <description>
         <p>The window's title bar now shows a small Mt. Sync logo at its left end.</p>

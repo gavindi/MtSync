@@ -279,6 +279,34 @@ Click a row to select it, and use Ctrl-click or Shift-click to select several ro
 
 Older entries can also be removed automatically — see **Settings → Activity Log** below.
 
+### Exporting and Importing Jobs
+
+Use export and import to copy jobs to another computer, keep a backup, or share a job with someone. Both are in the **⋮** menu next to the **+** button at the top of the Jobs tab.
+
+**Exporting:**
+
+1. Choose **Export Jobs…**. A dialog lists all your jobs, each with a ticked checkbox.
+2. Untick any jobs you don't want to export, then click **Export…**.
+3. Choose where to save the file. The default name is `mtsync-jobs.json`.
+
+The file holds each job's settings: type, source, destination, filters, schedule, watch settings and advanced options. It refers to remotes by name only (for example `gdrive:` in `gdrive:Photos`). The remotes themselves, with their passwords and tokens, stay in rclone's config file and are **not** exported. Whether a job is running or mounted, and when it last ran, is not exported either.
+
+**Importing:**
+
+1. Choose **Import Jobs…** and pick an exported file. A copy of `~/.config/mtsync/jobs.json` from another computer works too.
+2. If any job in the file has the same ID as a job you already have, for example because you imported the same file before, Mt. Sync lists them and asks what to do:
+   - **Skip** — keep your jobs as they are and import only the new ones.
+   - **Import as Copies** — add the file's versions as extra jobs, with new IDs.
+   - **Replace** — overwrite your jobs with the file's versions.
+   - **Cancel** — import nothing.
+3. A summary says how many jobs were added, replaced or skipped.
+
+Imported jobs are never run straight away. **Schedule**, **Watch for Changes** and **Mount at Start-up** are turned off on every imported job, because paths and remotes can differ between computers and a Sync job deletes files at its destination. Check each job with the **Edit** button, then turn these back on. The cron fields and watch settings are kept, so switching them on restores what was exported.
+
+If an imported job uses a remote that isn't set up on this computer, the summary names it. Add the remote in the **Remotes** tab, using the same name, before running the job.
+
+Mt. Sync refuses a file that isn't a jobs file or was made by a newer version of Mt. Sync. Entries in the file that aren't valid jobs (for example, with no source or destination) are left out, and the summary says how many.
+
 ---
 
 ## 8. Settings

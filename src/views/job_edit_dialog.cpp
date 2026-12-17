@@ -17,6 +17,7 @@
  */
 
 #include "views/job_edit_dialog.hpp"
+#include "jobs/job_transfer.hpp"
 #include "rclone/cron_utils.hpp"
 #include "views/compare_dialog.hpp"
 #include "settings.hpp"
@@ -25,7 +26,6 @@
 #include <adwaita.h>
 #include <format>
 #include <glibmm/i18n.h>
-#include <random>
 #include <sstream>
 
 namespace mtsync {
@@ -806,7 +806,7 @@ void JobEditDialog::refresh_calendar_marks() {
 
 rclone::Job JobEditDialog::build_job() const {
     rclone::Job job;
-    job.id              = m_editing ? m_editing->id : generate_uuid();
+    job.id              = m_editing ? m_editing->id : jobs::generate_uuid();
     job.type            = index_to_job_type(adw::combo_row_get_selected(m_type_combo));
     job.source          = adw::entry_row_get_text(m_source_entry);
     job.destination     = adw::entry_row_get_text(m_dest_entry);
@@ -870,19 +870,6 @@ void JobEditDialog::on_save() {
     if (job.source.empty() || job.destination.empty()) return;
     if (m_on_save) m_on_save(std::move(job));
     close();
-}
-
-std::string JobEditDialog::generate_uuid() {
-    static std::random_device rd;
-    static std::mt19937 gen(rd());
-    static std::uniform_int_distribution<uint32_t> dis;
-
-    auto r = [&]() { return dis(gen); };
-    char buf[37];
-    std::snprintf(buf, sizeof(buf), "%08x-%04x-%04x-%04x-%04x%08x",
-        r(), r() & 0xFFFF, (r() & 0x0FFF) | 0x4000,
-        (r() & 0x3FFF) | 0x8000, r() & 0xFFFF, r());
-    return buf;
 }
 
 } // namespace mtsync

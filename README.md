@@ -60,7 +60,10 @@ desktop application backed by a persistent daemon.
   that instance finishes); failed jobs are automatically retried up to a configurable count with exponential backoff
   (2 s, 4 s, 8 s, … capped at 60 s) before being marked as failed; activity log panel shows the last 100 entries in a structured column view (Time, State,
   Job ID, Type, Contents) with colour-coded state labels, newest first — watch-triggered entries
-  are annotated `(triggered by file watch)`
+  are annotated `(triggered by file watch)`; jobs can be exported to a JSON file (pick which ones)
+  and imported from one — imports never run straight away, arrive with schedule, watch mode and
+  mount at start-up off, ask whether to skip, copy or replace jobs that already exist, and name any
+  remotes that are not configured on this computer
 - **Background daemon** — `mtsync --daemon` keeps jobs running when the GUI is closed; GUI
   reconnects automatically on next launch; daemon starts rclone RC on startup; periodic mount
   liveness checks detect and mark stale FUSE mounts; HTTP request timeouts and poll-rate
