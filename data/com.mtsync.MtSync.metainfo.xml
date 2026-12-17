@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.36" date="2026-12-17">
+      <description>
+        <p>The window's title bar now shows a small Mt. Sync logo at its left end.</p>
+      </description>
+    </release>
     <release version="0.9.35" date="2026-12-17">
       <description>
         <p>Files and folders can now be dragged from one Browse pane to the other. A plain drop copies them and Shift+drop moves them, after a confirmation. Dropping on a folder puts the items inside that folder.</p>

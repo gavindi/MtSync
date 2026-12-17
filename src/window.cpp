@@ -77,6 +77,14 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     auto* header = adw::header_bar();
     adw::header_bar_set_title_widget(header, switcher);
 
+    // Small app logo at the start of the header bar.
+    auto* logo = Gtk::make_managed<Gtk::Image>();
+    logo->set_from_resource("/io/github/mtsync/icons/application.png");
+    logo->set_pixel_size(24);
+    logo->set_margin_start(6);
+    logo->set_tooltip_text("Mt. Sync");
+    adw::header_bar_pack_start(header, logo);
+
     auto* no_titlebar = Gtk::make_managed<Gtk::Box>();
     no_titlebar->set_visible(false);
     set_titlebar(*no_titlebar);

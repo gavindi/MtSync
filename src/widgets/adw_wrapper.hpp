@@ -45,6 +45,12 @@ inline void header_bar_set_title_widget(Gtk::Widget* header, Gtk::Widget* title)
         title->gobj());
 }
 
+inline void header_bar_pack_start(Gtk::Widget* header, Gtk::Widget* child) {
+    adw_header_bar_pack_start(
+        ADW_HEADER_BAR(header->gobj()),
+        child->gobj());
+}
+
 // --- View Stack ---
 
 inline AdwViewStack* view_stack_new() {

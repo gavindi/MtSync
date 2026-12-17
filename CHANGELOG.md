@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.36 — Title Bar Logo
+
+- **Logo in the title bar**: the left end of the window's title bar now shows a small Mt. Sync logo, before the tabs. Hover over it to see the app name
+
 ## 0.9.35 — Drag and Drop Between Panes
 
 - **Drag and drop in the Browse tab**: drag files and folders from one pane and drop them on the other to copy them there. Hold **Shift** while dropping to move them instead. Move asks for confirmation first, because it removes the items from the source. Drop on a folder in the other pane to put the items inside that folder; drop anywhere else to put them in the folder the pane is showing. The folder under the pointer is highlighted
