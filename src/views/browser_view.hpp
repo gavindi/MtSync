@@ -23,6 +23,8 @@
 #include "widgets/browser_pane.hpp"
 #include <gtkmm.h>
 #include <memory>
+#include <optional>
+#include <string>
 
 namespace mtsync {
 
@@ -47,12 +49,22 @@ private:
     std::unique_ptr<JobEditDialog>  m_job_dialog;
     std::unique_ptr<CompareDialog>  m_compare_dialog;
 
+    // Pane-to-pane drag in progress, if any
+    std::optional<DragPayload> m_drag;
+
     void set_active_pane(BrowserPane* pane);
     void swap_source_destination();
     void show_job_dialog(rclone::JobType type);
     void on_compare();
     void on_delete_confirm();
     void on_delete();
+
+    void connect_drag_and_drop(BrowserPane* pane);
+    void on_drop_requested(BrowserPane* target, const std::string& target_dir, bool is_move);
+    void start_transfer(DragPayload payload, BrowserPane* target,
+                        std::string target_dir, bool is_move);
+    void show_toast(const std::string& message);
+    static std::string escape_glob(const std::string& name);
 };
 
 } // namespace mtsync

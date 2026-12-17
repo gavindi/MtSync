@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.35 — Drag and Drop Between Panes
+
+- **Drag and drop in the Browse tab**: drag files and folders from one pane and drop them on the other to copy them there. Hold **Shift** while dropping to move them instead. Move asks for confirmation first, because it removes the items from the source. Drop on a folder in the other pane to put the items inside that folder; drop anywhere else to put them in the folder the pane is showing. The folder under the pointer is highlighted
+- **Feedback**: a notification at the bottom of the window says when the transfer starts and when it finishes. The target pane refreshes when it finishes, and so does the source pane after a move. The **Activity Log** in the Jobs tab gets a STARTED line and a COMPLETED or FAILED line, with rclone's error on failure
+- **No job is created**: a drag-and-drop transfer runs straight away and does not appear in the Jobs tab. Use the **Copy** and **Move** buttons to create a job instead. The transfer runs in the window, not the background service, so it has no progress bar and stops if Mt. Sync is closed before it finishes
+- **Only the dragged items are transferred**: dragging `notes.txt` copies only that file, not files of the same name in subfolders. Names containing `*`, `?`, `[`, `]`, `{` or `}` are matched exactly
+- **Mistakes are refused**: dropping items on the folder they already are in, or dropping a folder into itself or one of its subfolders, shows a message and transfers nothing. Text dragged from another application is not accepted
+
 ## 0.9.34 — Job Filters Applied
 
 - **Fixed: include filters ignored when a job ran**: a job's include patterns worked in **Dry Run** but did nothing in a real run, so the run copied every file. On a **Sync** job it also deleted destination files that the filter should have kept out of scope. The patterns were sent to rclone under an option name rclone doesn't recognise, and rclone ignores unknown options without an error. They are now sent as rclone's filter options, so the run matches the Dry Run preview. This applies to bi-directional sync too. If you have a Sync job with include patterns, check its destination for files that were removed

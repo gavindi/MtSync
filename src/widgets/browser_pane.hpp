@@ -22,10 +22,22 @@
 #include "widgets/adw_wrapper.hpp"
 #include "widgets/file_row.hpp"
 #include <gtkmm.h>
+#include <functional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace mtsync {
+
+class BrowserPane;
+
+// What is being dragged from one pane to the other: the items' names (with an
+// is-folder flag) and the rclone path of the folder that holds them.
+struct DragPayload {
+    BrowserPane*                              source = nullptr;
+    std::string                               dir;
+    std::vector<std::pair<std::string, bool>> items;
+};
 
 class BrowserPane : public Gtk::Box {
 public:
@@ -43,6 +55,9 @@ public:
     // Re-navigate to the current path
     void refresh();
 
+    // Same as refresh(), without making this the active pane
+    void reload();
+
     // Highlight this pane as the active one
     void set_active(bool active);
 
@@ -51,6 +66,18 @@ public:
 
     // Emitted when the user interacts with this pane (for active-pane tracking)
     sigc::signal<void()> signal_focused;
+
+    // Drag and drop between panes. The view keeps the payload of the drag in
+    // progress; panes ask for it through the query so they can accept or refuse.
+    sigc::signal<void(DragPayload)> signal_drag_started;
+    sigc::signal<void()>            signal_drag_ended;
+    // target_dir is the rclone path to transfer into: this pane's folder, or the
+    // folder row the items were dropped on.
+    sigc::signal<void(std::string, bool)> signal_drop_requested;
+    void set_drag_query(std::function<const DragPayload*()> query) { m_drag_query = std::move(query); }
+
+    // Join an rclone folder path ("/", "/a", "remote:", "remote:a") and a name.
+    static std::string join_rclone_path(const std::string& dir, const std::string& name);
 
 private:
     rclone::RcloneManager& m_manager;
@@ -92,6 +119,11 @@ private:
     std::vector<rclone::RemoteInfo> m_remotes;
     uint64_t                       m_load_generation = 0;
     bool                           m_initialized     = false;
+    std::string                    m_content_state;
+
+    // Drag and drop
+    std::function<const DragPayload*()> m_drag_query;
+    GtkWidget*                          m_drop_row = nullptr;  // highlighted folder row (weak)
 
     void setup_header();
     void build_column_view();
@@ -102,6 +134,11 @@ private:
     void go_back();
     void go_up();
     void show_content_state(const std::string& name);
+
+    void setup_drag_and_drop();
+    GtkWidget* row_at(Gtk::Widget& origin, double x, double y,
+                      Glib::RefPtr<FileObject>* item_out) const;
+    void set_drop_row(GtkWidget* row);
 
     static std::string mime_to_icon(const std::string& mime, bool is_dir);
     static const char* mime_to_css_class(const std::string& mime, bool is_dir);

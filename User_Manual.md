@@ -68,6 +68,14 @@ The Browser tab shows two independent panes side by side. Each pane can point to
 - Hold **Ctrl** and click to select multiple items
 - Hold **Shift** and click to select a range
 
+### Drag and Drop
+
+- Drag selected files or folders from one pane and drop them on the other pane to **copy** them
+- Hold **Shift** while dropping to **move** them instead; Mt. Sync asks you to confirm first
+- Drop on a folder to put the items inside it (the folder is highlighted); drop anywhere else to put them in the folder the pane is showing
+- A notification shows when the transfer starts and finishes, and the Activity Log in the Jobs tab records it. No job is created
+- The transfer stops if you close Mt. Sync before it finishes
+
 ### Swapping Panes
 
 The **Swap ↔** button in the centre of the action bar swaps the remote and path between the left and right panes.

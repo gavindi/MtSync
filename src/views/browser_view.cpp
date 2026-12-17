@@ -19,6 +19,8 @@
 #include "views/browser_view.hpp"
 #include "views/compare_dialog.hpp"
 #include "views/job_edit_dialog.hpp"
+#include "log/activity_log.hpp"
+#include <format>
 #include <glibmm/i18n.h>
 
 namespace mtsync {
@@ -198,6 +200,149 @@ BrowserView::BrowserView(rclone::RcloneManager& manager)
 
     m_left_pane->signal_focused.connect([this]() { set_active_pane(m_left_pane); });
     m_right_pane->signal_focused.connect([this]() { set_active_pane(m_right_pane); });
+
+    connect_drag_and_drop(m_left_pane);
+    connect_drag_and_drop(m_right_pane);
+}
+
+void BrowserView::connect_drag_and_drop(BrowserPane* pane) {
+    pane->set_drag_query([this]() -> const DragPayload* {
+        return m_drag ? &*m_drag : nullptr;
+    });
+    pane->signal_drag_started.connect([this](DragPayload payload) {
+        m_drag = std::move(payload);
+    });
+    pane->signal_drag_ended.connect([this]() { m_drag.reset(); });
+    pane->signal_drop_requested.connect([this, pane](std::string target_dir, bool is_move) {
+        on_drop_requested(pane, target_dir, is_move);
+    });
+}
+
+void BrowserView::on_drop_requested(BrowserPane* target, const std::string& target_dir,
+                                    bool is_move) {
+    if (!m_drag || m_drag->source == target || m_drag->items.empty()) return;
+    // The drag ends (and clears m_drag) once this returns; keep our own copy.
+    DragPayload payload = *m_drag;
+
+    if (target_dir == payload.dir) {
+        show_toast(_("The items are already in this folder"));
+        return;
+    }
+    for (auto& [name, is_dir] : payload.items) {
+        if (!is_dir) continue;
+        auto folder = BrowserPane::join_rclone_path(payload.dir, name);
+        if (target_dir == folder || target_dir.starts_with(folder + "/")) {
+            show_toast(_("A folder can't be copied or moved into itself"));
+            return;
+        }
+    }
+
+    if (!is_move) {
+        start_transfer(std::move(payload), target, target_dir, false);
+        return;
+    }
+
+    int n = static_cast<int>(payload.items.size());
+    auto body = std::vformat(
+        ngettext("{} item will be moved to {} and removed from {}.",
+                 "{} items will be moved to {} and removed from {}.", n),
+        std::make_format_args(n, target_dir, payload.dir));
+    auto* dlg = ADW_ALERT_DIALOG(adw_alert_dialog_new(
+        ngettext("Move Item?", "Move Items?", n), body.c_str()));
+    adw_alert_dialog_add_response(dlg, "cancel", _("Cancel"));
+    adw_alert_dialog_add_response(dlg, "move", _("Move"));
+    adw_alert_dialog_set_response_appearance(dlg, "move", ADW_RESPONSE_DESTRUCTIVE);
+    adw_alert_dialog_set_default_response(dlg, "cancel");
+    adw_alert_dialog_set_close_response(dlg, "cancel");
+
+    struct Pending {
+        BrowserView* view;
+        DragPayload  payload;
+        BrowserPane* target;
+        std::string  target_dir;
+    };
+    auto* pending = new Pending{this, std::move(payload), target, target_dir};
+    g_signal_connect_data(dlg, "response",
+        G_CALLBACK(+[](AdwAlertDialog*, const char* response, gpointer data) {
+            auto* p = static_cast<Pending*>(data);
+            if (std::string_view(response) == "move")
+                p->view->start_transfer(p->payload, p->target, p->target_dir, true);
+        }),
+        pending,
+        +[](gpointer data, GClosure*) { delete static_cast<Pending*>(data); },
+        GConnectFlags(0));
+
+    adw_dialog_present(ADW_DIALOG(dlg), GTK_WIDGET(get_root()->gobj()));
+}
+
+void BrowserView::start_transfer(DragPayload payload, BrowserPane* target,
+                                 std::string target_dir, bool is_move) {
+    std::vector<std::string> includes;
+    includes.reserve(payload.items.size());
+    for (auto& [name, is_dir] : payload.items) {
+        // Anchored to the source folder so "a.txt" doesn't also match "sub/a.txt"
+        auto pattern = "/" + escape_glob(name);
+        includes.push_back(is_dir ? pattern + "/**" : pattern);
+    }
+
+    int n = static_cast<int>(payload.items.size());
+    const char* type = is_move ? "MOVE" : "COPY";
+    show_toast(std::vformat(is_move
+            ? ngettext("Moving {} item to {}…", "Moving {} items to {}…", n)
+            : ngettext("Copying {} item to {}…", "Copying {} items to {}…", n),
+        std::make_format_args(n, target_dir)));
+    activity_log::append_line(std::format("STARTED   browse [{}] {} -> {} ({} {})",
+        type, payload.dir, target_dir, n, n == 1 ? "item" : "items"));
+
+    // Refresh a pane afterwards only if it still shows the folder it showed now.
+    BrowserPane* source   = payload.source;
+    auto target_view_dir  = target->get_current_rclone_path();
+    auto source_view_dir  = source ? source->get_current_rclone_path() : std::string();
+
+    auto on_done = [this, n, is_move, type, target, target_dir, target_view_dir,
+                    source, source_view_dir](auto result) {
+        if (!result.has_value()) {
+            // The activity log is one line per entry
+            std::string error = result.error();
+            for (auto& c : error) if (c == '\n' || c == '\r') c = ' ';
+            activity_log::append_line(std::format("FAILED    browse [{}] {}", type, error));
+            show_toast(is_move ? _("Move failed. See the Activity Log in the Jobs tab.")
+                               : _("Copy failed. See the Activity Log in the Jobs tab."));
+        } else {
+            activity_log::append_line(std::format("COMPLETED browse [{}] SUCCESS", type));
+            show_toast(std::vformat(is_move
+                    ? ngettext("Moved {} item to {}", "Moved {} items to {}", n)
+                    : ngettext("Copied {} item to {}", "Copied {} items to {}", n),
+                std::make_format_args(n, target_dir)));
+        }
+        // Refresh even after a failure: part of the transfer may have happened.
+        if (target->get_current_rclone_path() == target_view_dir) target->reload();
+        if (is_move && source && source->get_current_rclone_path() == source_view_dir)
+            source->reload();
+    };
+
+    if (is_move)
+        m_manager.cli().move_files(payload.dir, target_dir, includes, std::move(on_done));
+    else
+        m_manager.cli().copy_files(payload.dir, target_dir, includes, std::move(on_done));
+}
+
+void BrowserView::show_toast(const std::string& message) {
+    auto* overlay = gtk_widget_get_ancestor(GTK_WIDGET(gobj()), ADW_TYPE_TOAST_OVERLAY);
+    if (!overlay) return;
+    adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(overlay), adw_toast_new(message.c_str()));
+}
+
+// static
+std::string BrowserView::escape_glob(const std::string& name) {
+    std::string out;
+    out.reserve(name.size());
+    for (char c : name) {
+        if (c == '\\' || c == '*' || c == '?' || c == '[' || c == ']' || c == '{' || c == '}')
+            out += '\\';
+        out += c;
+    }
+    return out;
 }
 
 void BrowserView::set_active_pane(BrowserPane* pane) {

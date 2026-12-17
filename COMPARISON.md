@@ -63,7 +63,7 @@ RcloneView 1.7.
 | Sortable columns throughout | Yes | Not documented |
 | Breadcrumb navigation and back history | Yes | Not documented |
 | Pane swap | Yes | Not documented |
-| Drag and drop between panes | Not present | Yes, whole directory trees |
+| Drag and drop between panes | Yes, files and folders; Shift+drop moves; drop on a folder row (0.9.35) | Yes, whole directory trees |
 | Photo and video preview | Not present | Yes (free) |
 | Provider capacity shown per remote | Yes, used/free/total in Remotes list | Yes, storage chart on Remote Manager and explorer remote cards *(1.7)* |
 | Clear message for unreadable folders | Yes | Yes, with permission advice *(1.7)* |
@@ -260,9 +260,10 @@ gap users are most likely to care about.
 release notes, published pricing, a support channel, and now a mobile companion app. Mt. Sync has
 CI-built packages and a GitHub repository.
 
-**Convenience features that demo well.** Drag and drop of whole directory trees between panes,
-photo and video preview, one-source-to-many sync, retrying a cancelled transfer from the explorer,
-and Synology NAS auto-detection are all free-tier and all visible in the first five minutes of use.
+**Convenience features that demo well.** Photo and video preview, one-source-to-many sync,
+retrying a cancelled transfer from the explorer, and Synology NAS auto-detection are all free-tier
+and all visible in the first five minutes of use. Drag and drop between panes was on this list
+until Mt. Sync 0.9.35 added it.
 
 **Integrations.** Email notifications, a web API for jobs, and Slack/Discord/Telegram remote control
 on Plus. Mt. Sync has desktop notifications only, which do not reach a user away from the machine.

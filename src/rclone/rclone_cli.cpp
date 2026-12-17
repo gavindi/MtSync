@@ -384,6 +384,27 @@ void RcloneCli::copy_files(const std::string& src, const std::string& dst,
     });
 }
 
+void RcloneCli::move_files(const std::string& src, const std::string& dst,
+                           const std::vector<std::string>& includes,
+                           AsyncCallback<std::monostate> callback) {
+    if (includes.empty()) {
+        callback(std::unexpected("No files specified for move"));
+        return;
+    }
+    std::vector<std::string> args = {"move", src, dst, "--delete-empty-src-dirs"};
+    for (auto& inc : includes) {
+        args.push_back("--include");
+        args.push_back(inc);
+    }
+    run_command(std::move(args), [callback = std::move(callback)](
+        const std::string&, const std::string& err, int code) {
+        if (code != 0)
+            callback(std::unexpected("move failed: " + err));
+        else
+            callback(std::monostate{});
+    });
+}
+
 void RcloneCli::mkdir(const std::string& path, AsyncCallback<std::monostate> callback) {
     run_command({"mkdir", path}, [callback = std::move(callback)](
         const std::string&, const std::string& err, int code) {

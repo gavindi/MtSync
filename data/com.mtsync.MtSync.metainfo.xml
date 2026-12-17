@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.35" date="2026-12-17">
+      <description>
+        <p>Files and folders can now be dragged from one Browse pane to the other. A plain drop copies them and Shift+drop moves them, after a confirmation. Dropping on a folder puts the items inside that folder.</p>
+      </description>
+    </release>
     <release version="0.9.34" date="2026-12-17">
       <description>
         <p>Fixes a bug where a job's include filter was ignored when the job ran, though Dry Run applied it. A Sync job could copy files outside the filter and delete destination files the filter should have protected. Extra rclone flags are now applied correctly too, and flags that can't be applied are reported in the Activity Log.</p>

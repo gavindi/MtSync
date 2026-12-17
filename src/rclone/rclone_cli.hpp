@@ -63,6 +63,12 @@ public:
                     const std::vector<std::string>& includes,
                     AsyncCallback<std::monostate> callback);
 
+    // Move specific files from src to dst, removing source folders left empty.
+    // includes are absolute rclone filter patterns, as for copy_files().
+    void move_files(const std::string& src, const std::string& dst,
+                    const std::vector<std::string>& includes,
+                    AsyncCallback<std::monostate> callback);
+
     void mkdir(const std::string& path, AsyncCallback<std::monostate> callback);
 
     // Recursive lsjson — same as lsjson() but passes -R, returns all files recursively

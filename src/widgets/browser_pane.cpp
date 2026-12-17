@@ -99,6 +99,31 @@ static void apply_unreadable_state(const Glib::RefPtr<Gtk::ListItem>& item, bool
     }
 }
 
+// Cell widgets carry their GtkListItem so a widget picked under the pointer can
+// be traced back to the file it shows (see BrowserPane::row_at).
+static constexpr const char* kListItemKey = "bp-list-item";
+
+static void tag_cell(Gtk::Widget* child, const Glib::RefPtr<Gtk::ListItem>& item) {
+    g_object_set_data(G_OBJECT(child->gobj()), kListItemKey, item->gobj());
+}
+
+static bool has_action(Gdk::DragAction actions, Gdk::DragAction action) {
+    return (actions & action) == action;
+}
+
+// Copy is the default; Move only when it is the only action offered, which is
+// what GDK does while Shift is held.
+static Gdk::DragAction preferred_action(const Glib::RefPtr<Gdk::Drop>& drop) {
+    if (!drop) return Gdk::DragAction(0);
+    auto actions = drop->get_actions();
+    if (has_action(actions, Gdk::DragAction::COPY)) return Gdk::DragAction::COPY;
+    if (has_action(actions, Gdk::DragAction::MOVE)) return Gdk::DragAction::MOVE;
+    return Gdk::DragAction(0);
+}
+
+// Marker carried by a pane-to-pane drag. The items themselves stay in the view.
+static constexpr const char* kPaneDragMarker = "mtsync-pane-drag";
+
 static void install_mime_icon_css() {
     static bool installed = false;
     if (installed) return;
@@ -118,6 +143,7 @@ static void install_mime_icon_css() {
         "image.icon-executable   { color: #d63031; }\n"
         "image.icon-text         { color: #a0a8b0; }\n"
         ".breadcrumb-bar > button { padding-left: 4px; padding-right: 4px; min-height: 0; }\n"
+        "columnview row.drop-folder { background-color: alpha(@accent_bg_color, 0.3); }\n"
     );
     Gtk::StyleContext::add_provider_for_display(
         Gdk::Display::get_default(), css,
@@ -176,6 +202,7 @@ BrowserPane::BrowserPane(rclone::RcloneManager& manager)
     m_content_stack->add(*file_scroll, "files");
 
     append(*m_content_stack);
+    setup_drag_and_drop();
 
     auto* footer = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 0);
     footer->set_margin_start(6);
@@ -222,6 +249,7 @@ BrowserPane::BrowserPane(rclone::RcloneManager& manager)
         }), this);
 
     signal_unrealize().connect([this]() {
+        set_drop_row(nullptr);
         if (m_dark_signal_id) {
             g_signal_handler_disconnect(adw_style_manager_get_default(), m_dark_signal_id);
             m_dark_signal_id = 0;
@@ -333,6 +361,7 @@ void BrowserPane::build_column_view() {
         box->append(*icon);
         box->append(*label);
         item->set_child(*box);
+        tag_cell(box, item);
         g_object_set_data(G_OBJECT(item->gobj()), "bp-icon",  icon);
         g_object_set_data(G_OBJECT(item->gobj()), "bp-label", label);
     });
@@ -375,6 +404,7 @@ void BrowserPane::build_column_view() {
         auto* label = Gtk::make_managed<Gtk::Label>();
         label->set_xalign(1.0f);
         item->set_child(*label);
+        tag_cell(label, item);
     });
     size_factory->signal_bind().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
         auto obj = std::dynamic_pointer_cast<FileObject>(item->get_item());
@@ -401,6 +431,7 @@ void BrowserPane::build_column_view() {
         auto* label = Gtk::make_managed<Gtk::Label>();
         label->set_xalign(0.0f);
         item->set_child(*label);
+        tag_cell(label, item);
     });
     mod_factory->signal_bind().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
         auto obj = std::dynamic_pointer_cast<FileObject>(item->get_item());
@@ -441,6 +472,161 @@ void BrowserPane::build_column_view() {
     multi->append(dirs_first);
     multi->append(m_column_view->get_sorter());
     m_sort_model->set_sorter(multi);
+}
+
+void BrowserPane::setup_drag_and_drop() {
+    // ── Drag source: the selected rows ──────────────────────────────────
+    auto drag = Gtk::DragSource::create();
+    drag->set_actions(Gdk::DragAction::COPY | Gdk::DragAction::MOVE);
+    drag->signal_prepare().connect(
+        [this](double x, double y) -> Glib::RefPtr<Gdk::ContentProvider> {
+            if (m_content_state != "files") return {};
+            // Only start from a file row; this keeps drags on the column headers
+            // (resize, sort) and on empty space from moving files.
+            Glib::RefPtr<FileObject> pressed;
+            if (!row_at(*m_column_view, x, y, &pressed) || !pressed
+                    || pressed->property_unreadable.get_value()) return {};
+            // Drag the selection if the row is part of it, otherwise just that row.
+            auto selected = get_selected_files();
+            bool in_selection = false;
+            for (auto& f : selected)
+                if (f == pressed) { in_selection = true; break; }
+            if (!in_selection) selected = {pressed};
+
+            DragPayload payload;
+            payload.source = this;
+            payload.dir    = get_current_rclone_path();
+            if (payload.dir.empty()) return {};
+            for (auto& f : selected)
+                payload.items.emplace_back(std::string(f->property_name.get_value()),
+                                           f->property_is_dir.get_value());
+            signal_drag_started.emit(std::move(payload));
+
+            Glib::Value<Glib::ustring> value;
+            value.init(value.value_type());
+            value.set(kPaneDragMarker);
+            return Gdk::ContentProvider::create(value);
+        }, false);
+    drag->signal_drag_begin().connect([this](const Glib::RefPtr<Gdk::Drag>& d) {
+        const auto* payload = m_drag_query ? m_drag_query() : nullptr;
+        if (!payload || payload->items.empty()) return;
+        auto* box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 6);
+        auto* img = Gtk::make_managed<Gtk::Image>();
+        img->set_pixel_size(16);
+        auto* lbl = Gtk::make_managed<Gtk::Label>();
+        if (payload->items.size() == 1) {
+            img->set_from_icon_name(payload->items[0].second ? "folder-symbolic"
+                                                             : "text-x-generic-symbolic");
+            lbl->set_text(Glib::ustring(payload->items[0].first));
+        } else {
+            img->set_from_icon_name("edit-copy-symbolic");
+            int n = static_cast<int>(payload->items.size());
+            lbl->set_text(std::vformat(ngettext("{} item", "{} items", n),
+                                       std::make_format_args(n)));
+        }
+        box->append(*img);
+        box->append(*lbl);
+        gtk_drag_icon_set_child(GTK_DRAG_ICON(gtk_drag_icon_get_for_drag(d->gobj())),
+                                GTK_WIDGET(box->gobj()));
+    });
+    drag->signal_drag_end().connect([this](const Glib::RefPtr<Gdk::Drag>&, bool) {
+        signal_drag_ended.emit();
+    });
+    m_column_view->add_controller(drag);
+
+    // ── Drop target: the whole content area, so empty folders accept too ─
+    auto drop = Gtk::DropTarget::create(G_TYPE_STRING,
+                                        Gdk::DragAction::COPY | Gdk::DragAction::MOVE);
+    auto* target = drop.get();  // raw: a RefPtr here would keep the controller alive forever
+
+    // Connected before the default handlers (after = false): these signals take
+    // the first handler's answer.
+    drop->signal_accept().connect([this](const Glib::RefPtr<Gdk::Drop>& d) -> bool {
+        // A drag from another application has no local Gdk::Drag.
+        if (!d || !d->get_drag()) return false;
+        if (m_content_state != "files" && m_content_state != "empty") return false;
+        const auto* payload = m_drag_query ? m_drag_query() : nullptr;
+        return payload && payload->source != this && !payload->items.empty();
+    }, false);
+
+    auto on_hover = [this, target](double x, double y) -> Gdk::DragAction {
+        Glib::RefPtr<FileObject> item;
+        GtkWidget* row = m_content_state == "files"
+            ? row_at(*m_content_stack, x, y, &item) : nullptr;
+        if (row && item && item->property_is_dir.get_value()
+                && !item->property_unreadable.get_value())
+            set_drop_row(row);
+        else
+            set_drop_row(nullptr);
+        return preferred_action(target->get_current_drop());
+    };
+    drop->signal_enter().connect(on_hover, false);
+    drop->signal_motion().connect(on_hover, false);
+    drop->signal_leave().connect([this]() { set_drop_row(nullptr); }, false);
+
+    drop->signal_drop().connect(
+        [this, target](const Glib::ValueBase&, double x, double y) -> bool {
+            set_drop_row(nullptr);
+            auto dir = get_current_rclone_path();
+            if (dir.empty()) return false;
+            std::string target_dir = dir;
+            Glib::RefPtr<FileObject> item;
+            if (m_content_state == "files" && row_at(*m_content_stack, x, y, &item) && item
+                    && item->property_is_dir.get_value()
+                    && !item->property_unreadable.get_value())
+                target_dir = join_rclone_path(dir, std::string(item->property_name.get_value()));
+            bool is_move = preferred_action(target->get_current_drop()) == Gdk::DragAction::MOVE;
+            signal_focused.emit();
+            signal_drop_requested.emit(target_dir, is_move);
+            return true;
+        }, false);
+    m_content_stack->add_controller(drop);
+}
+
+GtkWidget* BrowserPane::row_at(Gtk::Widget& origin, double x, double y,
+                               Glib::RefPtr<FileObject>* item_out) const {
+    if (item_out) item_out->reset();
+    auto* picked = origin.pick(x, y, Gtk::PickFlags::DEFAULT);
+    GtkWidget* row = picked ? picked->gobj() : nullptr;
+    GtkWidget* stop = GTK_WIDGET(m_column_view->gobj());
+    while (row && row != stop && g_strcmp0(gtk_widget_get_css_name(row), "row") != 0)
+        row = gtk_widget_get_parent(row);
+    if (!row || row == stop) return nullptr;
+
+    // Each child of a row is a cell; each cell's child is a widget we tagged.
+    for (auto* cell = gtk_widget_get_first_child(row); cell;
+         cell = gtk_widget_get_next_sibling(cell)) {
+        auto* child = gtk_widget_get_first_child(cell);
+        auto* li = child ? static_cast<GtkListItem*>(
+            g_object_get_data(G_OBJECT(child), kListItemKey)) : nullptr;
+        if (!li) continue;
+        auto* obj = gtk_list_item_get_item(li);
+        if (obj && item_out)
+            *item_out = std::dynamic_pointer_cast<FileObject>(Glib::wrap(G_OBJECT(obj), true));
+        return row;
+    }
+    return nullptr;
+}
+
+void BrowserPane::set_drop_row(GtkWidget* row) {
+    if (row == m_drop_row) return;
+    if (m_drop_row) {
+        gtk_widget_remove_css_class(m_drop_row, "drop-folder");
+        g_object_remove_weak_pointer(G_OBJECT(m_drop_row), reinterpret_cast<gpointer*>(&m_drop_row));
+    }
+    m_drop_row = row;
+    if (m_drop_row) {
+        g_object_add_weak_pointer(G_OBJECT(m_drop_row), reinterpret_cast<gpointer*>(&m_drop_row));
+        gtk_widget_add_css_class(m_drop_row, "drop-folder");
+    }
+}
+
+// static
+std::string BrowserPane::join_rclone_path(const std::string& dir, const std::string& name) {
+    if (dir.empty()) return name;
+    char last = dir.back();
+    if (last == '/' || last == ':') return dir + name;  // "/" and "remote:" roots
+    return dir + "/" + name;
 }
 
 void BrowserPane::load_remotes() {
@@ -696,6 +882,7 @@ void BrowserPane::swap_location_with(BrowserPane& other) {
 }
 
 void BrowserPane::show_content_state(const std::string& name) {
+    m_content_state = name;
     m_content_stack->set_visible_child(name);
     bool active  = (name == "files" || name == "empty");
     bool at_root = m_is_local ? (m_current_path == "/" || m_current_path.empty())
@@ -726,6 +913,10 @@ std::vector<Glib::RefPtr<FileObject>> BrowserPane::get_selected_files() const {
 void BrowserPane::refresh() {
     signal_focused.emit();
     navigate(m_current_path);
+}
+
+void BrowserPane::reload() {
+    if (!m_current_remote.empty()) navigate(m_current_path);
 }
 
 void BrowserPane::set_active(bool active) {

@@ -25,7 +25,8 @@ desktop application backed by a persistent daemon.
 - **Dual-pane file browser** — Two independent browser panes with column view, breadcrumb
   navigation, back history, MIME-type icons, sortable columns, and a status bar showing file/folder
   counts and total size; hidden files toggled per-pane; compact navigation bar with provider icon
-  in the remote dropdown; swap button physically exchanges remote and path between panes; **Compare**
+  in the remote dropdown; swap button physically exchanges remote and path between panes; drag and drop files and folders
+  between panes to copy them (Shift+drop moves), onto the pane or onto a folder row; **Compare**
   button runs `rclone check` between the two panes and displays results in a paginated 7-column
   dialog grouped by subdirectory — filename, size, and modified date shown only on the side where
   the file exists; status glyphs `→` (source only) `←` (dest only) `≠` (differs) `=` (identical);
