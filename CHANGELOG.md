@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.34 — Job Filters Applied
+
+- **Fixed: include filters ignored when a job ran**: a job's include patterns worked in **Dry Run** but did nothing in a real run, so the run copied every file. On a **Sync** job it also deleted destination files that the filter should have kept out of scope. The patterns were sent to rclone under an option name rclone doesn't recognise, and rclone ignores unknown options without an error. They are now sent as rclone's filter options, so the run matches the Dry Run preview. This applies to bi-directional sync too. If you have a Sync job with include patterns, check its destination for files that were removed
+- **Extra rclone flags now take effect**: flags in a job's **Advanced → Extra rclone Flags** field and in **Settings → Global rclone flags** were turned into option names by guesswork. Several did nothing:
+  - filter flags (`--exclude`, `--max-age`, `--min-size`, …)
+  - flags whose option has a different name (`--fast-list`, `--update`, `--retries-sleep`, `--delete-before`)
+  - one-letter flags (`-c`, `-u`)
+  - `--flag=false`, which was sent as text and rejected
+
+  Mt. Sync now asks rclone for its list of options when it starts and uses it to send each flag under the right name and type. rclone versions before 1.69, including the 1.68.2 bundled in the Flatpak and Snap, can't provide that list. For those, Mt. Sync uses a built-in copy of the list from rclone 1.69. Repeating a list flag such as `--exclude` adds to the list. For any other flag, the job's own settings come first, then its extra flags, then the global flags
+- **Flags that can't be applied are reported**: a flag that isn't an rclone global option, such as a backend flag like `--drive-chunk-size`, gets a **WARNING** line in the Activity Log. So does a flag that has no effect on Sync, Copy or Move jobs (`--vfs-cache-mode`, `--log-file`), a flag missing its value, or a word that isn't a flag. Each warning is logged once per job until the daemon restarts. Set backend options on the remote instead
+- **Invalid flag values fail the job**: a value rclone can't read, such as `--checksum=maybe`, is passed through unchanged, so rclone rejects it and the job fails with rclone's error. The job no longer runs without the option
+
 ## 0.9.33 — Release Build Retries
 
 - **Release builds retry package downloads**: the Ubuntu 24.04 deb build failed because security.ubuntu.com returned 404 for Python 3.12 packages (`3.12.3-1ubuntu0.19`) named in the package index it had just fetched. This happens for a short time while Ubuntu publishes a security update. The deb jobs in `release.yml` now retry installing build dependencies up to four times, refreshing the package index and waiting 60 seconds between attempts. No change to the app

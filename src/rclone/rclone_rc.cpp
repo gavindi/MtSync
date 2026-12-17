@@ -566,4 +566,8 @@ void RcloneRc::job_stop(int64_t jobid, AsyncCallback<std::monostate> callback) {
     });
 }
 
+void RcloneRc::options_info(AsyncCallback<json> callback) {
+    rc_post("options/info", json::object(), std::move(callback));
+}
+
 } // namespace mtsync::rclone

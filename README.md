@@ -49,7 +49,9 @@ desktop application backed by a persistent daemon.
   period and maximum wait, both overridable per job with `-1` falling back to the Settings
   defaults), and **Advanced**
   (bandwidth limit, parallel transfers, retries on failure, extra rclone flags appended to the RC
-  call at run time — supports `--flag value`, `--flag=value`, and boolean `--flag` forms); Sync jobs support bi-directional sync
+  call at run time — supports `--flag value`, `--flag=value`, boolean `--flag` and one-letter `-c`
+  forms, mapped to rclone's own option names via its `options/info` table, with flags that can't be
+  applied reported in the activity log); Sync jobs support bi-directional sync
   mode (rclone bisync), copy empty directories, and file include-pattern filters; Mount jobs show
   active state and can be stopped/unmounted; checksum verification disabled by default; Save button
   to store job without running; scheduled and watch-triggered runs both skip execution if the

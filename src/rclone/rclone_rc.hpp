@@ -66,6 +66,9 @@ public:
     void job_status(int64_t jobid, AsyncCallback<JobStatus> callback);
     void job_stop(int64_t jobid, AsyncCallback<std::monostate> callback);
 
+    // rclone's description of its global options (options/info, rclone 1.69+)
+    void options_info(AsyncCallback<nlohmann::json> callback);
+
 private:
     std::string m_base_url;
     std::string m_config_path;

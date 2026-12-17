@@ -196,7 +196,7 @@ Selecting a preset fills all fields instantly. Editing any field automatically s
 | **Bandwidth Limit** | Maximum transfer speed, e.g. `10M` for 10 MB/s. Leave blank for unlimited |
 | **Parallel Transfers** | How many files transfer at the same time. Higher values speed up transfers of many small files |
 | **Retries on Failure** | How many times to retry a file that fails to transfer before giving up |
-| **Extra rclone Flags** | Arbitrary rclone flags appended to this job's RC call at run time. Enter them in standard rclone CLI format, space-separated (e.g. `--min-size 10M --max-age 7d --checkers 16`). Supports `--flag value`, `--flag=value`, and boolean `--flag` forms. These take priority over **Global rclone flags** in Settings but do not override the job's own explicit fields (bandwidth, dry run, etc.) |
+| **Extra rclone Flags** | Arbitrary rclone flags appended to this job's RC call at run time. Enter them in standard rclone CLI format, space-separated (e.g. `--min-size 10M --max-age 7d --checkers 16`). Supports `--flag value`, `--flag=value`, boolean `--flag` and one-letter (`-c`, `-cu`) forms, and any rclone global option, filters included. These take priority over **Global rclone flags** in Settings but do not override the job's own explicit fields (bandwidth, dry run, etc.). List flags such as `--exclude` add to the job's include patterns and to the global flags rather than replacing them. Backend flags (such as `--drive-chunk-size`) can't be applied to a job; set those options on the remote. A flag that can't be applied is reported as a **WARNING** in the Activity Log |
 
 ### Running or Saving
 
@@ -321,7 +321,7 @@ Retention is applied when the daemon starts, once a day while it runs, and immed
 | Setting | Description |
 |---------|-------------|
 | **rclone binary path** | Full path to the rclone executable if it is not on your system PATH (e.g. `/home/user/bin/rclone`). Leave blank to use the system default. Takes effect after restarting Mt. Sync |
-| **Global rclone flags** | Additional flags passed to every job at execution time. Enter them in standard rclone CLI format, space-separated (e.g. `--log-level DEBUG --checkers 8 --max-age 24h`). Per-job settings take precedence and will not be overridden by these flags |
+| **Global rclone flags** | Additional flags passed to every job at execution time. Enter them in standard rclone CLI format, space-separated (e.g. `--log-level DEBUG --checkers 8 --max-age 24h`). Per-job settings take precedence and will not be overridden by these flags. Flags that can't be applied are reported as a **WARNING** in the Activity Log |
 
 ---
 

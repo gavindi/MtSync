@@ -19,6 +19,7 @@
 #pragma once
 
 #include "rclone/rclone_manager.hpp"
+#include "rclone/rc_flags.hpp"
 #include "tray.hpp"
 #include "notification.hpp"
 #include "ipc/server.hpp"
@@ -27,6 +28,7 @@
 #include <filesystem>
 #include <fstream>
 #include <memory>
+#include <set>
 #include <nlohmann/json.hpp>
 #include <sigc++/sigc++.h>
 #include <giomm/networkmonitor.h>
@@ -95,6 +97,13 @@ private:
     std::vector<rclone::Job>   m_jobs;
     std::vector<JobState>      m_job_state;
     std::string m_config_path;
+
+    // Maps extra rclone flags to RC options. Loaded from the running rclone
+    // once it starts; empty until then, when the built-in fallback is used.
+    rclone::RcFlagTable m_flag_table;
+    // Flag warnings already written to the activity log this session (job id
+    // + message), so a job scheduled every minute doesn't repeat them each run.
+    std::set<std::string> m_flag_warnings_logged;
 
     std::unique_ptr<TrayIcon> m_tray;
     std::unique_ptr<ipc::IpcServer> m_ipc_server;

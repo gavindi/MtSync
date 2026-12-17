@@ -315,6 +315,19 @@ MtSyncDaemon::MtSyncDaemon() {
         if (!m_running) return;
         if (!result.has_value()) return;
 
+        // Learn how this rclone's flags map to RC options. rclone before 1.69
+        // has no options/info; jobs then keep using the built-in table.
+        m_manager.rc().options_info([this](auto info) {
+            if (!m_running) return;
+            if (!info.has_value()) {
+                g_message("rclone options/info unavailable (%s); using built-in flag table",
+                          info.error().c_str());
+                return;
+            }
+            auto table = rclone::RcFlagTable::from_options_info(info.value());
+            if (!table.empty()) m_flag_table = std::move(table);
+        });
+
         // First, check which mount points are already active (e.g. from a previous session)
         m_manager.rc().list_mounts([this](auto result) {
             if (!m_running) return;
@@ -630,92 +643,22 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
         // deletions through is the job's explicit opt-in "force" flag.
         if (job.bisync && job.bisync_force_deletes) opts["force"] = true;
     }
-    if (!job.includes.empty()) {
-        json filter = json::array();
-        for (auto& inc : job.includes) {
-            filter.push_back({{"IncludeRule", {{"Pattern", inc}}}});
+    // Filters go in _filter. rclone ignores unknown _config keys without an
+    // error, so filters put anywhere else are silently not applied.
+    if (!job.includes.empty())
+        opts["_filter"]["IncludeRule"] = job.includes;
+
+    // Per-job extra flags first, then global flags: a single-value option
+    // already set is kept, so job settings beat job flags beat global flags.
+    const auto& flag_table = m_flag_table.empty() ? rclone::RcFlagTable::fallback()
+                                                  : m_flag_table;
+    for (const auto* flags : {&job.extra_flags, &settings.global_rclone_flags}) {
+        for (const auto& warning : rclone::apply_rc_flags(flag_table, *flags, opts)) {
+            if (!m_flag_warnings_logged.insert(job.id + '\n' + warning).second) continue;
+            activity_log::append_line(std::format("WARNING   {} [{}] {}",
+                job.id, type_str(job.type), warning));
         }
-        opts["_config"]["Filter"] = filter;
     }
-
-    auto to_pascal = [](const std::string& s) {
-        std::string result;
-        bool cap_next = true;
-        for (char c : s) {
-            if (c == '-') { cap_next = true; continue; }
-            result += cap_next ? (char)std::toupper((unsigned char)c) : c;
-            cap_next = false;
-        }
-        return result;
-    };
-
-    // Coerce a string flag value to the appropriate JSON type for rclone's _config.
-    // - Pure integers → JSON number (rclone int/bool fields)
-    // - Go duration strings (5m, 1h30s, 300ms) → nanoseconds as JSON int64
-    //   (required for fields typed time.Duration, which rejects string input)
-    // - Everything else (e.g. "1M" bandwidth) → kept as JSON string
-    auto coerce_value = [](const std::string& val) -> json {
-        if (val.empty()) return val;
-        // Pure integer
-        if (val.find_first_not_of("0123456789") == std::string::npos) {
-            try { return std::stoll(val); } catch (...) {}
-        }
-        // Go duration: digits followed by a unit (ns/us/ms/s/m/h), possibly repeated
-        int64_t total_ns = 0;
-        size_t i = 0;
-        while (i < val.size()) {
-            if (!std::isdigit(static_cast<unsigned char>(val[i]))) goto not_duration;
-            int64_t num = 0;
-            while (i < val.size() && std::isdigit(static_cast<unsigned char>(val[i])))
-                num = num * 10 + (val[i++] - '0');
-            if (i + 1 < val.size() && val[i] == 'n' && val[i+1] == 's') { total_ns += num;                           i += 2; }
-            else if (i + 1 < val.size() && val[i] == 'u' && val[i+1] == 's') { total_ns += num * 1'000LL;           i += 2; }
-            else if (i + 1 < val.size() && val[i] == 'm' && val[i+1] == 's') { total_ns += num * 1'000'000LL;       i += 2; }
-            else if (i < val.size() && val[i] == 's') { total_ns += num * 1'000'000'000LL;                          i += 1; }
-            else if (i < val.size() && val[i] == 'm') { total_ns += num * 60LL  * 1'000'000'000LL;                  i += 1; }
-            else if (i < val.size() && val[i] == 'h') { total_ns += num * 3600LL * 1'000'000'000LL;                 i += 1; }
-            else goto not_duration;
-        }
-        if (i == val.size() && i > 0) return total_ns;
-        not_duration:
-        return val;
-    };
-
-    auto inject_flags = [&](const std::string& flags) {
-        std::vector<std::string> tokens;
-        std::istringstream iss(flags);
-        std::string tok;
-        while (iss >> tok) tokens.push_back(std::move(tok));
-        for (size_t i = 0; i < tokens.size(); ) {
-            const auto& t = tokens[i];
-            if (t.size() < 3 || t[0] != '-' || t[1] != '-') { ++i; continue; }
-            std::string key_raw = t.substr(2);
-            if (auto eq = key_raw.find('='); eq != std::string::npos) {
-                std::string key = to_pascal(key_raw.substr(0, eq));
-                std::string val = key_raw.substr(eq + 1);
-                if (!opts["_config"].contains(key))
-                    opts["_config"][key] = coerce_value(val);
-                ++i;
-            } else if (i + 1 < tokens.size() && tokens[i + 1][0] != '-') {
-                std::string key = to_pascal(key_raw);
-                if (!opts["_config"].contains(key))
-                    opts["_config"][key] = coerce_value(tokens[i + 1]);
-                i += 2;
-            } else {
-                std::string key = to_pascal(key_raw);
-                if (!opts["_config"].contains(key))
-                    opts["_config"][key] = true;
-                ++i;
-            }
-        }
-    };
-
-    // Inject per-job extra flags (higher priority than global flags)
-    if (!job.extra_flags.empty()) inject_flags(job.extra_flags);
-
-    // Inject global rclone flags (lower priority — do not overwrite per-job opts)
-    if (!settings.global_rclone_flags.empty())
-        inject_flags(settings.global_rclone_flags);
 
     auto done_cb = [this, index, job_uuid](auto result) {
         if (!m_running) return;
