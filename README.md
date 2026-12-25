@@ -75,6 +75,8 @@ desktop application backed by a persistent daemon.
 - **System tray icon** — StatusNotifierItem tray icon with Open/Quit menu; Open re-launches the
   GUI if it is not running; animated spinner shown while any job is active; custom Mt. Sync-branded
   idle icon rendered via Cairo and bundled as a GLib resource
+- **Works with any icon theme** — the symbolic icons used in the interface are bundled, so buttons
+  and tabs keep their icons when your icon theme (Tango, for example) doesn't include them
 - **Desktop notifications** — Optional notifications via `notify-send` or `kdialog`; independently
   configurable for job start, successful completion, and completion with errors/warnings
 - **Settings** — Startup & shutdown behaviour (autostart, tray), notification toggles, transfer
@@ -262,3 +264,7 @@ All async I/O dispatches on the GLib main loop — no manual threading.
 ## License
 
 GNU General Public License v2.0. See [LICENSE](LICENSE) for details.
+
+The symbolic icons in [data/symbolic-icons/](data/symbolic-icons/) are from the
+[GNOME Project](https://www.gnome.org)'s Adwaita icon theme, licensed under either the GNU LGPL v3
+or [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(MtSync VERSION 0.9.40 LANGUAGES C CXX)
+project(MtSync VERSION 0.9.41 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -117,6 +117,9 @@ set(PROVIDER_ICONS
     "${PROVIDER_ICON_DIR}/cache.svg"           "${PROVIDER_ICON_DIR}/cache-dark.svg"
 )
 
+set(SYMBOLIC_ICON_DIR "${CMAKE_SOURCE_DIR}/data/symbolic-icons")
+file(GLOB SYMBOLIC_ICONS CONFIGURE_DEPENDS "${SYMBOLIC_ICON_DIR}/*.svg")
+
 add_custom_command(
     OUTPUT "${RESOURCE_C}"
     COMMAND "${GLIB_COMPILE_RESOURCES}"
@@ -125,6 +128,7 @@ add_custom_command(
         "--sourcedir=${CMAKE_SOURCE_DIR}/assets/icons/application"
         "--sourcedir=${CMAKE_SOURCE_DIR}/assets/icons/ui"
         "--sourcedir=${PROVIDER_ICON_DIR}"
+        "--sourcedir=${SYMBOLIC_ICON_DIR}"
         "${RESOURCE_XML}"
     DEPENDS
         "${RESOURCE_XML}"
@@ -133,6 +137,7 @@ add_custom_command(
         "${CMAKE_SOURCE_DIR}/assets/icons/ui/MtSync_smoke_spritesheet_16frames_47px.png"
         "${CMAKE_SOURCE_DIR}/assets/icons/ui/MtSync_smoke_spritesheet_16frames_256px.png"
         ${PROVIDER_ICONS}
+        ${SYMBOLIC_ICONS}
     COMMENT "Compiling GLib resources"
 )
 

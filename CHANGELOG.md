@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.41 — Light Mode and Icon Fixes
+
+- **Fixed: selected tab unreadable in light mode** ([#3](https://github.com/gavindi/MtSync/issues/3)): the selected tab at the top of the window showed dark text on a dark blue background. The text and icon are now white, in light and dark mode
+- **Fixed: missing icons with some icon themes** ([#3](https://github.com/gavindi/MtSync/issues/3)): with an icon theme that lacks some of the icons Mt. Sync uses, such as Tango, the edit button showed a "missing image" picture that looked like "delete document", and some tabs had no proper icon. Mt. Sync now comes with its own copies, from GNOME's Adwaita icon theme, and uses them when your theme has no symbolic version of an icon
+- **Icons that look different**: the **Jobs** tab and Sync jobs show a circular arrow if your theme has no synchronizing icon, which includes current Adwaita. With Tango, the plain symbolic icons replace Tango's coloured ones
+- **Fixed: `build.sh` could label an old package as the new version**: with older packages still in `build/`, `./build.sh --deb` could rename one of those instead of the package it had just built, so installing it downgraded Mt. Sync. The DEB, RPM, AppImage and Snap steps now only use the package from the current run, and stop with an error if they can't find it
+
 ## 0.9.40 — Desktop Launch Fix
 
 - **Mt. Sync opened only on every second launch** (#22): with **Start minimized to tray** on and Mt. Sync already in the tray (for example, from **Start daemon on login**), clicking its desktop icon started it with the window hidden, and only a second click showed the window. Launching Mt. Sync while it is in the tray now always opens the window

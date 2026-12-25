@@ -65,6 +65,12 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.41" date="2026-12-25">
+      <description>
+        <p>Fixed the selected tab's text being unreadable in light mode.</p>
+        <p>Fixed missing icons, such as the edit button's, with icon themes that don't include them. Mt. Sync now comes with its own copies.</p>
+      </description>
+    </release>
     <release version="0.9.40" date="2026-12-25">
       <description>
         <p>Fixed the window opening only on every second launch when "Start minimized to tray" was on and Mt. Sync was already in the tray. Launching it now always opens the window in that case.</p>

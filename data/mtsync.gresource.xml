@@ -110,4 +110,63 @@
     <file preprocess="xml-stripblanks">cache.svg</file>
     <file preprocess="xml-stripblanks">cache-dark.svg</file>
   </gresource>
+  <!-- Fallbacks for icon themes that lack these names. GTK looks here after the
+       user's theme; the scalable/actions subdirectory is part of that lookup. -->
+  <gresource prefix="/io/github/mtsync/symbolic-icons/scalable/actions">
+    <file preprocess="xml-stripblanks">action-unavailable-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">alarm-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">application-x-executable-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">audio-x-generic-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">channel-secure-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">dialog-error-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">dialog-question-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">document-edit-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">document-open-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">document-send-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">drive-harddisk-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">edit-clear-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">edit-clear-symbolic-rtl.svg</file>
+    <file preprocess="xml-stripblanks">edit-copy-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">edit-delete-symbolic.svg</file>
+    <file alias="emblem-synchronizing-symbolic.svg" preprocess="xml-stripblanks">view-refresh-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">folder-new-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">folder-open-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">folder-remote-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">folder-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">folder-visiting-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">font-x-generic-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">go-next-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">go-next-symbolic-rtl.svg</file>
+    <file preprocess="xml-stripblanks">go-previous-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">go-previous-symbolic-rtl.svg</file>
+    <file preprocess="xml-stripblanks">go-up-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">help-about-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">image-x-generic-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">list-add-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">media-playback-start-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">media-playback-stop-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">network-error-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">network-server-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">object-select-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">package-x-generic-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">pan-down-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">pan-end-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">pan-end-symbolic-rtl.svg</file>
+    <file preprocess="xml-stripblanks">preferences-other-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">preferences-system-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">text-x-generic-symbolic.svg</file>
+    <file alias="text-x-script-symbolic.svg" preprocess="xml-stripblanks">text-x-generic-symbolic.svg</file>
+    <file alias="text-xml-symbolic.svg" preprocess="xml-stripblanks">text-x-generic-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">user-trash-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">utilities-terminal-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">video-x-generic-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">view-list-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">view-list-symbolic-rtl.svg</file>
+    <file preprocess="xml-stripblanks">view-more-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">view-refresh-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">web-browser-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">x-office-document-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">x-office-presentation-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">x-office-spreadsheet-symbolic.svg</file>
+  </gresource>
 </gresources>

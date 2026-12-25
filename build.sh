@@ -73,6 +73,15 @@ require() {
     command -v "$1" &>/dev/null || die "'$1' is required for this package type but is not installed."
 }
 
+# Print the one file in DIR matching GLOB (plus any extra find tests), or fail.
+only_file() {
+    local dir="$1" glob="$2" found
+    shift 2
+    mapfile -t found < <(find "$dir" -maxdepth 1 -type f -name "$glob" "$@")
+    [[ "${#found[@]}" -eq 1 ]] || die "Expected one new $glob in $dir, found ${#found[@]}."
+    printf '%s\n' "${found[0]}"
+}
+
 # ── Configure + compile ─────────────────────────────────────────────────────
 
 if [[ "$DO_CLEAN" -eq 1 ]]; then
@@ -94,7 +103,8 @@ build_deb() {
     require cpack
     ( cd "$BUILD_DIR" && cpack -G DEB )
     local src dst
-    src="$(ls "$BUILD_DIR"/*.deb | head -1)"
+    # Exact name (CPACK_PACKAGE_FILE_NAME): older packages may still be in $BUILD_DIR.
+    src="$BUILD_DIR/mtsync_${VERSION}_${ARCH}.deb"
     dst="$BUILD_DIR/mtsync_${VERSION}_${OS_ID}${OS_VERSION_ID}_${ARCH}.deb"
     mv "$src" "$dst"
     echo "Built: $dst"
@@ -108,7 +118,8 @@ build_rpm() {
     require cpack
     ( cd "$BUILD_DIR" && cpack -G RPM )
     local src dst
-    src="$(ls "$BUILD_DIR"/*.rpm | head -1)"
+    # Exact name (CPACK_PACKAGE_FILE_NAME): older packages may still be in $BUILD_DIR.
+    src="$BUILD_DIR/mtsync_${VERSION}_${ARCH}.rpm"
     dst="$BUILD_DIR/mtsync_${VERSION}_${OS_ID}${OS_VERSION_ID}_${ARCH}.rpm"
     mv "$src" "$dst"
     echo "Built: $dst"
@@ -144,13 +155,18 @@ build_appimage() {
         chmod +x "$gtk_plugin"
     fi
 
-    ( cd "$BUILD_DIR" && \
+    # linuxdeploy picks the file name and writes to the current directory, so run
+    # it in an empty one: older AppImages may still be in $BUILD_DIR.
+    local outdir="$BUILD_DIR/appimage-out"
+    rm -rf "$outdir"
+    mkdir -p "$outdir"
+    ( cd "$outdir" && \
         APPIMAGE_EXTRACT_AND_RUN=1 \
         DEPLOY_GTK_VERSION=4 VERSION="$VERSION" PATH="$SCRIPT_DIR/$BUILD_DIR:$PATH" \
-        ./linuxdeploy --appdir AppDir --plugin gtk --output appimage )
+        ../linuxdeploy --appdir ../AppDir --plugin gtk --output appimage )
 
     local src dst
-    src="$(ls "$BUILD_DIR"/*.AppImage | head -1)"
+    src="$(only_file "$outdir" '*.AppImage')"
     dst="$BUILD_DIR/mtsync_${VERSION}_${ARCH}.AppImage"
     mv "$src" "$dst"
     echo "Built: $dst"
@@ -177,9 +193,12 @@ build_flatpak() {
 build_snap() {
     log "Packaging Snap"
     require snapcraft
+    # snapcraft picks the file name and writes to the project root, where older
+    # snaps may still be: take only the one written by this run.
+    local src dst stamp="$BUILD_DIR/.snap-stamp"
+    touch "$stamp"
     snapcraft
-    local src dst
-    src="$(ls ./*.snap | head -1)"
+    src="$(only_file . '*.snap' -newer "$stamp")"
     dst="$BUILD_DIR/$(basename "$src")"
     mv "$src" "$dst"
     echo "Built: $dst"

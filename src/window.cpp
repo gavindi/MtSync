@@ -35,11 +35,17 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     set_default_size(1250, 900);
     set_icon_name("com.mtsync.MtSync");
 
-    // CSS for view switcher tab styling
+    // Bundled fallbacks for icons the user's icon theme lacks (#3)
+    Gtk::IconTheme::get_for_display(Gdk::Display::get_default())
+        ->add_resource_path("/io/github/mtsync/symbolic-icons");
+
+    // CSS for view switcher tab styling. The background is fixed, so the text
+    // colour must be too: the light theme's dark text is unreadable on it (#3).
     auto css = Gtk::CssProvider::create();
     css->load_from_data(
         "viewswitcher button:checked {\n"
         "    background-color: #1a5276;\n"
+        "    color: white;\n"
         "}\n"
         "viewswitcher button:checked:hover {\n"
         "    background-color: #216694;\n"
