@@ -209,7 +209,7 @@ Selecting a preset fills all fields instantly. Editing any field automatically s
 
 | Field | Description |
 |-------|-------------|
-| **Bandwidth Limit** | Maximum transfer speed, e.g. `10M` for 10 MB/s. Leave blank for unlimited |
+| **Bandwidth Limit** | Maximum transfer speed for this job, e.g. `10M` for 10 MB/s. Other jobs are not slowed down. Leave blank to use the default from Settings, or enter `off` for no limit |
 | **Parallel Transfers** | How many files transfer at the same time. Higher values speed up transfers of many small files |
 | **Retries on Failure** | How many times to retry a file that fails to transfer before giving up |
 | **Extra rclone Flags** | Arbitrary rclone flags appended to this job's RC call at run time. Enter them in standard rclone CLI format, space-separated (e.g. `--min-size 10M --max-age 7d --checkers 16`). Supports `--flag value`, `--flag=value`, boolean `--flag` and one-letter (`-c`, `-cu`) forms, and any rclone global option, filters included. These take priority over **Global rclone flags** in Settings but do not override the job's own explicit fields (bandwidth, dry run, etc.). List flags such as `--exclude` add to the job's include patterns and to the global flags rather than replacing them. Backend flags (such as `--drive-chunk-size`) can't be applied to a job; set those options on the remote. A flag that can't be applied is reported as a **WARNING** in the Activity Log |
@@ -345,7 +345,7 @@ These are the defaults applied to all new jobs. Individual jobs can override the
 
 | Setting | Description |
 |---------|-------------|
-| **Default bandwidth limit** | Maximum transfer speed for all jobs (e.g. `10M` = 10 MB/s). Leave blank for unlimited |
+| **Default bandwidth limit** | Maximum transfer speed for each job that has no limit of its own (e.g. `10M` = 10 MB/s). Jobs running at the same time each get this limit; they don't share it. Doesn't apply to mounts or to copies made in the Browse tab. Leave blank for unlimited |
 | **Verify checksums** | Enable checksum verification by default for all jobs |
 | **Parallel transfers** | Default number of files to transfer simultaneously |
 | **Retries on failure** | Default number of retry attempts for failed files |

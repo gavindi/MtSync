@@ -123,8 +123,11 @@ inline Gtk::Widget* preferences_group() {
 }
 
 inline void preferences_group_set_title(Gtk::Widget* group, const char* title) {
+    // Group titles are always parsed as markup, so a plain "&" must be escaped.
+    char* escaped = g_markup_escape_text(title, -1);
     adw_preferences_group_set_title(
-        ADW_PREFERENCES_GROUP(group->gobj()), title);
+        ADW_PREFERENCES_GROUP(group->gobj()), escaped);
+    g_free(escaped);
 }
 
 inline void preferences_group_add(Gtk::Widget* group, Gtk::Widget* child) {
@@ -147,6 +150,8 @@ inline Gtk::Widget* preferences_row_new() {
 }
 
 inline void preferences_row_set_title(Gtk::Widget* row, const char* title) {
+    // Titles and subtitles are plain text (paths, remote names), not markup.
+    adw_preferences_row_set_use_markup(ADW_PREFERENCES_ROW(row->gobj()), FALSE);
     adw_preferences_row_set_title(ADW_PREFERENCES_ROW(row->gobj()), title);
 }
 
@@ -158,6 +163,7 @@ inline Gtk::Widget* action_row() {
 }
 
 inline void action_row_set_subtitle(Gtk::Widget* row, const char* subtitle) {
+    adw_preferences_row_set_use_markup(ADW_PREFERENCES_ROW(row->gobj()), FALSE);
     adw_action_row_set_subtitle(ADW_ACTION_ROW(row->gobj()), subtitle);
 }
 

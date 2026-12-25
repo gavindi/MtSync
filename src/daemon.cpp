@@ -73,6 +73,7 @@ std::string format_speed(double bps) {
 }
 
 std::string format_duration(double seconds) {
+    if (seconds > 0 && seconds < 1) return "<1s";
     auto total_secs = static_cast<int64_t>(seconds);
     if (total_secs < 60) return std::format("{}s", total_secs);
     auto mins = total_secs / 60;
@@ -258,11 +259,13 @@ MtSyncDaemon::MtSyncDaemon() {
                 } else if (index < m_job_state.size() && m_job_state[index].job_id >= 0) {
                     m_job_state[index].retry_timer.disconnect();
                     std::string job_uuid = m_jobs[index].id;
-                    m_manager.rc().job_stop(m_job_state[index].job_id, [this, index, msg, job_uuid](auto) {
+                    rc_for(index).job_stop(m_job_state[index].job_id, [this, index, msg, job_uuid](auto) {
                         if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return;
                         if (index >= m_job_state.size() || m_job_state[index].job_id < 0) return;
                         m_job_state[index].poll_timer.disconnect();
                         m_job_state[index].job_id = -1;
+                        m_job_state[index].poll_in_flight = false;
+                        release_limited_rc(index);
                         m_jobs[index].running = false;
                         save_jobs();
                         activity_log::append_line(std::format("STOPPED   {} [{}] user stopped",
@@ -555,6 +558,20 @@ void MtSyncDaemon::schedule_job(size_t index) {
         }, delay_ms);
 }
 
+rclone::RcloneRc& MtSyncDaemon::rc_for(size_t index) {
+    if (index < m_job_state.size() && m_job_state[index].limited_rc)
+        return *m_job_state[index].limited_rc;
+    return m_manager.rc();
+}
+
+void MtSyncDaemon::release_limited_rc(size_t index) {
+    if (index >= m_job_state.size() || !m_job_state[index].limited_rc) return;
+    // Callers run inside one of its HTTP callbacks, so let that return before
+    // the last reference goes and the process is stopped.
+    Glib::signal_idle().connect_once([rc = std::move(m_job_state[index].limited_rc)]() {});
+    m_job_state[index].limited_rc.reset();
+}
+
 void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
     if (index >= m_jobs.size()) return;
     auto& job = m_jobs[index];
@@ -574,6 +591,7 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
 
     if (index >= m_job_state.size()) m_job_state.resize(index + 1);
     m_job_state[index].submitting = true;
+    m_job_state[index].last_stats = {};
     // Capture the job's stable ID so async callbacks can detect if the job was
     // deleted and a different job shifted into this index slot.
     std::string job_uuid = job.id;
@@ -615,6 +633,8 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
 
     nlohmann::json opts;
     if (job.dry_run) opts["_config"] = {{"DryRun", true}};
+    // Moved out of _config below; set here so that it takes part in the
+    // priority order: job field, job flags, Settings default, global flags.
     if (!job.bandwidth.empty()) opts["_config"]["BwLimit"] = job.bandwidth;
     if (job.ignore_checksum) opts["_config"]["IgnoreChecksum"] = true;
     {
@@ -653,6 +673,9 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
     const auto& flag_table = m_flag_table.empty() ? rclone::RcFlagTable::fallback()
                                                   : m_flag_table;
     for (const auto* flags : {&job.extra_flags, &settings.global_rclone_flags}) {
+        if (flags == &settings.global_rclone_flags && !settings.default_bandwidth.empty()
+            && !(opts.contains("_config") && opts["_config"].contains("BwLimit")))
+            opts["_config"]["BwLimit"] = settings.default_bandwidth;
         for (const auto& warning : rclone::apply_rc_flags(flag_table, *flags, opts)) {
             if (!m_flag_warnings_logged.insert(job.id + '\n' + warning).second) continue;
             activity_log::append_line(std::format("WARNING   {} [{}] {}",
@@ -660,7 +683,16 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
         }
     }
 
-    auto done_cb = [this, index, job_uuid](auto result) {
+    // rclone ignores BwLimit in _config: the limit belongs to the process.
+    std::string bw_limit;
+    if (opts.contains("_config") && opts["_config"].contains("BwLimit")) {
+        const auto& value = opts["_config"]["BwLimit"];
+        bw_limit = value.is_string() ? value.get<std::string>() : value.dump();
+        opts["_config"].erase("BwLimit");
+        if (bw_limit == "off" || bw_limit == "0") bw_limit.clear();
+    }
+
+    auto done_cb = [this, index, job_uuid](std::expected<int64_t, std::string> result) {
         if (!m_running) return;
         if (index < m_job_state.size()) m_job_state[index].submitting = false;
         if (!result.has_value()) {
@@ -670,6 +702,7 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
             g_warning("Job %zu failed to submit: %s", index, result.error().c_str());
             std::string log_path;
             if (index < m_jobs.size() && m_jobs[index].id == job_uuid) {
+                release_limited_rc(index);
                 log_path = write_error_log(m_jobs[index], result.error());
                 m_jobs[index].running = false;
                 m_jobs[index].last_status = "error";
@@ -708,7 +741,7 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
 
                 int64_t current_job_id = m_job_state[index].job_id;
                 // Check job status; if still running, fetch stats in the same callback
-                m_manager.rc().job_status(current_job_id, [this, index, job_uuid, current_job_id](auto status) {
+                rc_for(index).job_status(current_job_id, [this, index, job_uuid, current_job_id](auto status) {
                     // Guard against stale index (job deleted) or duplicate completion before
                     // clearing the in-flight flag — avoids clearing the flag for a different
                     // job that shifted into this index after a deletion.
@@ -730,14 +763,34 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
                         return;
                     }
                     m_job_state[index].poll_failures = 0;
+                    if (status->finished && !status->success) {
+                        on_job_completed(index, false, status->error, status->output_log);
+                        return;
+                    }
                     if (status->finished) {
-                        on_job_completed(index, status->success,
-                            status->success ? std::string{} : status->error,
-                            status->success ? std::string{} : status->output_log);
+                        // The last poll can be up to 500 ms old, or missing for a short
+                        // job, so get the final figures for the summary. Holding
+                        // poll_in_flight stops the timer from polling meanwhile.
+                        m_job_state[index].poll_in_flight = true;
+                        rc_for(index).get_stats(current_job_id,
+                            [this, index, job_uuid, current_job_id, duration = status->duration](auto result) {
+                                if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return;
+                                if (index >= m_job_state.size()
+                                    || m_job_state[index].job_id != current_job_id) return;
+                                auto& stats = m_job_state[index].last_stats;
+                                if (result.has_value()) stats = result.value();
+                                // rclone's speed is a moving average and its elapsed time
+                                // keeps counting after the job ends.
+                                if (duration > 0) {
+                                    stats.elapsed_time = duration;
+                                    stats.speed = stats.bytes / duration;
+                                }
+                                on_job_completed(index, true);
+                            });
                         return;
                     }
                     // Job still running — fetch stats for progress display
-                    m_manager.rc().get_stats(current_job_id, [this, index, job_uuid](auto result) {
+                    rc_for(index).get_stats(current_job_id, [this, index, job_uuid](auto result) {
                         if (!result.has_value()) return;
                         if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) return;
                         auto& stats = result.value();
@@ -759,22 +812,54 @@ void MtSyncDaemon::on_run_job(size_t index, const std::string& trigger) {
             }, 500);
     };
 
-    switch (job.type) {
-        case rclone::JobType::Sync:
-            if (job.bisync)
-                m_manager.rc().bisync_async(job.source, job.destination, opts, done_cb);
-            else
-                m_manager.rc().sync_async(job.source, job.destination, opts, done_cb);
-            break;
-        case rclone::JobType::Copy:
-            m_manager.rc().copy_async(job.source, job.destination, opts, done_cb);
-            break;
-        case rclone::JobType::Move:
-            m_manager.rc().move_async(job.source, job.destination, opts, done_cb);
-            break;
-        case rclone::JobType::Mount:
-            break; // handled by early-return above
+    auto submit = [type = job.type, bisync = job.bisync, src = job.source,
+                   dst = job.destination, opts, done_cb](rclone::RcloneRc& rc) {
+        switch (type) {
+            case rclone::JobType::Sync:
+                if (bisync) rc.bisync_async(src, dst, opts, done_cb);
+                else        rc.sync_async(src, dst, opts, done_cb);
+                break;
+            case rclone::JobType::Copy:
+                rc.copy_async(src, dst, opts, done_cb);
+                break;
+            case rclone::JobType::Move:
+                rc.move_async(src, dst, opts, done_cb);
+                break;
+            case rclone::JobType::Mount:
+                break; // handled by early-return above
+        }
+    };
+
+    if (bw_limit.empty()) {
+        submit(m_manager.rc());
+        return;
     }
+
+    int port = rclone::RcloneRc::find_free_port();
+    if (port == 0) {
+        done_cb(std::unexpected("no free local port for the bandwidth-limited rclone process"));
+        return;
+    }
+    auto rc = std::make_shared<rclone::RcloneRc>("localhost", port,
+        std::vector<std::string>{"--bwlimit=" + bw_limit});
+    rc->set_die_with_parent(true);
+    m_job_state[index].limited_rc = rc;
+    // The callback keeps rc alive, so done_cb still runs if the job is deleted
+    // while its process is starting.
+    rc->ensure_daemon([this, index, job_uuid, rc, submit, done_cb, bw_limit](auto result) {
+        if (!m_running) return;
+        if (!result.has_value()) {
+            done_cb(std::unexpected(std::format(
+                "Could not start rclone with bandwidth limit \"{}\" ({}). Check that the limit is valid, e.g. 10M",
+                bw_limit, result.error())));
+            return;
+        }
+        if (index >= m_jobs.size() || m_jobs[index].id != job_uuid) {
+            done_cb(std::unexpected("job was deleted while starting"));
+            return;
+        }
+        submit(*rc);
+    });
 }
 
 void MtSyncDaemon::start_mount(size_t index, bool defer_on_unreachable) {
@@ -916,6 +1001,7 @@ void MtSyncDaemon::on_job_completed(size_t index, bool success, const std::strin
     m_job_state[index].job_id = -1;
     m_job_state[index].poll_in_flight = false;
     m_job_state[index].poll_timer.disconnect();
+    release_limited_rc(index);
 
     auto settings = load_settings();
     // bisync's top-level error is a generic "bisync aborted" shared by several
@@ -976,8 +1062,6 @@ void MtSyncDaemon::on_job_completed(size_t index, bool success, const std::strin
         m_job_state[index].retry_count = 0;
     }
 
-    // Use cached stats from the last poll cycle; avoids an extra HTTP round-trip.
-    // Delta from true final stats is at most one poll interval (500 ms).
     auto now = Glib::DateTime::create_now_local().format_iso8601();
     if (index < m_jobs.size()) {
         auto& job = m_jobs[index];

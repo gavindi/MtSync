@@ -113,6 +113,7 @@ struct JobStatus {
     bool finished = false;
     bool success = false;
     std::string error;
+    double duration = 0.0;  // seconds; final once finished
     std::string output_log; // raw captured log text, e.g. bisync's detailed abort reason
 };
 

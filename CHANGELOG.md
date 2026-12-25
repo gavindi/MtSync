@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.42 — Bandwidth Limits Work
+
+- **Fixed: a job's bandwidth limit had no effect**: rclone ignored the limit, so jobs ran at full speed. A job with a limit now runs in its own rclone process, so other jobs and mounts aren't slowed down. **Limits you have already saved will start slowing transfers**
+- **Fixed: the default bandwidth limit in Settings was never used**: it now applies to each job that has no limit of its own. Jobs running at the same time each get the full limit. Enter `off` as a job's limit to exempt it. Mounts and copies made in the Browse tab aren't limited
+- **`--bwlimit` in the extra rclone flags** now works too, for a job and in Settings
+- **Invalid limits are reported**: a job whose limit rclone can't read now fails with a message instead of running without a limit
+- **Fixed: finished jobs reported too few files and bytes**: the summary in the job row and Activity Log used figures from up to half a second before the end, so short jobs could show `0 B/s, ran for 0s`. It now uses rclone's final figures. The speed is the average over the whole run, and runs under a second show `<1s`
+- **Fixed: names containing `&` weren't shown**: the **Start Up & Shut Down** heading in Settings was missing, and jobs or remotes with `&` or `<` in their name had the same problem
+- **User manual**: the bandwidth settings are described in more detail
+
 ## 0.9.41 — Light Mode and Icon Fixes
 
 - **Fixed: selected tab unreadable in light mode** ([#3](https://github.com/gavindi/MtSync/issues/3)): the selected tab at the top of the window showed dark text on a dark blue background. The text and icon are now white, in light and dark mode

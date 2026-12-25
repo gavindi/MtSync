@@ -238,7 +238,8 @@ MtSyncDaemon (background process, mtsync --daemon)
  │                            debounced with a max-wait cap before triggering a run
  └── RcloneManager
       ├── RcloneCli         — Gio::Subprocess for one-shot commands
-      └── RcloneRc          — libsoup HTTP to rclone RC daemon
+      └── RcloneRc          — libsoup HTTP to rclone RC daemon (jobs with a bandwidth limit
+                              each get an rclone process of their own)
 ```
 
 **GUI ↔ Daemon communication:** The GUI connects to the daemon via a Unix socket IPC. The GUI

@@ -22,6 +22,10 @@
 #include <format>
 #include <fcntl.h>
 #include <unistd.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/prctl.h>
+#include <sys/socket.h>
 #include <sys/wait.h>
 
 namespace mtsync::rclone {
@@ -31,8 +35,14 @@ using json = nlohmann::json;
 // Timeout (ms) for stop_daemon before escalating from SIGTERM to SIGKILL
 static constexpr int STOP_TIMEOUT_MS = 5000;
 
-RcloneRc::RcloneRc(std::string addr, int port)
-    : m_base_url(std::format("http://{}:{}", addr, port)) {
+// How often, and how many times, to check whether a new rclone rcd is up
+static constexpr guint VERIFY_INTERVAL_MS = 250;
+static constexpr int   VERIFY_ATTEMPTS    = 40;
+
+RcloneRc::RcloneRc(std::string addr, int port, std::vector<std::string> extra_args)
+    : m_rc_addr(std::format("{}:{}", addr, port))
+    , m_base_url("http://" + m_rc_addr)
+    , m_extra_args(std::move(extra_args)) {
     m_session = soup_session_new();
     // rcd can be slow to answer polling calls (job/status, core/stats) while it's
     // busy doing CPU/IO-heavy work for another job, e.g. checksum hashing during a
@@ -52,6 +62,22 @@ RcloneRc::~RcloneRc() {
         g_object_unref(m_session);
         m_session = nullptr;
     }
+}
+
+int RcloneRc::find_free_port() {
+    int fd = socket(AF_INET, SOCK_STREAM | SOCK_CLOEXEC, 0);
+    if (fd < 0) return 0;
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    addr.sin_port = 0;  // let the kernel choose
+    socklen_t len = sizeof(addr);
+    int port = 0;
+    if (bind(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0
+        && getsockname(fd, reinterpret_cast<sockaddr*>(&addr), &len) == 0)
+        port = ntohs(addr.sin_port);
+    close(fd);
+    return port;
 }
 
 void RcloneRc::rc_post(const std::string& endpoint,
@@ -159,34 +185,35 @@ void RcloneRc::spawn_daemon(AsyncCallback<std::monostate> callback) {
         callback(std::unexpected("rclone not found"));
         return;
     }
-    gchar* argv[] = {
-        const_cast<gchar*>(rclone_path.c_str()),
-        const_cast<gchar*>("rcd"),
-        const_cast<gchar*>("--config"),
-        const_cast<gchar*>(m_config_path.c_str()),
-        const_cast<gchar*>("--rc-no-auth"),
-        const_cast<gchar*>("--rc-addr"),
-        const_cast<gchar*>("localhost:5571"),
-        nullptr
+    std::vector<std::string> args = {
+        rclone_path, "rcd", "--config", m_config_path,
+        "--rc-no-auth", "--rc-addr", m_rc_addr
     };
+    args.insert(args.end(), m_extra_args.begin(), m_extra_args.end());
+    std::vector<gchar*> argv;
+    for (auto& arg : args) argv.push_back(arg.data());
+    argv.push_back(nullptr);
 
     // Redirect rclone's stdout/stderr to /dev/null so it doesn't pollute the console
     gint dev_null = open("/dev/null", O_RDWR);
 
-    GSpawnChildSetupFunc setup_func = dev_null >= 0 ? +[](gpointer data) {
-        int fd = GPOINTER_TO_INT(data);
-        if (fd >= 0) {
-            dup2(fd, STDOUT_FILENO);
-            dup2(fd, STDERR_FILENO);
-            close(fd);
+    struct ChildSetup { int dev_null; bool die_with_parent; };
+    ChildSetup child_setup{dev_null, m_die_with_parent};
+    GSpawnChildSetupFunc setup_func = [](gpointer data) {
+        auto* s = static_cast<ChildSetup*>(data);
+        if (s->die_with_parent) prctl(PR_SET_PDEATHSIG, SIGTERM);
+        if (s->dev_null >= 0) {
+            dup2(s->dev_null, STDOUT_FILENO);
+            dup2(s->dev_null, STDERR_FILENO);
+            close(s->dev_null);
         }
-    } : nullptr;
+    };
 
     GError* error = nullptr;
-    gboolean ok = g_spawn_async(nullptr, argv, nullptr,
+    gboolean ok = g_spawn_async(nullptr, argv.data(), nullptr,
         G_SPAWN_DO_NOT_REAP_CHILD,
         setup_func,
-        dev_null >= 0 ? GINT_TO_POINTER(dev_null) : nullptr,
+        &child_setup,
         &m_daemon_pid, &error);
 
     if (dev_null >= 0) close(dev_null);
@@ -207,51 +234,63 @@ void RcloneRc::spawn_daemon(AsyncCallback<std::monostate> callback) {
         GPid pid;
     };
     auto* pack = new WatchPack{this, m_daemon_pid};
-    m_child_watch_id = g_child_watch_add(pack->pid, [](GPid pid, gint status, gpointer user_data) {
+    m_child_watch_id = g_child_watch_add_full(G_PRIORITY_DEFAULT, pack->pid, [](GPid pid, gint status, gpointer user_data) {
         auto* p = static_cast<WatchPack*>(user_data);
         g_spawn_close_pid(pid);
         p->self->m_child_watch_id = 0;
         p->self->m_daemon_pid = 0;
-        delete p;
         g_warning("rclone rcd (pid %d) exited with status %d", (int)pid, status);
-    }, pack);
+    }, pack, [](gpointer data) { delete static_cast<WatchPack*>(data); });
 
-    // Give rclone rcd time to start, then verify it's up.
+    // Ask rclone rcd for its version until it answers, exits or runs out of time.
     // The sentinel (m_verify_cancelled) lets stop_daemon() abort the in-flight
     // HTTP call without a dangling-this dereference.
     struct VerifyPack {
         RcloneRc* self;
-        std::shared_ptr<AsyncCallback<std::monostate>> cb;
+        AsyncCallback<std::monostate> cb;
         std::shared_ptr<bool> cancelled;
+        int  attempts  = 0;
+        bool in_flight = false;
     };
     m_verify_cancelled = std::make_shared<bool>(false);
-    auto* verify_pack = new VerifyPack{
-        this,
-        std::make_shared<AsyncCallback<std::monostate>>(std::move(callback)),
-        m_verify_cancelled
-    };
-    // g_timeout_add_full: GDestroyNotify deletes verify_pack whether the timer
-    // fires naturally or is cancelled early via g_source_remove().
-    m_verify_timer_id = g_timeout_add_full(G_PRIORITY_DEFAULT, 1500,
+    auto verify = std::make_shared<VerifyPack>(
+        VerifyPack{this, std::move(callback), m_verify_cancelled});
+    // GDestroyNotify releases the timer's reference whether the timer ends
+    // naturally or is cancelled early via g_source_remove().
+    m_verify_timer_id = g_timeout_add_full(G_PRIORITY_DEFAULT, VERIFY_INTERVAL_MS,
         [](gpointer data) -> gboolean {
-            auto* p = static_cast<VerifyPack*>(data);
-            if (!*p->cancelled) {
-                p->self->rc_post("core/version", json::object(),
-                    [self = p->self, cb = p->cb, cancelled = p->cancelled](auto result) {
-                        if (*cancelled) return;
-                        if (result.has_value()) {
-                            (*cb)(std::monostate{});
-                        } else {
-                            g_warning("rclone rcd failed startup verification, terminating");
-                            self->stop_daemon();
-                            (*cb)(std::unexpected("rclone rcd failed to start"));
-                        }
-                    });
+            // Own reference: a callback may destroy `self`, which drops the timer's.
+            auto p = *static_cast<std::shared_ptr<VerifyPack>*>(data);
+            if (*p->cancelled) return G_SOURCE_REMOVE;
+            if (p->self->m_daemon_pid == 0) {
+                // The child watch saw it exit, e.g. on a bad option value.
+                p->self->m_verify_timer_id = 0;
+                *p->cancelled = true;
+                p->cb(std::unexpected("rclone rcd exited during startup"));
+                return G_SOURCE_REMOVE;
             }
-            return G_SOURCE_REMOVE;
+            if (p->in_flight) return G_SOURCE_CONTINUE;
+            p->in_flight = true;
+            p->attempts++;
+            p->self->rc_post("core/version", json::object(), [p](auto result) {
+                p->in_flight = false;
+                if (*p->cancelled) return;
+                if (!result.has_value()) {
+                    if (p->attempts < VERIFY_ATTEMPTS) return; // the timer tries again
+                    g_warning("rclone rcd failed startup verification, terminating");
+                    p->self->stop_daemon();
+                    p->cb(std::unexpected("rclone rcd failed to start"));
+                    return;
+                }
+                g_source_remove(p->self->m_verify_timer_id);
+                p->self->m_verify_timer_id = 0;
+                *p->cancelled = true;
+                p->cb(std::monostate{});
+            });
+            return G_SOURCE_CONTINUE;
         },
-        verify_pack,
-        [](gpointer data) { delete static_cast<VerifyPack*>(data); }
+        new std::shared_ptr<VerifyPack>(std::move(verify)),
+        [](gpointer data) { delete static_cast<std::shared_ptr<VerifyPack>*>(data); }
     );
 }
 
@@ -550,6 +589,7 @@ void RcloneRc::job_status(int64_t jobid, AsyncCallback<JobStatus> callback) {
         status.finished = j.value("finished", false);
         status.success = j.value("success", false);
         status.error = j.value("error", std::string{});
+        status.duration = j.value("duration", 0.0);
         if (j.contains("output") && j["output"].is_object())
             status.output_log = j["output"].value("output", std::string{});
         callback(std::move(status));

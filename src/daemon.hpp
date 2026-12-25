@@ -61,6 +61,10 @@ private:
     void defer_mount(size_t index, const std::string& reason);
     void schedule_mount_retry(size_t index, unsigned int delay_ms);
     void clear_mount_deferral(size_t index);
+    // The rclone process that runs this job: its own if it has a bandwidth
+    // limit, otherwise the shared one.
+    rclone::RcloneRc& rc_for(size_t index);
+    void release_limited_rc(size_t index);
     void on_mount_failed(size_t index, const std::string& error);
     void on_network_changed(bool available);
     void on_job_completed(size_t index, bool success, const std::string& error_msg = "",
@@ -85,6 +89,9 @@ private:
         bool              bisync_force_resync   = false; // consumed once by on_run_job to add resync:true
         bool              bisync_resync_retried = false; // single-shot guard against retry loops
         rclone::SyncStats last_stats;
+        // rclone's bandwidth limit covers a whole process, so a job with a limit
+        // runs in an rclone of its own. Null for jobs without one.
+        std::shared_ptr<rclone::RcloneRc> limited_rc;
 
         // Watch mode (inotify/Gio::FileMonitor-triggered runs)
         std::unique_ptr<watch::DirectoryWatcher> watcher; // null if watch inactive for this job

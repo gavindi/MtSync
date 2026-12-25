@@ -24,17 +24,26 @@
 #include <giomm.h>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace mtsync::rclone {
 
 class RcloneRc {
 public:
-    RcloneRc(std::string addr = "localhost", int port = 5571);
+    // extra_args are added to the rclone rcd command line if this object has to
+    // start the process.
+    RcloneRc(std::string addr = "localhost", int port = 5571,
+             std::vector<std::string> extra_args = {});
     ~RcloneRc();
+
+    // A TCP port on localhost that is free right now, or 0 if none was found.
+    static int find_free_port();
 
     // Daemon lifecycle
     void ensure_daemon(AsyncCallback<std::monostate> callback);
     void stop_daemon();
+    // Have the kernel end the rclone process if Mt. Sync dies without stopping it.
+    void set_die_with_parent(bool on) { m_die_with_parent = on; }
     bool is_daemon_running() const { return m_daemon_pid != 0; }
 
     // Async RC API calls
@@ -70,8 +79,11 @@ public:
     void options_info(AsyncCallback<nlohmann::json> callback);
 
 private:
+    std::string m_rc_addr;  // host:port
     std::string m_base_url;
+    std::vector<std::string> m_extra_args;
     std::string m_config_path;
+    bool m_die_with_parent = false;
     SoupSession* m_session = nullptr;
     GPid m_daemon_pid = 0;
     guint m_child_watch_id = 0;
