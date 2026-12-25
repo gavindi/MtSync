@@ -139,6 +139,12 @@ jobs:
           RPM_LIBS="mesa-libGL mesa-libEGL mesa-libgbm libdrm fontconfig freetype harfbuzz fribidi libX11 libX11-xcb libxcb libwayland-client expat gmp libgpg-error libcom_err zlib-ng-compat"
           run() {
             echo "::group::$1"
+            # The registry sometimes refuses pulls from runner IPs for a while
+            for attempt in 1 2 3 4 5; do
+              docker pull -q "$1" && break
+              echo "::warning::pull of $1 failed (attempt $attempt), retrying in 60s"
+              sleep 60
+            done
             docker run --rm -v "$PWD:/w" -w /w -e APPIMAGE_EXTRACT_AND_RUN=1 \
               -e DEBIAN_FRONTEND=noninteractive "$1" bash -ec "$2 && ./mtsync_*.AppImage --help"
             echo "::endgroup::"

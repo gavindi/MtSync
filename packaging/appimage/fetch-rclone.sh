@@ -21,12 +21,12 @@ name="rclone-v${RCLONE_VERSION}-linux-amd64"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
-curl -fsSL -o "$tmp/$name.zip" "https://downloads.rclone.org/v${RCLONE_VERSION}/${name}.zip"
+curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o "$tmp/$name.zip" "https://downloads.rclone.org/v${RCLONE_VERSION}/${name}.zip"
 echo "${RCLONE_SHA256}  $tmp/$name.zip" | sha256sum -c --quiet -
 unzip -q "$tmp/$name.zip" -d "$tmp"
 
 install -Dm755 "$tmp/$name/rclone" "$APPDIR/usr/bin/rclone"
-curl -fsSL -o "$tmp/COPYING" "https://raw.githubusercontent.com/rclone/rclone/v${RCLONE_VERSION}/COPYING"
+curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o "$tmp/COPYING" "https://raw.githubusercontent.com/rclone/rclone/v${RCLONE_VERSION}/COPYING"
 install -Dm644 "$tmp/COPYING"      "$APPDIR/usr/share/doc/rclone/COPYING"
 
 echo "Bundled $("$APPDIR/usr/bin/rclone" version | head -1) into $APPDIR"

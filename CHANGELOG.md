@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.40 — Desktop Launch Fix
+
+- **Mt. Sync opened only on every second launch** (#22): with **Start minimized to tray** on and Mt. Sync already in the tray (for example, from **Start daemon on login**), clicking its desktop icon started it with the window hidden, and only a second click showed the window. Launching Mt. Sync while it is in the tray now always opens the window
+- **Start minimized to tray** still applies when Mt. Sync isn't running: the first launch goes to the tray, and the next one opens the window
+
 ## 0.9.39 — Location Picker and Path Examples
 
 - **Browse for a job's source and destination**: the job dialog's **Source** and **Destination** fields each have a folder button. It opens a list of your remotes and this computer's folders, starting at the path already in the field. Double-click a folder to open it, then click **Select** to use the folder being shown, or select one folder in the list to use that one. The line at the bottom shows what you will get

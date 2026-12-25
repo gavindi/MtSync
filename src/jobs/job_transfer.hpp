@@ -21,7 +21,7 @@
 // Job import/export: the file format and its validation. No GTK here.
 //
 // An export file looks like:
-//   { "format": "mtsync-jobs", "version": 1, "app_version": "0.9.39",
+//   { "format": "mtsync-jobs", "version": 1, "app_version": "0.9.40",
 //     "exported_at": "2026-12-17T10:00:00+00:00", "jobs": [ <Job>, ... ] }
 // A raw jobs.json ({"jobs": [...]}, no "format") is accepted on import too.
 

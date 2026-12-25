@@ -33,10 +33,10 @@ DESTDIR="$APPDIR" cmake --install "$BUILD"
 packaging/appimage/fetch-rclone.sh "$APPDIR"
 
 ( cd "$BUILD"
-  [[ -x linuxdeploy ]] || { curl -fsSL -o linuxdeploy \
+  [[ -x linuxdeploy ]] || { curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o linuxdeploy \
       https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
       chmod +x linuxdeploy; }
-  [[ -f linuxdeploy-plugin-gtk.sh ]] || { curl -fsSL -o linuxdeploy-plugin-gtk.sh \
+  [[ -f linuxdeploy-plugin-gtk.sh ]] || { curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o linuxdeploy-plugin-gtk.sh \
       https://raw.githubusercontent.com/linuxdeploy/linuxdeploy-plugin-gtk/master/linuxdeploy-plugin-gtk.sh
       chmod +x linuxdeploy-plugin-gtk.sh; }
   rm -f ./*.AppImage

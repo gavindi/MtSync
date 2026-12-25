@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.40" date="2026-12-25">
+      <description>
+        <p>Fixed the window opening only on every second launch when "Start minimized to tray" was on and Mt. Sync was already in the tray. Launching it now always opens the window in that case.</p>
+      </description>
+    </release>
     <release version="0.9.39" date="2026-12-25">
       <description>
         <p>The job dialog's Source and Destination fields now have a button for choosing a folder from your remotes or this computer. Files can be picked for the source too, and are added to the job's filters.</p>

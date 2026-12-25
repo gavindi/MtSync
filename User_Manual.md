@@ -336,7 +336,7 @@ Switches save as soon as you toggle them. Text fields save when you finish editi
 | Setting | Description |
 |---------|-------------|
 | **Start daemon on login** | Automatically launch the Mt. Sync background process when you log in, so scheduled jobs and mounts are available even without opening the app window |
-| **Start minimized to tray** | Launch to the system tray instead of opening the main window |
+| **Start minimized to tray** | When Mt. Sync isn't already running, launch to the system tray instead of opening the main window. If it is already in the tray, launching it opens the window |
 | **Shutdown daemon when closing application** | When off, the daemon (and any active jobs or mounts) keeps running after you close the window |
 
 ### Transfers

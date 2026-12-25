@@ -45,7 +45,9 @@ protected:
     void on_activate() override;
 
 private:
-    void ensure_daemon_running();
+    // Connects to the daemon, starting it if needed. Returns true only if it
+    // was already running before this call.
+    bool ensure_daemon_running();
 
     MtSyncWindow* m_window = nullptr;
     rclone::RcloneManager m_rclone_manager;

@@ -40,7 +40,7 @@ Glib::RefPtr<MtSyncApplication> MtSyncApplication::create() {
     return Glib::make_refptr_for_instance(new MtSyncApplication());
 }
 
-void MtSyncApplication::ensure_daemon_running() {
+bool MtSyncApplication::ensure_daemon_running() {
     m_daemon_proxy = std::make_unique<DaemonProxy>();
 
     if (!m_daemon_proxy->connect()) {
@@ -62,21 +62,24 @@ void MtSyncApplication::ensure_daemon_running() {
             g_usleep(100000);
             if (m_daemon_proxy->connect()) {
                 g_message("Connected to daemon");
-                return;
+                return false;
             }
         }
 
         g_warning("Could not connect to daemon after spawning");
         m_daemon_proxy.reset();
-    } else {
-        g_message("Connected to existing daemon");
+        return false;
     }
+
+    g_message("Connected to existing daemon");
+    return true;
 }
 
 void MtSyncApplication::on_activate() {
     bool first_create = !m_window;
+    bool daemon_was_running = false;
     if (!m_window) {
-        ensure_daemon_running();
+        daemon_was_running = ensure_daemon_running();
 
         m_window = Gtk::make_managed<MtSyncWindow>(m_rclone_manager, m_daemon_proxy.get(),
                                                     m_settings);
@@ -90,7 +93,9 @@ void MtSyncApplication::on_activate() {
                 });
         }
     }
-    if (m_force_show || !first_create || !m_settings.start_minimized)
+    // start_minimized only applies when this launch is what puts the app in the
+    // tray. If the daemon was already there, the user is asking for the window (#22).
+    if (m_force_show || !first_create || daemon_was_running || !m_settings.start_minimized)
         m_window->present();
 
     if (first_create && m_settings.show_welcome_on_startup) {
