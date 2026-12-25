@@ -58,11 +58,6 @@ const char* symbolic_for_type(const std::string& type) {
         {"smb",      "folder-remote-symbolic"},
         {"webdav",   "folder-remote-symbolic"},
         {"http",     "web-browser-symbolic"},
-        {"alias",    "folder-symbolic"},
-        {"union",    "folder-symbolic"},
-        {"combine",  "folder-symbolic"},
-        {"cache",    "folder-symbolic"},
-        {"chunker",  "folder-symbolic"},
         {"compress", "package-x-generic-symbolic"},
     };
     auto it = icons.find(type);

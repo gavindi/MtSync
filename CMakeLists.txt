@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(MtSync VERSION 0.9.37 LANGUAGES C CXX)
+project(MtSync VERSION 0.9.38 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -93,6 +93,28 @@ set(PROVIDER_ICONS
     "${PROVIDER_ICON_DIR}/jottacloud.svg"      "${PROVIDER_ICON_DIR}/jottacloud-dark.svg"
     "${PROVIDER_ICON_DIR}/putio.svg"           "${PROVIDER_ICON_DIR}/putio-dark.svg"
     "${PROVIDER_ICON_DIR}/premiumize.svg"      "${PROVIDER_ICON_DIR}/premiumize-dark.svg"
+    "${PROVIDER_ICON_DIR}/netstorage.svg"      "${PROVIDER_ICON_DIR}/netstorage-dark.svg"
+    "${PROVIDER_ICON_DIR}/iclouddrive.svg"     "${PROVIDER_ICON_DIR}/iclouddrive-dark.svg"
+    "${PROVIDER_ICON_DIR}/cloudinary.svg"      "${PROVIDER_ICON_DIR}/cloudinary-dark.svg"
+    "${PROVIDER_ICON_DIR}/fichier.svg"         "${PROVIDER_ICON_DIR}/fichier-dark.svg"
+    "${PROVIDER_ICON_DIR}/filefabric.svg"      "${PROVIDER_ICON_DIR}/filefabric-dark.svg"
+    "${PROVIDER_ICON_DIR}/gofile.svg"          "${PROVIDER_ICON_DIR}/gofile-dark.svg"
+    "${PROVIDER_ICON_DIR}/hidrive.svg"         "${PROVIDER_ICON_DIR}/hidrive-dark.svg"
+    "${PROVIDER_ICON_DIR}/imagekit.svg"        "${PROVIDER_ICON_DIR}/imagekit-dark.svg"
+    "${PROVIDER_ICON_DIR}/linkbox.svg"         "${PROVIDER_ICON_DIR}/linkbox-dark.svg"
+    "${PROVIDER_ICON_DIR}/opendrive.svg"       "${PROVIDER_ICON_DIR}/opendrive-dark.svg"
+    "${PROVIDER_ICON_DIR}/pikpak.svg"          "${PROVIDER_ICON_DIR}/pikpak-dark.svg"
+    "${PROVIDER_ICON_DIR}/pixeldrain.svg"      "${PROVIDER_ICON_DIR}/pixeldrain-dark.svg"
+    "${PROVIDER_ICON_DIR}/quatrix.svg"         "${PROVIDER_ICON_DIR}/quatrix-dark.svg"
+    "${PROVIDER_ICON_DIR}/sia.svg"             "${PROVIDER_ICON_DIR}/sia-dark.svg"
+    "${PROVIDER_ICON_DIR}/sugarsync.svg"       "${PROVIDER_ICON_DIR}/sugarsync-dark.svg"
+    "${PROVIDER_ICON_DIR}/ulozto.svg"          "${PROVIDER_ICON_DIR}/ulozto-dark.svg"
+    "${PROVIDER_ICON_DIR}/uptobox.svg"         "${PROVIDER_ICON_DIR}/uptobox-dark.svg"
+    "${PROVIDER_ICON_DIR}/chunker.svg"         "${PROVIDER_ICON_DIR}/chunker-dark.svg"
+    "${PROVIDER_ICON_DIR}/combine.svg"         "${PROVIDER_ICON_DIR}/combine-dark.svg"
+    "${PROVIDER_ICON_DIR}/union.svg"           "${PROVIDER_ICON_DIR}/union-dark.svg"
+    "${PROVIDER_ICON_DIR}/alias.svg"           "${PROVIDER_ICON_DIR}/alias-dark.svg"
+    "${PROVIDER_ICON_DIR}/cache.svg"           "${PROVIDER_ICON_DIR}/cache-dark.svg"
 )
 
 add_custom_command(

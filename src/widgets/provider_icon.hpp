@@ -23,7 +23,7 @@
 
 namespace mtsync {
 
-// Shows the icon for an rclone remote type on img: the bundled brand logo
+// Shows the icon for an rclone remote type on img: the bundled icon
 // (dark variant in dark mode) when there is one, otherwise a symbolic icon.
 //
 // type is the rclone config "type" value, which is also the provider Name

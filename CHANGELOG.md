@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.38 — More Provider Icons
+
+- **Icons for 14 more providers**: **1Fichier**, **File Fabric**, **Gofile**, **HiDrive**, **ImageKit**, **Linkbox**, **OpenDrive**, **PikPak**, **Pixeldrain**, **Quatrix**, **Sia**, **SugarSync**, **Uloz.to** and **Uptobox** now have their own icon instead of the generic server icon. They appear in the provider list, the Remotes tab and the Browse remote dropdown, in light and dark mode
+- **Simplified drawings**: Simple Icons, the source of the other provider icons, has no logo for these providers. The new icons are single-colour drawings based on each provider's logo, not the official artwork. File Fabric uses the cloud from the logo of its maker, Storage Made Easy. No Uptobox logo could be found, so it has a badge with the letters UB
+- **Distinct icons for rclone's wrapper types**: **Alias**, **Cache**, **Chunker**, **Combine** and **Union** all showed the same folder icon. Each now has its own: a folder with an arrow, a folder with a clock, a file cut into slices, two folders above a larger one, and two overlapping circles
+
 ## 0.9.37 — Job Import and Export
 
 - **Export jobs**: the new **⋮** menu next to the **+** button in the Jobs tab has **Export Jobs…**. It lists every job with a checkbox, all ticked. Untick the jobs you don't want, click **Export…** and choose where to save the file (`mtsync-jobs.json` by default). The file holds each job's settings and the names of the remotes it uses. It doesn't hold the remotes themselves or their passwords and tokens, which stay in rclone's config. Run state (running, mounted, last run time and result) is left out

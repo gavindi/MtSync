@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.38" date="2026-12-25">
+      <description>
+        <p>Fourteen more providers have their own icon instead of the generic server icon: 1Fichier, File Fabric, Gofile, HiDrive, ImageKit, Linkbox, OpenDrive, PikPak, Pixeldrain, Quatrix, Sia, SugarSync, Uloz.to and Uptobox. Alias, Cache, Chunker, Combine and Union remotes, which all showed the same folder icon, now each have a different one.</p>
+      </description>
+    </release>
     <release version="0.9.37" date="2026-12-17">
       <description>
         <p>Jobs can now be exported to a file and imported from one, from the menu in the Jobs tab. Export lets you pick which jobs to save. Import asks what to do with jobs you already have, turns off schedules, watch mode and mount at start-up until you check the jobs, and names any remotes that are not set up on this computer.</p>
