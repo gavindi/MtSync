@@ -65,6 +65,12 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.39" date="2026-12-25">
+      <description>
+        <p>The job dialog's Source and Destination fields now have a button for choosing a folder from your remotes or this computer. Files can be picked for the source too, and are added to the job's filters.</p>
+        <p>The job dialog now shows example paths below the Source and Destination fields, for both local folders and remotes. The examples change to suit Mount jobs.</p>
+      </description>
+    </release>
     <release version="0.9.38" date="2026-12-25">
       <description>
         <p>Fourteen more providers have their own icon instead of the generic server icon: 1Fichier, File Fabric, Gofile, HiDrive, ImageKit, Linkbox, OpenDrive, PikPak, Pixeldrain, Quatrix, Sia, SugarSync, Uloz.to and Uptobox. Alias, Cache, Chunker, Combine and Union remotes, which all showed the same folder icon, now each have a different one.</p>

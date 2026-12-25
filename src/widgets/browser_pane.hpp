@@ -23,6 +23,7 @@
 #include "widgets/file_row.hpp"
 #include <gtkmm.h>
 #include <functional>
+#include <memory>
 #include <string>
 #include <utility>
 #include <vector>
@@ -42,6 +43,22 @@ struct DragPayload {
 class BrowserPane : public Gtk::Box {
 public:
     explicit BrowserPane(rclone::RcloneManager& manager);
+
+    // Folder to open first instead of the Local home folder: a full local path
+    // or "remote:path". Anything else, or a remote that isn't configured, falls
+    // back to Local home. Call before the pane is first shown.
+    void set_start_location(const std::string& path) { m_start_location = path; }
+
+    // Offer only the local filesystem. Call before the pane is first shown.
+    void set_local_only();
+
+    // True when the list shows the current folder's contents. While loading or
+    // after an error the previous folder's rows and selection are still in the
+    // model, so get_selected_files() must not be used.
+    bool is_ready() const { return m_content_state == "files" || m_content_state == "empty"; }
+
+    // Emitted when the selection or the content state changes
+    sigc::signal<void()> signal_state_changed;
 
     // Called by parent to populate the remote dropdown on first map
     void load_remotes();
@@ -78,6 +95,9 @@ public:
 
     // Join an rclone folder path ("/", "/a", "remote:", "remote:a") and a name.
     static std::string join_rclone_path(const std::string& dir, const std::string& name);
+
+    // Escape rclone filter wildcards so a name matches only itself
+    static std::string escape_glob(const std::string& name);
 
 private:
     rclone::RcloneManager& m_manager;
@@ -120,6 +140,10 @@ private:
     uint64_t                       m_load_generation = 0;
     bool                           m_initialized     = false;
     std::string                    m_content_state;
+    std::string                    m_start_location;
+    bool                           m_local_only      = false;
+    // The pane may be closed while rclone is still listing; callbacks check this
+    std::shared_ptr<bool>          m_alive = std::make_shared<bool>(true);
 
     // Drag and drop
     std::function<const DragPayload*()> m_drag_query;
@@ -128,6 +152,7 @@ private:
     void setup_header();
     void build_column_view();
     void on_remote_selection_changed();
+    void open_location(guint dropdown_index, const std::string& remote, std::string path);
     void navigate(const std::string& path);
     void rebuild_breadcrumbs();
     void on_item_activated(guint position);

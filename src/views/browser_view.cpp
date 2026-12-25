@@ -281,7 +281,7 @@ void BrowserView::start_transfer(DragPayload payload, BrowserPane* target,
     includes.reserve(payload.items.size());
     for (auto& [name, is_dir] : payload.items) {
         // Anchored to the source folder so "a.txt" doesn't also match "sub/a.txt"
-        auto pattern = "/" + escape_glob(name);
+        auto pattern = "/" + BrowserPane::escape_glob(name);
         includes.push_back(is_dir ? pattern + "/**" : pattern);
     }
 
@@ -331,18 +331,6 @@ void BrowserView::show_toast(const std::string& message) {
     auto* overlay = gtk_widget_get_ancestor(GTK_WIDGET(gobj()), ADW_TYPE_TOAST_OVERLAY);
     if (!overlay) return;
     adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(overlay), adw_toast_new(message.c_str()));
-}
-
-// static
-std::string BrowserView::escape_glob(const std::string& name) {
-    std::string out;
-    out.reserve(name.size());
-    for (char c : name) {
-        if (c == '\\' || c == '*' || c == '?' || c == '[' || c == ']' || c == '{' || c == '}')
-            out += '\\';
-        out += c;
-    }
-    return out;
 }
 
 void BrowserView::set_active_pane(BrowserPane* pane) {

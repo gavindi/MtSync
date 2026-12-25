@@ -29,6 +29,7 @@ namespace mtsync {
 
 namespace rclone { class RcloneManager; }
 class CompareDialog;
+class LocationPickerDialog;
 
 class JobEditDialog : public Gtk::Window {
 public:
@@ -55,6 +56,8 @@ private:
     Gtk::Widget* m_type_combo              = nullptr;
     Gtk::Widget* m_source_entry            = nullptr;
     Gtk::Widget* m_dest_entry              = nullptr;
+    Gtk::Label*  m_source_hint             = nullptr;
+    Gtk::Label*  m_dest_hint               = nullptr;
     Gtk::Widget* m_includes_entry          = nullptr;
     Gtk::Widget* m_dry_run_switch          = nullptr;
     Gtk::Widget* m_bisync_switch           = nullptr;
@@ -98,6 +101,11 @@ private:
     // Dry-run preview opened from m_dry_run_btn
     std::unique_ptr<CompareDialog> m_compare_dialog;
 
+    // Picker opened from the button in the source or destination row
+    std::unique_ptr<LocationPickerDialog> m_picker;
+    // Filter text the picker last wrote; empty if it wrote none
+    std::string m_picked_filters;
+
     void setup_ui(rclone::JobType initial_type,
                   const std::string& initial_src,
                   const std::string& initial_dst);
@@ -116,6 +124,8 @@ private:
     void update_preview();
     void refresh_calendar_marks();
 
+    void update_path_hints();
+    void open_picker(bool for_source);
     void update_dry_run_btn();
     void on_dry_run();
     void on_commit();

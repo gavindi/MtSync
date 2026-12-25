@@ -20,6 +20,7 @@
 #include "jobs/job_transfer.hpp"
 #include "rclone/cron_utils.hpp"
 #include "views/compare_dialog.hpp"
+#include "views/location_picker_dialog.hpp"
 #include "settings.hpp"
 #include "watch/directory_watcher.hpp"
 #include "widgets/adw_wrapper.hpp"
@@ -142,23 +143,69 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
         job_type_to_index(initial_type));
     adw::preferences_group_add(group, m_type_combo);
 
+    // Example line shown below a path entry. AdwPreferencesGroup places a
+    // non-row widget under its list, so each path entry has to end its own
+    // group. Don't make the example a row inside the list: GtkListBox can't
+    // step over an unfocusable row, so Tab would skip the rest of the form.
+    auto add_path_hint = [](Gtk::Widget* entry_group, Gtk::Widget* entry) {
+        auto* label = Gtk::make_managed<Gtk::Label>();
+        label->set_xalign(0.0f);
+        label->set_wrap(true);
+        label->set_wrap_mode(Pango::WrapMode::WORD_CHAR);
+        label->set_margin_top(6);
+        label->set_margin_start(12);
+        label->set_margin_end(12);
+        label->add_css_class("caption");
+        label->add_css_class("dim-label");
+        adw::preferences_group_add(entry_group, label);
+
+        // Keyboard focus lands on the inner GtkText, so describe that one
+        gtk_accessible_update_relation(
+            GTK_ACCESSIBLE(gtk_editable_get_delegate(GTK_EDITABLE(entry->gobj()))),
+            GTK_ACCESSIBLE_RELATION_DESCRIBED_BY, label->gobj(), nullptr, -1);
+        return label;
+    };
+
+    auto add_picker_button = [this](Gtk::Widget* entry, bool for_source, const char* label) {
+        auto* btn = Gtk::make_managed<Gtk::Button>();
+        btn->set_icon_name("folder-open-symbolic");
+        btn->add_css_class("flat");
+        btn->set_valign(Gtk::Align::CENTER);
+        btn->set_tooltip_text(label);
+        gtk_accessible_update_property(GTK_ACCESSIBLE(btn->gobj()),
+            GTK_ACCESSIBLE_PROPERTY_LABEL, label, -1);
+        btn->signal_clicked().connect([this, for_source]() { open_picker(for_source); });
+        adw_entry_row_add_suffix(ADW_ENTRY_ROW(entry->gobj()), GTK_WIDGET(btn->gobj()));
+    };
+
     // Source
     m_source_entry = adw::entry_row();
-    adw::preferences_row_set_title(m_source_entry, _("Source (remote:path)"));
+    adw::preferences_row_set_title(m_source_entry, _("Source"));
     if (!initial_src.empty())
         adw::entry_row_set_text(m_source_entry, initial_src.c_str());
     else if (m_editing)
         adw::entry_row_set_text(m_source_entry, m_editing->source.c_str());
     adw::preferences_group_add(group, m_source_entry);
+    add_picker_button(m_source_entry, true, _("Browse for the source"));
+    m_source_hint = add_path_hint(group, m_source_entry);
 
     // Destination
+    group = adw::preferences_group();
+    vbox->append(*group);
     m_dest_entry = adw::entry_row();
-    adw::preferences_row_set_title(m_dest_entry, _("Destination (remote:path)"));
+    adw::preferences_row_set_title(m_dest_entry, _("Destination"));
     if (!initial_dst.empty())
         adw::entry_row_set_text(m_dest_entry, initial_dst.c_str());
     else if (m_editing)
         adw::entry_row_set_text(m_dest_entry, m_editing->destination.c_str());
     adw::preferences_group_add(group, m_dest_entry);
+    add_picker_button(m_dest_entry, false, _("Browse for the destination"));
+    m_dest_hint = add_path_hint(group, m_dest_entry);
+    update_path_hints();
+
+    // Remaining options
+    group = adw::preferences_group();
+    vbox->append(*group);
 
     // File filters
     m_includes_entry = adw::entry_row();
@@ -583,6 +630,7 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
             self->m_dry_run_switch->set_visible(sel != 3);            // Not for Mount
             self->m_enable_checksum_switch->set_visible(sel != 3);    // Not for Mount
             self->m_watch_switch->set_visible(sel != 3);              // Not for Mount
+            self->update_path_hints();
             self->update_dry_run_btn();
             self->set_default_size(460, 1);
         }), this);
@@ -669,6 +717,52 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     // Initial preview
     update_preview();
     update_dry_run_btn();
+}
+
+void JobEditDialog::update_path_hints() {
+    // A mount goes from a remote to a local folder; the other types accept
+    // either kind of path at both ends.
+    bool mount = index_to_job_type(adw::combo_row_get_selected(m_type_combo))
+              == rclone::JobType::Mount;
+    m_source_hint->set_text(mount
+        ? _("Example: onedrive:Documents")
+        : _("Example: /home/username/Documents or onedrive:Documents"));
+    m_dest_hint->set_text(mount
+        ? _("Example: /home/username/OneDrive")
+        : _("Example: onedrive:Documents or /home/username/Documents"));
+}
+
+void JobEditDialog::open_picker(bool for_source) {
+    bool mount = index_to_job_type(adw::combo_row_get_selected(m_type_combo))
+              == rclone::JobType::Mount;
+    auto* entry = for_source ? m_source_entry : m_dest_entry;
+
+    LocationPickerDialog::Options options;
+    options.title       = for_source ? _("Choose Source") : _("Choose Destination");
+    options.start_path  = adw::entry_row_get_text(entry);
+    options.allow_files = for_source && !mount;  // Mount has no filters
+    options.local_only  = !for_source && mount;  // the mount point is a local folder
+
+    m_picker = std::make_unique<LocationPickerDialog>(m_manager, options,
+        [this, entry, for_source](LocationPickerDialog::Location loc) {
+            adw::entry_row_set_text(entry, loc.path.c_str());
+            if (!for_source) return;
+
+            std::string filters;
+            for (auto& inc : loc.includes) {
+                if (!filters.empty()) filters += ' ';
+                filters += inc;
+            }
+            // Picked files replace the filters. For a whole folder, drop filters
+            // left from an earlier pick, but keep any the user typed or edited.
+            if (!filters.empty()
+                || (!m_picked_filters.empty()
+                    && m_picked_filters == adw::entry_row_get_text(m_includes_entry)))
+                adw::entry_row_set_text(m_includes_entry, filters.c_str());
+            m_picked_filters = filters;
+        });
+    m_picker->set_transient_for(*this);
+    m_picker->present();
 }
 
 void JobEditDialog::update_dry_run_btn() {

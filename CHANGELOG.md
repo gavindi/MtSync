@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.39 — Location Picker and Path Examples
+
+- **Browse for a job's source and destination**: the job dialog's **Source** and **Destination** fields each have a folder button. It opens a list of your remotes and this computer's folders, starting at the path already in the field. Double-click a folder to open it, then click **Select** to use the folder being shown, or select one folder in the list to use that one. The line at the bottom shows what you will get
+- **Pick files for the source**: select files, or several items, and Source is set to the folder that holds them. The items go into **File Include Filters**, replacing what was there, so only they are transferred. A space in a name is written as `?`, which matches any one character, because the filter field uses spaces to separate patterns
+- **Mount jobs**: the Source picker takes a folder only, and the Destination picker shows only this computer's folders
+- **Examples below the path fields**: the job dialog now shows an example in grey below **Source** and **Destination**, such as `/home/username/Documents or onedrive:Documents`. The fields used to say only `remote:path`, which didn't show that a folder on your computer works too. The examples stay visible while you type
+- **Examples match the job type**: for a **Mount** job, Source shows a remote and Destination shows a local folder
+- **User manual corrected**: it gave `local:/absolute/path` as the format for a local folder. That only works if you have a remote named `local`. Enter the plain path instead, such as `/home/username/Documents`
+- **Translations**: the new text is translated in `po/fr.po` and `po/de.po`
+
 ## 0.9.38 — More Provider Icons
 
 - **Icons for 14 more providers**: **1Fichier**, **File Fabric**, **Gofile**, **HiDrive**, **ImageKit**, **Linkbox**, **OpenDrive**, **PikPak**, **Pixeldrain**, **Quatrix**, **Sia**, **SugarSync**, **Uloz.to** and **Uptobox** now have their own icon instead of the generic server icon. They appear in the provider list, the Remotes tab and the Browse remote dropdown, in light and dark mode

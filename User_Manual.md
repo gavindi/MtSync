@@ -147,14 +147,22 @@ The Add/Edit Job dialog is split into three tabs.
 | Field | Description |
 |-------|-------------|
 | **Type** | Copy, Move, Sync, or Mount |
-| **Source** | The location to read from. Format: `remotename:path/to/folder` or `local:/absolute/path` |
-| **Destination** | The location to write to. Same format as Source |
+| **Source** | The location to read from. Either a folder on your computer, written as a full path (`/home/username/Documents`), or a folder on a remote, written as the remote's name, a colon and the path (`onedrive:Documents`). Use the name the remote has in the **Remotes** tab. For Mount, this is the remote to mount |
+| **Destination** | The location to write to. Same format as Source. For Mount, this is the local folder where the remote will appear (`/home/username/OneDrive`) |
 | **File Filters** | Space-separated glob patterns to limit which files are included. Example: `*.jpg *.png` transfers only images. Leave blank for all files |
 | **Dry Run** | **On by default.** Simulates the transfer without moving any data — great for checking what would happen. Turn this **off** when you are ready to perform the real transfer |
 | **Bi-directional** | (Sync only) Sync changes in both directions |
 | **Enable Checksum** | Verifies every file's integrity byte-for-byte after transfer. Slower, but catches corruption |
 | **Mount at Start-up** | (Mount only) Automatically re-mount this location each time Mt. Sync's daemon starts. The remote is mounted only once it responds. If it can't be reached (for example, the network isn't up yet at login), the Activity Log shows **DEFERRED** and Mt. Sync keeps retrying in the background, straight away when the network comes up and otherwise every few minutes |
 | **VFS Cache Mode** | (Mount only) Controls local file caching. `off` = no cache; `minimal` = metadata only; `writes` = cache writes; `full` = full read/write cache (best performance, uses local storage) |
+
+**Choosing a location:** the folder button at the end of the Source and Destination fields opens a list of your remotes and this computer's folders, so you don't have to type the path. Pick **Local** or a remote from the dropdown and double-click folders to open them. The line at the bottom shows what **Select** will use:
+
+- With nothing selected in the list, the folder being shown
+- With one folder selected, that folder
+- With files or several items selected (Source only), the folder being shown. The items are put in **File Filters**, replacing what was there, so only they are transferred. A space in a name is written as `?`, which matches any one character
+
+For a Mount job, Source takes a folder only, and Destination shows only this computer's folders.
 
 ### Schedule Tab
 

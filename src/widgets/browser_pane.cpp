@@ -18,6 +18,7 @@
 
 #include "widgets/browser_pane.hpp"
 #include "widgets/provider_icon.hpp"
+#include "watch/directory_watcher.hpp"
 #include "sandbox.hpp"
 #include "rclone/error_hints.hpp"
 #include <adwaita.h>
@@ -343,6 +344,8 @@ void BrowserPane::setup_header() {
 void BrowserPane::build_column_view() {
     m_sort_model     = Gtk::SortListModel::create(m_list_store, {});
     m_file_selection = Gtk::MultiSelection::create(m_sort_model);
+    m_file_selection->signal_selection_changed().connect(
+        [this](guint, guint) { signal_state_changed.emit(); });
 
     m_column_view = Gtk::make_managed<Gtk::ColumnView>(m_file_selection);
     m_column_view->set_vexpand(true);
@@ -480,7 +483,7 @@ void BrowserPane::setup_drag_and_drop() {
     drag->set_actions(Gdk::DragAction::COPY | Gdk::DragAction::MOVE);
     drag->signal_prepare().connect(
         [this](double x, double y) -> Glib::RefPtr<Gdk::ContentProvider> {
-            if (m_content_state != "files") return {};
+            if (!m_drag_query || m_content_state != "files") return {};
             // Only start from a file row; this keeps drags on the column headers
             // (resize, sort) and on empty space from moving files.
             Glib::RefPtr<FileObject> pressed;
@@ -629,6 +632,18 @@ std::string BrowserPane::join_rclone_path(const std::string& dir, const std::str
     return dir + "/" + name;
 }
 
+// static
+std::string BrowserPane::escape_glob(const std::string& name) {
+    std::string out;
+    out.reserve(name.size());
+    for (char c : name) {
+        if (c == '\\' || c == '*' || c == '?' || c == '[' || c == ']' || c == '{' || c == '}')
+            out += '\\';
+        out += c;
+    }
+    return out;
+}
+
 void BrowserPane::load_remotes() {
     // Block signal while rebuilding to avoid double-trigger
     m_dropdown_conn.block();
@@ -640,14 +655,56 @@ void BrowserPane::load_remotes() {
     m_remote_dropdown->set_selected(0);
 
     m_dropdown_conn.unblock();
-    on_remote_selection_changed(); // navigate to Local home
 
-    m_manager.cli().list_remotes([this](auto result) {
-        if (!result.has_value()) return;
-        m_remotes = std::move(result.value());
-        for (auto& r : m_remotes)
-            m_remote_string_list->append(Glib::ustring(r.name));
+    auto start = std::exchange(m_start_location, {});
+    bool start_remote = !m_local_only && !watch::is_local_path(start);
+    if (start_remote) {
+        // The remote can't be selected until the list below arrives
+        m_current_remote.clear();
+        show_content_state("loading");
+    } else if (start.starts_with('/')) {
+        open_location(0, "Local", start);
+    } else {
+        on_remote_selection_changed(); // navigate to Local home
+    }
+    if (m_local_only) return;
+
+    m_manager.cli().list_remotes(
+        [this, start, start_remote, weak_alive = std::weak_ptr<bool>(m_alive)](auto result) {
+        if (weak_alive.expired()) return;
+        if (result.has_value()) {
+            m_remotes = std::move(result.value());
+            for (auto& r : m_remotes)
+                m_remote_string_list->append(Glib::ustring(r.name));
+        }
+        if (!start_remote) return;
+        auto colon = start.find(':');
+        for (size_t i = 0; i < m_remotes.size(); ++i) {
+            if (m_remotes[i].name != start.substr(0, colon)) continue;
+            open_location(static_cast<guint>(i + 1), m_remotes[i].name, start.substr(colon + 1));
+            return;
+        }
+        on_remote_selection_changed(); // unknown remote: Local home
     });
+}
+
+void BrowserPane::set_local_only() {
+    m_local_only = true;
+    m_remote_dropdown->set_visible(false);
+}
+
+void BrowserPane::open_location(guint dropdown_index, const std::string& remote,
+                                std::string path) {
+    // go_up() and the breadcrumbs expect no trailing slash
+    while (path.size() > 1 && path.back() == '/') path.pop_back();
+    m_dropdown_conn.block();
+    m_remote_dropdown->set_selected(dropdown_index);
+    m_dropdown_conn.unblock();
+    m_is_local       = dropdown_index == 0;
+    m_current_remote = remote;
+    if (!m_is_local && path == "/") path.clear();
+    m_path_history.clear();
+    navigate(path);
 }
 
 void BrowserPane::on_remote_selection_changed() {
@@ -684,7 +741,9 @@ void BrowserPane::navigate(const std::string& path) {
     rebuild_breadcrumbs();
 
     std::string rclone_path = m_is_local ? path : (m_current_remote + ":" + path);
-        m_manager.cli().lsjson(rclone_path, [this, gen, path](auto result) {
+    m_manager.cli().lsjson(rclone_path,
+        [this, gen, path, weak_alive = std::weak_ptr<bool>(m_alive)](auto result) {
+        if (weak_alive.expired()) return;
         if (gen != m_load_generation) return;
 
         std::vector<rclone::FileEntry> entries;
@@ -890,6 +949,7 @@ void BrowserPane::show_content_state(const std::string& name) {
     m_back_btn.set_sensitive(!m_path_history.empty());
     m_up_btn.set_sensitive(!at_root && active);
     m_refresh_btn.set_sensitive(!m_current_remote.empty() && name != "no-remote");
+    signal_state_changed.emit();
 }
 
 std::string BrowserPane::get_current_rclone_path() const {

@@ -64,7 +64,6 @@ private:
     void start_transfer(DragPayload payload, BrowserPane* target,
                         std::string target_dir, bool is_move);
     void show_toast(const std::string& message);
-    static std::string escape_glob(const std::string& name);
 };
 
 } // namespace mtsync
