@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.44 — Spanish, Chinese and Japanese
+
+- **New languages**: Mt. Sync is now available in Spanish, Simplified Chinese and Japanese, including its entry in the application menu. It follows your desktop's language, so there is nothing to set. Less common remote option descriptions, which come from rclone, are still in English
+- **Corrections welcome**: if a translation reads badly, edit `po/es.po`, `po/zh_CN.po` or `po/ja.po`, or open an issue. See **Translations** in `CONTRIBUTING.md`
+
 ## 0.9.43 — Remote Settings Explained
 
 - **Descriptions for remote settings** ([#33](https://github.com/gavindi/MtSync/issues/33)): when you add or edit a remote, each option now has a short description below it, including those under **Advanced Options**. Rest the pointer on an option to read the full help, if there is more. The text comes from rclone. The most common descriptions are translated into German and French, and the rest are in English

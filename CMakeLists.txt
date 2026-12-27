@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(MtSync VERSION 0.9.43 LANGUAGES C CXX)
+project(MtSync VERSION 0.9.44 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,6 +22,9 @@ set(GETTEXT_PACKAGE "mtsync")
 set(TRANSLATION_FILES
     "${CMAKE_SOURCE_DIR}/po/fr.po"
     "${CMAKE_SOURCE_DIR}/po/de.po"
+    "${CMAKE_SOURCE_DIR}/po/es.po"
+    "${CMAKE_SOURCE_DIR}/po/ja.po"
+    "${CMAKE_SOURCE_DIR}/po/zh_CN.po"
 )
 
 # Extract translatable strings into po/mtsync.pot

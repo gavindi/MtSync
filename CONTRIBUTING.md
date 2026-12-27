@@ -37,7 +37,7 @@ picker is needed.
 
 ```bash
 cd po
-msginit --locale=<code> --input=mtsync.pot   # e.g. --locale=es → es.po
+msginit --locale=<code> --input=mtsync.pot   # e.g. --locale=it → it.po
 ```
 
 Edit the resulting `<lang>.po` (Poedit, Lokalize, or any text editor), then:

@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.44" date="2026-12-27">
+      <description>
+        <p>The interface is now also available in Spanish, Simplified Chinese and Japanese.</p>
+      </description>
+    </release>
     <release version="0.9.43" date="2026-12-27">
       <description>
         <p>Each option now has a short description below it when you add or edit a remote. Tooltips can be turned off in Settings, under Appearance.</p>

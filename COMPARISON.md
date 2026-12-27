@@ -158,7 +158,7 @@ RcloneView 1.7.
 | App lock with password | Not present | Yes (free) |
 | Synology NAS auto-detect | Not present | Yes (free) |
 | Custom rclone binary path | Yes | Connect with external rclone (free) |
-| Translated UI | English, French, German | Not documented; support site in 7 languages |
+| Translated UI | English, French, German, Spanish, Simplified Chinese, Japanese | Not documented; support site in 7 languages |
 | Custom themes | Follows system light/dark | **Plus** |
 | AppStream metainfo for software centres | Yes | Not applicable |
 

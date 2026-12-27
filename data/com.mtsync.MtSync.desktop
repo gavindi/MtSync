@@ -2,9 +2,15 @@
 Name=Mt. Sync
 Name[fr]=Mt. Sync
 Name[de]=Mt. Sync
+Name[es]=Mt. Sync
+Name[ja]=Mt. Sync
+Name[zh_CN]=Mt. Sync
 Comment=Mount or sync cloud storage anywhere
 Comment[fr]=Montez ou synchronisez un stockage réseau où que vous soyez
 Comment[de]=Netzwerkspeicher überall mounten oder synchronisieren
+Comment[es]=Monte o sincronice almacenamiento en la nube desde cualquier lugar
+Comment[ja]=どこからでもクラウドストレージをマウント・同期
+Comment[zh_CN]=随时随地挂载或同步云存储
 Exec=mtsync
 Icon=com.mtsync.MtSync
 Type=Application
