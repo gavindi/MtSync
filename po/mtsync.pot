@@ -134,6 +134,75 @@ msgstr ""
 msgid "unavailable"
 msgstr ""
 
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:36
+msgid "Description of the remote."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:37
+msgid "The encoding for the backend."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:38
+msgid "OAuth Client Secret."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:39
+msgid "Auth server URL."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:40
+msgid "Token server url."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:41
+msgid "Use client credentials OAuth flow."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:42
+msgid "OAuth Client Id."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:43
+msgid "Password."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:44
+msgid "Max time before closing idle connections."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:45
+msgid "Include old versions in directory listings."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:46
+msgid ""
+"Delete files permanently rather than putting them into the trash."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:47
+msgid "Minimum time to sleep between API calls."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:48
+msgid "ID of the root folder."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:49
+msgid "Endpoint for the service."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:50
+msgid "Cutoff for switching to chunked upload."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:51
+msgid "Upload chunk size."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:52
+msgid "Only show files that are in the trash."
+msgstr ""
+
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:82
 msgid "Remote Settings"
 msgstr ""
@@ -1435,6 +1504,19 @@ msgid ""
 "Stop the background daemon and all running jobs when the app window is "
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
 "the background"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:253
+msgid "Appearance"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:257
+msgid "Show tooltips"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:258
+msgid ""
+"Show a short description when the pointer rests on a button or setting"
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:252

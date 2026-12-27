@@ -20,6 +20,7 @@
 #include "window.hpp"
 #include "views/welcome_dialog.hpp"
 #include "widgets/adw_wrapper.hpp"
+#include "widgets/tooltips.hpp"
 #include "sandbox.hpp"
 #include <glib.h>
 #include <glibmm.h>
@@ -80,6 +81,7 @@ void MtSyncApplication::on_activate() {
     bool daemon_was_running = false;
     if (!m_window) {
         daemon_was_running = ensure_daemon_running();
+        set_tooltips_visible(m_settings.show_tooltips);
 
         m_window = Gtk::make_managed<MtSyncWindow>(m_rclone_manager, m_daemon_proxy.get(),
                                                     m_settings);

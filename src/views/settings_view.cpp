@@ -20,6 +20,7 @@
 #include "log/activity_log.hpp"
 #include "sandbox.hpp"
 #include "widgets/adw_wrapper.hpp"
+#include "widgets/tooltips.hpp"
 #include <adwaita.h>
 #include <charconv>
 #include <filesystem>
@@ -247,6 +248,17 @@ void SettingsView::setup_ui() {
     adw::switch_row_set_active(m_tray_row, m_settings.shutdown_daemon_on_close);
     adw::preferences_group_add(general_group, m_tray_row);
 
+    // ── Appearance ────────────────────────────────────────────────────────────
+    auto* appearance_group = adw::preferences_group();
+    adw::preferences_group_set_title(appearance_group, _("Appearance"));
+    vbox->append(*appearance_group);
+
+    m_tooltips_row = adw::switch_row();
+    adw::preferences_row_set_title(m_tooltips_row, _("Show tooltips"));
+    m_tooltips_row->set_tooltip_text(_("Show a short description when the pointer rests on a button or setting"));
+    adw::switch_row_set_active(m_tooltips_row, m_settings.show_tooltips);
+    adw::preferences_group_add(appearance_group, m_tooltips_row);
+
     // ── Transfers ─────────────────────────────────────────────────────────────
     auto* transfers_group = adw::preferences_group();
     adw::preferences_group_set_title(transfers_group, _("Transfers"));
@@ -371,6 +383,15 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
+    g_signal_connect(m_tooltips_row->gobj(), "notify::active",
+        G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
+            auto* self = static_cast<SettingsView*>(data);
+            self->m_settings.show_tooltips =
+                adw::switch_row_get_active(self->m_tooltips_row);
+            set_tooltips_visible(self->m_settings.show_tooltips);
+            self->save();
+        }), this);
+
     g_signal_connect(m_checksums_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
@@ -403,7 +424,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    for (auto* row : {m_autostart_row, m_minimized_row, m_tray_row, m_checksums_row,
+    for (auto* row : {m_autostart_row, m_minimized_row, m_tray_row, m_tooltips_row, m_checksums_row,
                       m_notify_start_row, m_notify_completion_row, m_notify_errors_row})
         m_signal_sources.push_back(G_OBJECT(row->gobj()));
 

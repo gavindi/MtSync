@@ -31,6 +31,8 @@ struct Settings {
     bool        start_daemon_on_login = false;
     bool        start_minimized       = false;
     bool        shutdown_daemon_on_close = false;
+    // Appearance
+    bool        show_tooltips         = true;
     // Transfers
     std::string default_bandwidth     = "";
     bool        verify_checksums      = false;
@@ -53,6 +55,7 @@ struct Settings {
 
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Settings,
     start_daemon_on_login, start_minimized, shutdown_daemon_on_close,
+    show_tooltips,
     default_bandwidth, verify_checksums, parallel_transfers, retries,
     watch_debounce_ms, watch_max_wait_ms,
     rclone_path, global_rclone_flags,

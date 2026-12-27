@@ -20,11 +20,133 @@
 #include "widgets/adw_wrapper.hpp"
 #include "widgets/provider_icon.hpp"
 #include <algorithm>
+#include <sstream>
 #include <unordered_set>
 #include <giomm.h>
 #include <glibmm/i18n.h>
 
 namespace mtsync {
+
+namespace {
+
+// Descriptions come from rclone at run time, so xgettext can't see them. The
+// ones many providers share are listed here to be translated; the rest are
+// shown in English. The text must match rclone's exactly.
+[[maybe_unused]] constexpr const char* translatable_descriptions[] = {
+    N_("Description of the remote."),
+    N_("The encoding for the backend."),
+    N_("OAuth Client Secret."),
+    N_("Auth server URL."),
+    N_("Token server url."),
+    N_("Use client credentials OAuth flow."),
+    N_("OAuth Client Id."),
+    N_("Password."),
+    N_("Max time before closing idle connections."),
+    N_("Include old versions in directory listings."),
+    N_("Delete files permanently rather than putting them into the trash."),
+    N_("Minimum time to sleep between API calls."),
+    N_("ID of the root folder."),
+    N_("Endpoint for the service."),
+    N_("Cutoff for switching to chunked upload."),
+    N_("Upload chunk size."),
+    N_("Only show files that are in the trash."),
+};
+
+// Joins wrapped lines and collapses runs of whitespace
+std::string collapse_whitespace(const std::string& text) {
+    std::istringstream in(text);
+    std::string out, word;
+    while (in >> word) {
+        if (!out.empty()) out += ' ';
+        out += word;
+    }
+    return out;
+}
+
+// The first paragraph of rclone's help for an option, or only its first
+// sentence if the paragraph is long. Untranslated.
+std::string short_description(const std::string& help) {
+    constexpr size_t max_length = 160;
+    constexpr size_t wrapped_line_length = 60;  // shorter lines weren't cut by wrapping
+
+    std::istringstream in(help);
+    std::string text, line;
+    size_t previous_length = 0;
+    while (std::getline(in, line)) {
+        line = collapse_whitespace(line);
+        if (line.empty()) {
+            if (text.empty()) continue;
+            break;
+        }
+        if (!text.empty()) {
+            // "Client Id\nSetting your own is recommended." is a heading, then a sentence
+            bool heading = previous_length < wrapped_line_length &&
+                           g_ascii_isalnum(text.back()) && g_ascii_isupper(line.front());
+            if (heading) break;
+            text += ' ';
+        }
+        text += line;
+        previous_length = line.size();
+    }
+    if (text.size() <= max_length) return text;
+
+    for (auto pos = text.find(". "); pos != std::string::npos; pos = text.find(". ", pos + 1)) {
+        // A capital letter must follow, so "e.g. this" doesn't end a sentence
+        if (g_ascii_isupper(text[pos + 2])) return text.substr(0, pos + 1);
+    }
+    return text;
+}
+
+// AdwEntryRow has no subtitle, so put a label under its contents. The label
+// can't be a row of its own: GtkListBox can't step over an unfocusable row, so
+// Tab would skip the rest of the form.
+void add_entry_row_description(Gtk::Widget* row, const std::string& text) {
+    auto* list_row = GTK_LIST_BOX_ROW(row->gobj());
+    auto* content = gtk_list_box_row_get_child(list_row);
+    if (!content) return;
+
+    auto* label = Gtk::make_managed<Gtk::Label>(text);
+    label->set_xalign(0.0f);
+    label->set_wrap(true);
+    label->set_wrap_mode(Pango::WrapMode::WORD_CHAR);
+    label->set_margin_start(12);
+    label->set_margin_end(12);
+    label->set_margin_bottom(8);
+    label->add_css_class("caption");
+    label->add_css_class("dim-label");
+
+    auto* box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL);
+    // Adwaita's side margins only apply to a direct child of the row
+    gtk_widget_set_margin_start(content, 12);
+    gtk_widget_set_margin_end(content, 12);
+    g_object_ref(content);
+    gtk_list_box_row_set_child(list_row, nullptr);
+    gtk_box_append(box->gobj(), content);
+    g_object_unref(content);
+    box->append(*label);
+    gtk_list_box_row_set_child(list_row, GTK_WIDGET(box->gobj()));
+
+    // Keyboard focus lands on the inner GtkText, so describe that one
+    gtk_accessible_update_relation(
+        GTK_ACCESSIBLE(gtk_editable_get_delegate(GTK_EDITABLE(row->gobj()))),
+        GTK_ACCESSIBLE_RELATION_DESCRIBED_BY, label->gobj(), nullptr, -1);
+}
+
+void add_option_description(Gtk::Widget* row, const std::string& help) {
+    auto text = short_description(help);
+    if (text.empty()) return;  // gettext("") returns the catalog header
+
+    if (ADW_IS_ACTION_ROW(row->gobj()))
+        adw::action_row_set_subtitle(row, _(text.c_str()));
+    else
+        add_entry_row_description(row, _(text.c_str()));
+
+    // Offer the full help on hover when there is more of it
+    if (collapse_whitespace(help) != text)
+        row->set_tooltip_text(help.substr(0, help.find_last_not_of(" \t\r\n") + 1));
+}
+
+} // namespace
 
 // ── ProviderItem implementation ──
 
@@ -307,7 +429,7 @@ void BackendEditView::build_form(const rclone::ProviderInfo& provider) {
     for (auto& f : m_fields) {
         if (f.type == "advanced_bool" || f.type == "advanced_string" ||
             f.type == "advanced_password" || f.type == "advanced_combo") {
-            // In expander — can't easily remove individually
+            adw::expander_row_remove(m_advanced_expander, f.widget);
         } else {
             adw_preferences_group_remove(
                 ADW_PREFERENCES_GROUP(m_form_group->gobj()),
@@ -350,6 +472,8 @@ void BackendEditView::build_form(const rclone::ProviderInfo& provider) {
                 adw::entry_row_set_text(widget, opt.default_value.c_str());
             type = "string";
         }
+
+        add_option_description(widget, opt.help);
 
         // Pre-fill if editing
         if (m_editing && m_editing->params.contains(opt.name)) {

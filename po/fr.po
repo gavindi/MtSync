@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.42\n"
+"Project-Id-Version: MtSync 0.9.43\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-25 13:04+1000\n"
 "PO-Revision-Date: 2026-09-07 10:31+1000\n"
@@ -141,6 +141,77 @@ msgstr "Déconnecté"
 #: /home/ggraham/Projects/MtSync/src/views/about_view.cpp:248
 msgid "unavailable"
 msgstr "indisponible"
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:36
+msgid "Description of the remote."
+msgstr "Description du dépôt distant."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:37
+msgid "The encoding for the backend."
+msgstr "L'encodage utilisé pour le backend."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:38
+msgid "OAuth Client Secret."
+msgstr "Secret client OAuth."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:39
+msgid "Auth server URL."
+msgstr "URL du serveur d'autorisation."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:40
+msgid "Token server url."
+msgstr "URL du serveur de jetons."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:41
+msgid "Use client credentials OAuth flow."
+msgstr "Utiliser le flux OAuth « client credentials »."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:42
+msgid "OAuth Client Id."
+msgstr "Identifiant client OAuth."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:43
+msgid "Password."
+msgstr "Mot de passe."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:44
+msgid "Max time before closing idle connections."
+msgstr "Durée maximale avant la fermeture des connexions inactives."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:45
+msgid "Include old versions in directory listings."
+msgstr "Inclure les anciennes versions dans les listes de dossiers."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:46
+msgid ""
+"Delete files permanently rather than putting them into the trash."
+msgstr ""
+"Supprimer définitivement les fichiers au lieu de les mettre à la "
+"corbeille."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:47
+msgid "Minimum time to sleep between API calls."
+msgstr "Temps d'attente minimal entre les appels d'API."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:48
+msgid "ID of the root folder."
+msgstr "Identifiant du dossier racine."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:49
+msgid "Endpoint for the service."
+msgstr "Point de terminaison du service."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:50
+msgid "Cutoff for switching to chunked upload."
+msgstr "Taille à partir de laquelle l'envoi se fait par blocs."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:51
+msgid "Upload chunk size."
+msgstr "Taille des blocs lors de l'envoi."
+
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:52
+msgid "Only show files that are in the trash."
+msgstr "Afficher uniquement les fichiers de la corbeille."
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:82
 msgid "Remote Settings"
@@ -1570,6 +1641,21 @@ msgstr ""
 "Arrêter le démon en arrière-plan et toutes les tâches en cours à la "
 "fermeture de la fenêtre de l'application ; si désactivé, le démon continue "
 "de s'exécuter et les tâches planifiées se poursuivent en arrière-plan"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:253
+msgid "Appearance"
+msgstr "Apparence"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:257
+msgid "Show tooltips"
+msgstr "Afficher les infobulles"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:258
+msgid ""
+"Show a short description when the pointer rests on a button or setting"
+msgstr ""
+"Afficher une courte description lorsque le pointeur reste sur un bouton ou "
+"un réglage"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:252
 msgid "Transfers"

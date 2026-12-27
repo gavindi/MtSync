@@ -269,6 +269,10 @@ inline void expander_row_add_row(Gtk::Widget* expander, Gtk::Widget* child) {
     adw_expander_row_add_row(ADW_EXPANDER_ROW(expander->gobj()), child->gobj());
 }
 
+inline void expander_row_remove(Gtk::Widget* expander, Gtk::Widget* child) {
+    adw_expander_row_remove(ADW_EXPANDER_ROW(expander->gobj()), child->gobj());
+}
+
 // --- Custom Sorter (GtkCustomSorter has no gtkmm binding) ---
 // Comparator receives GObject* items directly from the list model.
 

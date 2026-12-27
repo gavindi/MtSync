@@ -28,7 +28,7 @@ A *remote* is a named connection to a storage service — Google Drive, an SFTP 
    - **Network protocols:** SFTP, FTP, SMB (Windows shares)
 4. Fill in the fields that appear for your chosen provider (server address, API keys, bucket name, etc.)
 5. **OAuth providers** (Google Drive, Dropbox, OneDrive, etc.) show an **Authorize** button — click it and complete the sign-in in your browser
-6. Expand **Advanced Options** if you need to configure less common settings
+6. Expand **Advanced Options** if you need to configure less common settings. Each option has a short description below it, supplied by rclone and mostly in English. Rest the pointer on an option to read the full help, if there is more
 7. Click **Save** — the remote appears in the list with its storage usage shown below the name
 
 ### Google Drive: Using Your Own Client ID
@@ -338,6 +338,12 @@ Switches save as soon as you toggle them. Text fields save when you finish editi
 | **Start daemon on login** | Automatically launch the Mt. Sync background process when you log in, so scheduled jobs and mounts are available even without opening the app window |
 | **Start minimized to tray** | When Mt. Sync isn't already running, launch to the system tray instead of opening the main window. If it is already in the tray, launching it opens the window |
 | **Shutdown daemon when closing application** | When off, the daemon (and any active jobs or mounts) keeps running after you close the window |
+
+### Appearance
+
+| Setting | Description |
+|---------|-------------|
+| **Show tooltips** | Show a short description when the pointer rests on a button or setting. On by default. The change applies immediately |
 
 ### Transfers
 

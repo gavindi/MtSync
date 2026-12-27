@@ -39,6 +39,8 @@ private:
     Gtk::Widget* m_autostart_row   = nullptr;
     Gtk::Widget* m_minimized_row   = nullptr;
     Gtk::Widget* m_tray_row        = nullptr;
+    // Appearance
+    Gtk::Widget* m_tooltips_row    = nullptr;
     // Transfers
     Gtk::Widget* m_bandwidth_row   = nullptr;
     Gtk::Widget* m_checksums_row   = nullptr;

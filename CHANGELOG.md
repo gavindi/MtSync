@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.43 — Remote Settings Explained
+
+- **Descriptions for remote settings** ([#33](https://github.com/gavindi/MtSync/issues/33)): when you add or edit a remote, each option now has a short description below it, including those under **Advanced Options**. Rest the pointer on an option to read the full help, if there is more. The text comes from rclone. The most common descriptions are translated into German and French, and the rest are in English
+- **Fixed: options from another provider stayed in the list**: changing the provider while adding a remote left the previous provider's options under **Advanced Options**
+- **Show tooltips** ([#33](https://github.com/gavindi/MtSync/issues/33)): a new switch in Settings, under **Appearance**. Turn it off to stop descriptions popping up when the pointer rests on a button or setting. It is on by default, and changing it takes effect immediately
+
 ## 0.9.42 — Bandwidth Limits Work
 
 - **Fixed: a job's bandwidth limit had no effect**: rclone ignored the limit, so jobs ran at full speed. A job with a limit now runs in its own rclone process, so other jobs and mounts aren't slowed down. **Limits you have already saved will start slowing transfers**
