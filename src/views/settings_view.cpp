@@ -20,6 +20,7 @@
 #include "log/activity_log.hpp"
 #include "sandbox.hpp"
 #include "widgets/adw_wrapper.hpp"
+#include "widgets/theme.hpp"
 #include "widgets/tooltips.hpp"
 #include <adwaita.h>
 #include <charconv>
@@ -253,6 +254,18 @@ void SettingsView::setup_ui() {
     adw::preferences_group_set_title(appearance_group, _("Appearance"));
     vbox->append(*appearance_group);
 
+    m_theme_row = adw::combo_row();
+    adw::preferences_row_set_title(m_theme_row, _("Theme"));
+    m_theme_row->set_tooltip_text(_("Choose a light or dark appearance, or follow your desktop's setting"));
+    // Same order as the Theme enum
+    const char* theme_names[] = {C_("theme", "System"), C_("theme", "Light"), C_("theme", "Dark"), nullptr};
+    auto* theme_list = gtk_string_list_new(theme_names);
+    adw::combo_row_set_string_list_model(m_theme_row, theme_list);
+    g_object_unref(theme_list);
+    adw_combo_row_set_selected(ADW_COMBO_ROW(m_theme_row->gobj()),
+        static_cast<guint>(m_settings.theme));
+    adw::preferences_group_add(appearance_group, m_theme_row);
+
     m_tooltips_row = adw::switch_row();
     adw::preferences_row_set_title(m_tooltips_row, _("Show tooltips"));
     m_tooltips_row->set_tooltip_text(_("Show a short description when the pointer rests on a button or setting"));
@@ -383,6 +396,16 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
+    g_signal_connect(m_theme_row->gobj(), "notify::selected",
+        G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
+            auto* self = static_cast<SettingsView*>(data);
+            guint selected = adw::combo_row_get_selected(self->m_theme_row);
+            if (selected > static_cast<guint>(Theme::Dark)) return;  // no selection
+            self->m_settings.theme = static_cast<Theme>(selected);
+            apply_theme(self->m_settings.theme);
+            self->save();
+        }), this);
+
     g_signal_connect(m_tooltips_row->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
             auto* self = static_cast<SettingsView*>(data);
@@ -424,7 +447,7 @@ void SettingsView::setup_ui() {
             self->save();
         }), this);
 
-    for (auto* row : {m_autostart_row, m_minimized_row, m_tray_row, m_tooltips_row, m_checksums_row,
+    for (auto* row : {m_autostart_row, m_minimized_row, m_tray_row, m_theme_row, m_tooltips_row, m_checksums_row,
                       m_notify_start_row, m_notify_completion_row, m_notify_errors_row})
         m_signal_sources.push_back(G_OBJECT(row->gobj()));
 

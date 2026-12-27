@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.44\n"
+"Project-Id-Version: MtSync 0.9.45\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 13:04+1000\n"
+"POT-Creation-Date: 2026-12-27 17:42+1000\n"
 "PO-Revision-Date: 2026-12-27 14:47+1000\n"
 "Last-Translator: Mt. Sync contributors <noreply@github.com>\n"
 "Language-Team: Japanese <https://github.com/gavindi/MtSync>\n"
@@ -16,23 +16,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:152
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:153
 msgid "Mt. Sync - rclone GUI"
 msgstr "Mt. Sync - rclone GUI"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:594
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:612
 msgid "Job Started"
 msgstr "ジョブを開始しました"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1022
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1106
 msgid "Sync Complete"
 msgstr "同期が完了しました"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1025
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1109
 msgid "Sync Failed"
 msgstr "同期に失敗しました"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1092
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1176
 msgid "Watch Setup Failed"
 msgstr "監視の設定に失敗しました"
 
@@ -208,32 +208,32 @@ msgstr "アップロードのチャンクサイズ。"
 msgid "Only show files that are in the trash."
 msgstr "ゴミ箱にあるファイルのみを表示します。"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:82
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:204
 msgid "Remote Settings"
 msgstr "リモートの設定"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:87
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:209
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:395
 msgid "Name"
 msgstr "名前"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:96
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:218
 msgid "Provider"
 msgstr "プロバイダー"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:177
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:299
 msgid "Authorization"
 msgstr "認証"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:181
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:303
 msgid "OAuth Login"
 msgstr "OAuth ログイン"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:183
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:305
 msgid "Click Authorize to sign in via your browser"
 msgstr "「認証」をクリックしてブラウザーでサインインします"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:187
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:309
 msgid ""
 "Open a browser window to sign in and grant rclone access to this storage "
 "provider via OAuth"
@@ -241,29 +241,29 @@ msgstr ""
 "ブラウザーを開いてサインインし、OAuth でこのストレージプロバイダーへのアクセ"
 "スを rclone に許可します"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:209
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:331
 msgid "Options"
 msgstr "オプション"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:215
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:337
 msgid "Advanced Options"
 msgstr "詳細オプション"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:229
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:351
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:817
 msgid "Update"
 msgstr "更新"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:229
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:351
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:596
 msgid "Save"
 msgstr "保存"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:231
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:353
 msgid "Save the remote configuration and return to the remotes list"
 msgstr "リモートの設定を保存してリモート一覧に戻ります"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:235
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:357
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:390
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:322
@@ -275,39 +275,39 @@ msgstr "リモートの設定を保存してリモート一覧に戻ります"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:236
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:358
 msgid "Discard all unsaved changes and return to the remotes list"
 msgstr "保存していない変更をすべて破棄してリモート一覧に戻ります"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:298
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:420
 msgid "Authorize"
 msgstr "認証"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:399
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:523
 msgid "Waiting..."
 msgstr "待機中..."
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:403
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:527
 msgid "Browser opened — complete sign-in to continue..."
 msgstr "ブラウザーを開きました。サインインを完了して続行してください..."
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:416
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:540
 msgid "Authorized"
 msgstr "認証済み"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:419
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:543
 msgid "Authorization successful."
 msgstr "認証に成功しました。"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:421
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:545
 msgid "Retry"
 msgstr "再試行"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:422
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:546
 msgid "Authorization failed: "
 msgstr "認証に失敗しました: "
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:451
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:575
 msgid "Could not save remote: "
 msgstr "リモートを保存できませんでした: "
 
@@ -1152,7 +1152,7 @@ msgid "running"
 msgstr "実行中"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:110
-#: /home/ggraham/Projects/MtSync/src/window.cpp:58
+#: /home/ggraham/Projects/MtSync/src/window.cpp:64
 msgid "Jobs"
 msgstr "ジョブ"
 
@@ -1482,15 +1482,15 @@ msgstr "ログファイルを読み取れませんでした: "
 msgid "Open in default app"
 msgstr "既定のアプリで開く"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:206
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:208
 msgid "Notifications"
 msgstr "通知"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:210
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:212
 msgid "On Job Start"
 msgstr "ジョブの開始時"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:211
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:213
 msgid ""
 "Show a desktop notification whenever a sync, copy, move, or mount job begins "
 "running"
@@ -1498,19 +1498,19 @@ msgstr ""
 "同期、コピー、移動、またはマウントジョブの実行が始まるたびにデスクトップ通知"
 "を表示します"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:216
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:218
 msgid "On Completion"
 msgstr "完了時"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:217
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:219
 msgid "Show a desktop notification when a job finishes successfully"
 msgstr "ジョブが正常に完了したときにデスクトップ通知を表示します"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:222
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:224
 msgid "On Completion with Errors/Warnings"
 msgstr "エラーまたは警告ありで完了時"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:223
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:225
 msgid ""
 "Show a desktop notification when a job finishes but encountered errors or "
 "warnings during the transfer"
@@ -1518,15 +1518,15 @@ msgstr ""
 "ジョブは完了したものの、転送中にエラーまたは警告が発生したときにデスクトップ"
 "通知を表示します"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:229
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:231
 msgid "Start Up & Shut Down"
 msgstr "起動と終了"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:233
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:235
 msgid "Start daemon on login"
 msgstr "ログイン時にデーモンを起動"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:234
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:236
 msgid ""
 "Automatically start the Mt. Sync background daemon when you log in, so "
 "scheduled jobs run even when the app window is closed"
@@ -1534,11 +1534,11 @@ msgstr ""
 "ログイン時に Mt. Sync のバックグラウンドデーモンを自動的に起動し、アプリの"
 "ウィンドウを閉じていてもスケジュールしたジョブが実行されるようにします"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:239
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:241
 msgid "Start minimized to tray"
 msgstr "トレイに最小化して起動"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:240
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:242
 msgid ""
 "Launch Mt. Sync with the window hidden; the app appears only as a system "
 "tray icon until you open it"
@@ -1546,11 +1546,11 @@ msgstr ""
 "ウィンドウを非表示にして Mt. Sync を起動します。開くまでアプリはシステムトレ"
 "イのアイコンとしてのみ表示されます"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:245
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:247
 msgid "Shutdown daemon when closing application"
 msgstr "アプリの終了時にデーモンを停止"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:246
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:248
 msgid ""
 "Stop the background daemon and all running jobs when the app window is "
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
@@ -1560,31 +1560,54 @@ msgstr ""
 "ブを停止します。オフの場合、デーモンは動作し続け、スケジュールしたジョブも"
 "バックグラウンドで継続します"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:253
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:254
 msgid "Appearance"
 msgstr "外観"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:257
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:258
+msgid "Theme"
+msgstr "テーマ"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:259
+msgid "Choose a light or dark appearance, or follow your desktop's setting"
+msgstr "ライトまたはダークの外観を選ぶか、デスクトップの設定に従います"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+msgctxt "theme"
+msgid "System"
+msgstr "システム"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+msgctxt "theme"
+msgid "Light"
+msgstr "ライト"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+msgctxt "theme"
+msgid "Dark"
+msgstr "ダーク"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:270
 msgid "Show tooltips"
 msgstr "ツールチップを表示"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:258
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:271
 msgid "Show a short description when the pointer rests on a button or setting"
 msgstr "ボタンや設定にポインターを合わせたときに短い説明を表示します"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:252
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:277
 msgid "Transfers"
 msgstr "転送"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:256
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:281
 msgid "Default bandwidth limit (e.g. 10M)"
 msgstr "既定の帯域幅制限 (例: 10M)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:262
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:287
 msgid "Verify checksums"
 msgstr "チェックサムを検証"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:263
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:288
 msgid ""
 "Verify file integrity using checksums during transfers — slower but "
 "guarantees bit-perfect copies"
@@ -1592,19 +1615,19 @@ msgstr ""
 "転送時にチェックサムでファイルの整合性を検証します。時間はかかりますが、ビッ"
 "ト単位で完全なコピーを保証します"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:268
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:293
 msgid "Parallel transfers"
 msgstr "並列転送数"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:274
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:299
 msgid "Retries on failure"
 msgstr "失敗時の再試行回数"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:280
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:305
 msgid "Watch mode debounce (ms)"
 msgstr "監視モードの待機時間 (ミリ秒)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:281
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:306
 msgid ""
 "How long to wait after the last detected file change before syncing a job "
 "with \"Watch for Changes\" enabled — default per job unless overridden"
@@ -1612,11 +1635,11 @@ msgstr ""
 "「変更を監視」が有効なジョブで、最後にファイルの変更を検出してから同期するま"
 "での待機時間。個別に設定しない限り、各ジョブの既定値になります"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:287
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:312
 msgid "Watch mode max wait (ms)"
 msgstr "監視モードの最大待機時間 (ミリ秒)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:313
 msgid ""
 "Upper bound on how long a burst of file changes can keep postponing a watch-"
 "triggered sync — guarantees a sync still runs periodically during a "
@@ -1625,15 +1648,15 @@ msgstr ""
 "ファイルの変更が続くときに、監視による同期を延期できる時間の上限。大量の変更"
 "が続いている間も、定期的に同期が実行されるようにします"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:295
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:320
 msgid "Activity Log"
 msgstr "アクティビティログ"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:299
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
 msgid "Delete entries older than (days)"
 msgstr "次の日数より古い項目を削除"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:300
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:325
 msgid ""
 "Automatically delete activity log entries and their error log files older "
 "than this many days. Enter 0 to keep everything."
@@ -1641,7 +1664,7 @@ msgstr ""
 "この日数より古いアクティビティログの項目とそのエラーログファイルを自動的に削"
 "除します。すべて残すには 0 を入力します。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:306
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:331
 msgid ""
 "0 keeps all entries. Old entries and error log files are removed daily and "
 "when this value changes."
@@ -1649,41 +1672,41 @@ msgstr ""
 "0 ですべての項目を残します。古い項目とエラーログファイルは、毎日およびこの値"
 "の変更時に削除されます。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:320
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:345
 msgid "rclone binary path"
 msgstr "rclone バイナリのパス"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:326
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:351
 msgid "Leave empty to use PATH lookup. Restart required."
 msgstr "空欄の場合は PATH から検索します。再起動が必要です。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:334
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:359
 msgid "Global rclone flags"
 msgstr "グローバル rclone フラグ"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:340
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:365
 msgid ""
 "Added to every job at execution time (e.g. --log-level DEBUG --checkers 8)."
 msgstr ""
 "実行時にすべてのジョブに追加されます (例: --log-level DEBUG --checkers 8)。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:445
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:489
 msgid "Parallel transfers must be a whole number, 1 or more."
 msgstr "並列転送数は 1 以上の整数で指定してください。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:449
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:493
 msgid "Retries on failure must be a whole number, 0 or more."
 msgstr "失敗時の再試行回数は 0 以上の整数で指定してください。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:453
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:497
 msgid "Watch mode debounce must be a whole number of milliseconds, 1 or more."
 msgstr "監視モードの待機時間は 1 以上の整数 (ミリ秒) で指定してください。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:457
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:501
 msgid "Watch mode max wait must be a whole number of milliseconds, 1 or more."
 msgstr "監視モードの最大待機時間は 1 以上の整数 (ミリ秒) で指定してください。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:461
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:505
 msgid ""
 "Days to keep activity log entries must be a whole number from 0 to 36500."
 msgstr ""
@@ -1876,18 +1899,18 @@ msgstr[0] "アクセス不可 {} 個"
 msgid "Remote"
 msgstr "リモート"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:54
+#: /home/ggraham/Projects/MtSync/src/window.cpp:60
 msgid "Browse"
 msgstr "ブラウズ"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:62
+#: /home/ggraham/Projects/MtSync/src/window.cpp:68
 msgid "Remotes"
 msgstr "リモート"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:66
+#: /home/ggraham/Projects/MtSync/src/window.cpp:72
 msgid "Settings"
 msgstr "設定"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:70
+#: /home/ggraham/Projects/MtSync/src/window.cpp:76
 msgid "About"
 msgstr "バージョン情報"

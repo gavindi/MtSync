@@ -65,6 +65,7 @@ public:
     // For editing an existing remote
     BackendEditView(rclone::RcloneManager& manager, const rclone::RemoteInfo& remote,
                     DoneCallback on_done);
+    ~BackendEditView() override;
 
 private:
     rclone::RcloneManager& m_manager;
@@ -81,6 +82,7 @@ private:
     Gtk::Widget* m_name_row = nullptr;
     Gtk::Widget* m_provider_combo = nullptr;
     Glib::RefPtr<Gio::ListStore<ProviderItem>> m_provider_model;
+    gulong m_dark_signal_id = 0;
 
     // OAuth widgets
     Gtk::Widget* m_oauth_group = nullptr;
@@ -102,6 +104,7 @@ private:
     std::vector<FormField> m_fields;
 
     void setup_ui();
+    void update_provider_factories();
     void load_providers();
     void on_provider_selected(int index);
     void build_form(const rclone::ProviderInfo& provider);

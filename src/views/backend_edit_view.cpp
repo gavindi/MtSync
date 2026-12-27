@@ -146,6 +146,37 @@ void add_option_description(Gtk::Widget* row, const std::string& help) {
         row->set_tooltip_text(help.substr(0, help.find_last_not_of(" \t\r\n") + 1));
 }
 
+// Shows a provider's icon and name
+Glib::RefPtr<Gtk::SignalListItemFactory> make_provider_factory() {
+    auto factory = Gtk::SignalListItemFactory::create();
+    factory->signal_setup().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
+        auto* box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 8);
+        auto* icon = Gtk::make_managed<Gtk::Image>();
+        icon->set_pixel_size(20);
+        icon->set_valign(Gtk::Align::CENTER);
+        auto* label = Gtk::make_managed<Gtk::Label>();
+        label->set_halign(Gtk::Align::START);
+        label->set_hexpand(true);
+        label->set_ellipsize(Pango::EllipsizeMode::END);
+        box->append(*icon);
+        box->append(*label);
+        item->set_child(*box);
+    });
+    factory->signal_bind().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
+        auto* box = dynamic_cast<Gtk::Box*>(item->get_child());
+        if (!box) return;
+        auto icon_w = dynamic_cast<Gtk::Image*>(box->get_first_child());
+        auto* label = dynamic_cast<Gtk::Label*>(box->get_first_child()->get_next_sibling());
+        auto prov = item->get_item();
+        if (!prov || !icon_w || !label) return;
+        auto pi = std::dynamic_pointer_cast<ProviderItem>(prov);
+        if (!pi) return;
+        set_provider_icon(icon_w, pi->get_type());
+        label->set_text(pi->get_name());
+    });
+    return factory;
+}
+
 } // namespace
 
 // ── ProviderItem implementation ──
@@ -181,6 +212,19 @@ BackendEditView::BackendEditView(rclone::RcloneManager& manager,
     , m_editing(remote) {
     setup_ui();
     load_providers();
+}
+
+BackendEditView::~BackendEditView() {
+    if (m_dark_signal_id)
+        g_signal_handler_disconnect(adw_style_manager_get_default(), m_dark_signal_id);
+}
+
+// New factories make the combo row bind its items again. The model isn't
+// touched, so the selected provider and the values typed in the form are kept.
+void BackendEditView::update_provider_factories() {
+    auto* combo = ADW_COMBO_ROW(m_provider_combo->gobj());
+    adw_combo_row_set_factory(combo, GTK_LIST_ITEM_FACTORY(make_provider_factory()->gobj()));
+    adw_combo_row_set_list_factory(combo, GTK_LIST_ITEM_FACTORY(make_provider_factory()->gobj()));
 }
 
 void BackendEditView::setup_ui() {
@@ -220,63 +264,13 @@ void BackendEditView::setup_ui() {
     adw::combo_row_set_model(m_provider_combo, G_LIST_MODEL(m_provider_model->gobj()));
     adw_combo_row_set_enable_search(ADW_COMBO_ROW(m_provider_combo->gobj()), true);
 
-    // Factory for the selected item display
-    auto factory = Gtk::SignalListItemFactory::create();
-    factory->signal_setup().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
-        auto* box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 8);
-        auto* icon = Gtk::make_managed<Gtk::Image>();
-        icon->set_pixel_size(20);
-        icon->set_valign(Gtk::Align::CENTER);
-        auto* label = Gtk::make_managed<Gtk::Label>();
-        label->set_halign(Gtk::Align::START);
-        label->set_hexpand(true);
-        label->set_ellipsize(Pango::EllipsizeMode::END);
-        box->append(*icon);
-        box->append(*label);
-        item->set_child(*box);
-    });
-    factory->signal_bind().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
-        auto* box = dynamic_cast<Gtk::Box*>(item->get_child());
-        if (!box) return;
-        auto icon_w = dynamic_cast<Gtk::Image*>(box->get_first_child());
-        auto* label = dynamic_cast<Gtk::Label*>(box->get_first_child()->get_next_sibling());
-        auto prov = item->get_item();
-        if (!prov || !icon_w || !label) return;
-        auto pi = std::dynamic_pointer_cast<ProviderItem>(prov);
-        if (!pi) return;
-        set_provider_icon(icon_w, pi->get_type());
-        label->set_text(pi->get_name());
-    });
-    adw_combo_row_set_factory(ADW_COMBO_ROW(m_provider_combo->gobj()), GTK_LIST_ITEM_FACTORY(factory->gobj()));
-
-    // Factory for the popup list
-    auto list_factory = Gtk::SignalListItemFactory::create();
-    list_factory->signal_setup().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
-        auto* box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 8);
-        auto* icon = Gtk::make_managed<Gtk::Image>();
-        icon->set_pixel_size(20);
-        icon->set_valign(Gtk::Align::CENTER);
-        auto* label = Gtk::make_managed<Gtk::Label>();
-        label->set_halign(Gtk::Align::START);
-        label->set_hexpand(true);
-        label->set_ellipsize(Pango::EllipsizeMode::END);
-        box->append(*icon);
-        box->append(*label);
-        item->set_child(*box);
-    });
-    list_factory->signal_bind().connect([](const Glib::RefPtr<Gtk::ListItem>& item) {
-        auto* box = dynamic_cast<Gtk::Box*>(item->get_child());
-        if (!box) return;
-        auto icon_w = dynamic_cast<Gtk::Image*>(box->get_first_child());
-        auto* label = dynamic_cast<Gtk::Label*>(box->get_first_child()->get_next_sibling());
-        auto prov = item->get_item();
-        if (!prov || !icon_w || !label) return;
-        auto pi = std::dynamic_pointer_cast<ProviderItem>(prov);
-        if (!pi) return;
-        set_provider_icon(icon_w, pi->get_type());
-        label->set_text(pi->get_name());
-    });
-    adw_combo_row_set_list_factory(ADW_COMBO_ROW(m_provider_combo->gobj()), GTK_LIST_ITEM_FACTORY(list_factory->gobj()));
+    update_provider_factories();
+    // Provider icons have light and dark versions, so redraw them when that changes
+    m_dark_signal_id = g_signal_connect(
+        adw_style_manager_get_default(), "notify::dark",
+        G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
+            static_cast<BackendEditView*>(data)->update_provider_factories();
+        }), this);
 
     adw::preferences_group_add(basic_group, m_provider_combo);
 

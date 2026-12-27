@@ -40,6 +40,7 @@ private:
     Gtk::Widget* m_minimized_row   = nullptr;
     Gtk::Widget* m_tray_row        = nullptr;
     // Appearance
+    Gtk::Widget* m_theme_row       = nullptr;
     Gtk::Widget* m_tooltips_row    = nullptr;
     // Transfers
     Gtk::Widget* m_bandwidth_row   = nullptr;

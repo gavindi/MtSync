@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.45" date="2026-12-27">
+      <description>
+        <p>Choose a light or dark theme in Settings, under Appearance, or keep following your desktop.</p>
+      </description>
+    </release>
     <release version="0.9.44" date="2026-12-27">
       <description>
         <p>The interface is now also available in Spanish, Simplified Chinese and Japanese.</p>

@@ -159,7 +159,7 @@ RcloneView 1.7.
 | Synology NAS auto-detect | Not present | Yes (free) |
 | Custom rclone binary path | Yes | Connect with external rclone (free) |
 | Translated UI | English, French, German, Spanish, Simplified Chinese, Japanese | Not documented; support site in 7 languages |
-| Custom themes | Follows system light/dark | **Plus** |
+| Custom themes | Light, dark or follow system; no custom themes | **Plus** |
 | AppStream metainfo for software centres | Yes | Not applicable |
 
 ## Fixed in 0.9.34: include filters ignored on real runs
@@ -286,7 +286,7 @@ features onto the paid side that Mt. Sync does not have.
 | Job import/export *(1.7)* | Free (0.9.37) |
 | Remote import/export *(1.7)* | Not present (Mt. Sync uses `rclone.conf` directly) |
 | Multi-window per connection | Not present |
-| Customisable themes | System light/dark only |
+| Customisable themes | Light, dark or follow system only |
 | Smart email notification | Not present |
 | Mobile photo and video backup, streaming | Not present |
 | Chat-app remote control | Not present |

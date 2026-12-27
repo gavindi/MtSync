@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.45 — Light and Dark Theme
+
+- **Choose a theme** ([#30](https://github.com/gavindi/MtSync/issues/30)): Settings has a new **Theme** option under **Appearance**. **System** follows your desktop's light or dark setting, as before, and is the default. **Light** and **Dark** always use that appearance, whatever the desktop is set to. The change takes effect immediately
+- **Fixed: provider icons hard to see after a theme change**: if the theme changed while you were adding or editing a remote, the icons in the **Provider** list kept their old colour, such as black on a dark background
+
 ## 0.9.44 — Spanish, Chinese and Japanese
 
 - **New languages**: Mt. Sync is now available in Spanish, Simplified Chinese and Japanese, including its entry in the application menu. It follows your desktop's language, so there is nothing to set. Less common remote option descriptions, which come from rclone, are still in English

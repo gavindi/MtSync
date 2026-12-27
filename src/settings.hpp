@@ -26,12 +26,22 @@
 
 namespace mtsync {
 
+enum class Theme { System, Light, Dark };
+
+// The first entry is also used for values that aren't recognised.
+NLOHMANN_JSON_SERIALIZE_ENUM(Theme, {
+    {Theme::System, "system"},
+    {Theme::Light,  "light"},
+    {Theme::Dark,   "dark"},
+})
+
 struct Settings {
     // General
     bool        start_daemon_on_login = false;
     bool        start_minimized       = false;
     bool        shutdown_daemon_on_close = false;
     // Appearance
+    Theme       theme                 = Theme::System;
     bool        show_tooltips         = true;
     // Transfers
     std::string default_bandwidth     = "";
@@ -55,7 +65,7 @@ struct Settings {
 
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Settings,
     start_daemon_on_login, start_minimized, shutdown_daemon_on_close,
-    show_tooltips,
+    theme, show_tooltips,
     default_bandwidth, verify_checksums, parallel_transfers, retries,
     watch_debounce_ms, watch_max_wait_ms,
     rclone_path, global_rclone_flags,

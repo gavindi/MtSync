@@ -343,6 +343,7 @@ Switches save as soon as you toggle them. Text fields save when you finish editi
 
 | Setting | Description |
 |---------|-------------|
+| **Theme** | **System** follows your desktop's light or dark setting. **Light** and **Dark** always use that appearance, whatever the desktop is set to. System by default. The change applies immediately |
 | **Show tooltips** | Show a short description when the pointer rests on a button or setting. On by default. The change applies immediately |
 
 ### Transfers
