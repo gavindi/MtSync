@@ -260,6 +260,7 @@ All async I/O dispatches on the GLib main loop — no manual threading.
 | `~/.config/rclone/rclone.conf` | rclone backend configuration |
 | `~/.config/mtsync/jobs.json` | Mt. Sync job definitions |
 | `~/.config/mtsync/settings.json` | Mt. Sync application settings |
+| `~/.local/state/mtsync/window.json` | Main window size and maximized state |
 | `~/.cache/mtsync/socket` | IPC socket (daemon ↔ GUI) |
 
 ## License

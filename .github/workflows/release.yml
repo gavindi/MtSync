@@ -9,7 +9,9 @@ on:
 
 # Container images are the official Docker Hub library images, pulled from
 # AWS's mirror (public.ecr.aws/docker/library) because Docker Hub sometimes
-# refuses anonymous pulls from GitHub runner IPs ("toomanyrequests").
+# refuses anonymous pulls from GitHub runner IPs ("toomanyrequests"). AWS does
+# this at times too, so the AppImage test falls back across several registries;
+# `container:` jobs can only name one.
 jobs:
   check-version:
     runs-on: ubuntu-latest
@@ -188,23 +190,32 @@ jobs:
         run: |
           DEB_LIBS="libgl1 libegl1 libgbm1 libdrm2 libfontconfig1 libfreetype6 libharfbuzz0b libfribidi0 libx11-6 libx11-xcb1 libxcb1 libwayland-client0 libexpat1 libgmp10 libgpg-error0 libcom-err2 zlib1g"
           RPM_LIBS="mesa-libGL mesa-libEGL mesa-libgbm libdrm fontconfig freetype harfbuzz fribidi libX11 libX11-xcb libxcb libwayland-client expat gmp libgpg-error libcom_err zlib-ng-compat"
+          # Any one registry sometimes refuses anonymous pulls from runner IPs
+          # for a while, so try several that carry the same official images.
+          pull() {
+            for attempt in 1 2 3; do
+              for registry in mirror.gcr.io/library public.ecr.aws/docker/library docker.io/library; do
+                IMAGE="$registry/$1"
+                docker pull -q "$IMAGE" && return 0
+                echo "::warning::pull of $IMAGE failed (round $attempt)"
+              done
+              sleep 30
+            done
+            echo "::error::No registry would serve $1. The AppImage was not tested."
+            return 1
+          }
           run() {
             echo "::group::$1"
-            # The registry sometimes refuses pulls from runner IPs for a while
-            for attempt in 1 2 3 4 5; do
-              docker pull -q "$1" && break
-              echo "::warning::pull of $1 failed (attempt $attempt), retrying in 60s"
-              sleep 60
-            done
+            pull "$1"
             docker run --rm -v "$PWD:/w" -w /w -e APPIMAGE_EXTRACT_AND_RUN=1 \
-              -e DEBIAN_FRONTEND=noninteractive "$1" bash -ec "$2 && ./mtsync_*.AppImage --help"
+              -e DEBIAN_FRONTEND=noninteractive "$IMAGE" bash -ec "$2 && ./mtsync_*.AppImage --help"
             echo "::endgroup::"
           }
-          run public.ecr.aws/docker/library/ubuntu:22.04 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run public.ecr.aws/docker/library/debian:12 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run public.ecr.aws/docker/library/ubuntu:24.04 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run public.ecr.aws/docker/library/debian:13 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
-          run public.ecr.aws/docker/library/fedora:latest "dnf install -y -q $RPM_LIBS"
+          run ubuntu:22.04 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run debian:12 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run ubuntu:24.04 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run debian:13 "apt-get update -qq && apt-get install -y -qq $DEB_LIBS >/dev/null"
+          run fedora:latest "dnf install -y -q $RPM_LIBS"
 
       # Reproduce the AppImage catalog's launch test: run under firejail
       # --appimage on a bare X server and expect a window within 30 s. The

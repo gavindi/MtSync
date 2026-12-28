@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.46 — Window Size Remembered
+
+- **The window reopens as you left it** ([#28](https://github.com/gavindi/MtSync/issues/28)): Mt. Sync now remembers the size of its main window when you close it, and whether it was maximized. If it opens maximized, restoring it brings back the size it had before
+
 ## 0.9.45 — Light and Dark Theme
 
 - **Choose a theme** ([#30](https://github.com/gavindi/MtSync/issues/30)): Settings has a new **Theme** option under **Appearance**. **System** follows your desktop's light or dark setting, as before, and is the default. **Light** and **Dark** always use that appearance, whatever the desktop is set to. The change takes effect immediately

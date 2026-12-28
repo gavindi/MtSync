@@ -17,6 +17,7 @@
  */
 
 #include "window.hpp"
+#include "window_state.hpp"
 #include "widgets/adw_wrapper.hpp"
 #include <glibmm/i18n.h>
 
@@ -32,7 +33,9 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     , m_settings_view(m_settings)
     , m_about_view(manager, daemon_proxy, m_settings) {
     set_title("Mt. Sync");
-    set_default_size(1250, 900);
+    const auto state = load_window_state();
+    set_default_size(state.width, state.height);
+    if (state.maximized) maximize();
     set_icon_name("com.mtsync.MtSync");
 
     // Bundled fallbacks for icons the user's icon theme lacks (#3)
@@ -111,6 +114,13 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
         sigc::mem_fun(m_job_view, &JobView::add_job_no_run));
 
     signal_close_request().connect([this]() -> bool {
+        // The default size follows manual resizes, and keeps the un-maximized
+        // size while the window is maximized.
+        WindowState state;
+        get_default_size(state.width, state.height);
+        state.maximized = is_maximized();
+        save_window_state(state);
+
         if (m_settings.shutdown_daemon_on_close && m_daemon_proxy)
             m_daemon_proxy->quit();
         return false;

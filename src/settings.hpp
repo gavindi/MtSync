@@ -22,6 +22,7 @@
 #include <filesystem>
 #include <fstream>
 #include <string>
+#include <system_error>
 #include <glib.h>
 
 namespace mtsync {
@@ -86,18 +87,25 @@ inline Settings load_settings() {
     } catch (...) { return {}; }
 }
 
-inline void save_settings(const Settings& s) {
-    auto path = settings_file_path();
-    std::filesystem::create_directories(path.parent_path());
+// Writes to a temporary file first, so a failed write leaves the old file intact.
+// Never throws on filesystem errors: callers include GTK signal handlers.
+inline void write_json_file(const std::filesystem::path& path, const nlohmann::json& data) {
+    std::error_code ec;
+    std::filesystem::create_directories(path.parent_path(), ec);
     auto tmp = path.parent_path() / (path.filename().string() + ".tmp");
     {
         std::ofstream f(tmp);
         if (!f) return;
-        f << nlohmann::json(s).dump(2);
-        if (!f.good()) { std::filesystem::remove(tmp); return; }
+        f << data.dump(2);
+        f.close();
+        if (!f) { std::filesystem::remove(tmp, ec); return; }
     }
-    try { std::filesystem::rename(tmp, path); }
-    catch (...) { std::filesystem::remove(tmp); }
+    std::filesystem::rename(tmp, path, ec);
+    if (ec) std::filesystem::remove(tmp, ec);
+}
+
+inline void save_settings(const Settings& s) {
+    write_json_file(settings_file_path(), nlohmann::json(s));
 }
 
 } // namespace mtsync

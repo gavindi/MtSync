@@ -12,6 +12,8 @@ Mt. Sync is a desktop application for managing cloud and network storage using [
 4. Go to the **Browser** tab and navigate your remote in one of the panes
 5. Use the action buttons at the bottom to copy, sync, move, or mount
 
+When you close the main window, Mt. Sync remembers its size and whether it was maximized, and opens it the same way next time. Your desktop chooses where on the screen the window appears.
+
 ---
 
 ## 1. Adding & Managing Remotes (Backends Tab)
