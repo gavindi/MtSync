@@ -3,6 +3,8 @@ runtime: org.gnome.Platform
 runtime-version: '48'
 sdk: org.gnome.Sdk
 command: mtsync
+# Keep translations in the app: a single-file bundle leaves out the .Locale extension
+separate-locales: false
 
 finish-args:
   - --share=network

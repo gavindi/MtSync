@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.47 — Remote Help in Your Language
+
+- **The full help for remote options is translated** ([#27](https://github.com/gavindi/MtSync/issues/27)): resting the pointer on an option while adding or editing a remote always showed rclone's help in English. That help, and the short description below each option, is now available in German, French, Spanish, Japanese and Simplified Chinese. The notes beside the choices in some lists are still in English
+- **Fixed: the AppImage and Snap were always in English**: the translations were included, but the app looked for them in the wrong place
+- **German and French completed**: the **Watch for Changes** settings and two messages in the Browse tab were still in English
+- **Corrections welcome**: if a translation reads badly, edit the file for your language in `po/`, or open an issue. See **Translations** in `CONTRIBUTING.md`
+
 ## 0.9.46 — Window Size Remembered
 
 - **The window reopens as you left it** ([#28](https://github.com/gavindi/MtSync/issues/28)): Mt. Sync now remembers the size of its main window when you close it, and whether it was maximized. If it opens maximized, restoring it brings back the size it had before

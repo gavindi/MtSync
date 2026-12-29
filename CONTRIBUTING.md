@@ -43,14 +43,31 @@ msginit --locale=<code> --input=mtsync.pot   # e.g. --locale=it → it.po
 Edit the resulting `<lang>.po` (Poedit, Lokalize, or any text editor), then:
 
 ```bash
-cmake --build build update-pot   # refresh template from sources
-cmake --build build update-po    # merge new strings into all .po files
+cmake --build build --target update-pot   # refresh template from sources
+cmake --build build --target update-po    # merge new strings into all .po files
 msgfmt --check --check-format po/<lang>.po   # validate before committing
 ```
 
 Also add `Name[<lang>]=…` / `Comment[<lang>]=…` keys for the app's desktop
 file in `data/com.mtsync.MtSync.desktop`, and register the file in
 `TRANSLATION_FILES` in `CMakeLists.txt`.
+
+### rclone's option help
+
+The help for a remote's options comes from rclone at run time. To make it
+translatable, its text is listed in `src/rclone/option_help_strings.cpp`. That
+file is generated, so don't edit it. When a package starts using another rclone
+version, regenerate the file with **every** rclone version the packages bundle
+(AppImage, Snap and Flatpak), then update the catalogs:
+
+```bash
+po/extract-rclone-help.sh path/to/rclone-A path/to/rclone-B
+cmake --build build --target update-pot
+cmake --build build --target update-po
+```
+
+Each paragraph is translated on its own, and one that isn't listed or translated
+is shown in English. Keep flags, option names, values and URLs as they are.
 
 ### Source string conventions
 

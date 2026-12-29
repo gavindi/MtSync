@@ -63,5 +63,16 @@ else
     fail=1
 fi
 
+# ── Translations ────────────────────────────────────────────────────────────
+for po in "$(dirname -- "${BASH_SOURCE[0]}")"/../../po/*.po; do
+    lang="$(basename "$po" .po)"
+    if [[ -s "$root/usr/share/locale/$lang/LC_MESSAGES/mtsync.mo" ]]; then
+        echo "ok: $lang translation"
+    else
+        echo "FAIL: $lang translation missing" >&2
+        fail=1
+    fi
+done
+
 [[ "$fail" -eq 0 ]] && echo "AppImage check passed: $(basename "$appimage")"
 exit "$fail"

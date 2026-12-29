@@ -17,10 +17,10 @@
  */
 
 #include "views/backend_edit_view.hpp"
+#include "rclone/option_help.hpp"
 #include "widgets/adw_wrapper.hpp"
 #include "widgets/provider_icon.hpp"
 #include <algorithm>
-#include <sstream>
 #include <unordered_set>
 #include <giomm.h>
 #include <glibmm/i18n.h>
@@ -29,72 +29,15 @@ namespace mtsync {
 
 namespace {
 
-// Descriptions come from rclone at run time, so xgettext can't see them. The
-// ones many providers share are listed here to be translated; the rest are
-// shown in English. The text must match rclone's exactly.
-[[maybe_unused]] constexpr const char* translatable_descriptions[] = {
-    N_("Description of the remote."),
-    N_("The encoding for the backend."),
-    N_("OAuth Client Secret."),
-    N_("Auth server URL."),
-    N_("Token server url."),
-    N_("Use client credentials OAuth flow."),
-    N_("OAuth Client Id."),
-    N_("Password."),
-    N_("Max time before closing idle connections."),
-    N_("Include old versions in directory listings."),
-    N_("Delete files permanently rather than putting them into the trash."),
-    N_("Minimum time to sleep between API calls."),
-    N_("ID of the root folder."),
-    N_("Endpoint for the service."),
-    N_("Cutoff for switching to chunked upload."),
-    N_("Upload chunk size."),
-    N_("Only show files that are in the trash."),
-};
-
-// Joins wrapped lines and collapses runs of whitespace
-std::string collapse_whitespace(const std::string& text) {
-    std::istringstream in(text);
-    std::string out, word;
-    while (in >> word) {
-        if (!out.empty()) out += ' ';
-        out += word;
+// rclone's full help, translated paragraph by paragraph. The translatable text
+// is listed in rclone/option_help_strings.cpp; anything else stays in English.
+std::string translated_help(const std::string& help) {
+    std::string out;
+    for (const auto& paragraph : option_help::paragraphs(help)) {
+        if (!out.empty()) out += "\n\n";
+        out += option_help::is_code(paragraph) ? paragraph : _(paragraph.c_str());
     }
     return out;
-}
-
-// The first paragraph of rclone's help for an option, or only its first
-// sentence if the paragraph is long. Untranslated.
-std::string short_description(const std::string& help) {
-    constexpr size_t max_length = 160;
-    constexpr size_t wrapped_line_length = 60;  // shorter lines weren't cut by wrapping
-
-    std::istringstream in(help);
-    std::string text, line;
-    size_t previous_length = 0;
-    while (std::getline(in, line)) {
-        line = collapse_whitespace(line);
-        if (line.empty()) {
-            if (text.empty()) continue;
-            break;
-        }
-        if (!text.empty()) {
-            // "Client Id\nSetting your own is recommended." is a heading, then a sentence
-            bool heading = previous_length < wrapped_line_length &&
-                           g_ascii_isalnum(text.back()) && g_ascii_isupper(line.front());
-            if (heading) break;
-            text += ' ';
-        }
-        text += line;
-        previous_length = line.size();
-    }
-    if (text.size() <= max_length) return text;
-
-    for (auto pos = text.find(". "); pos != std::string::npos; pos = text.find(". ", pos + 1)) {
-        // A capital letter must follow, so "e.g. this" doesn't end a sentence
-        if (g_ascii_isupper(text[pos + 2])) return text.substr(0, pos + 1);
-    }
-    return text;
 }
 
 // AdwEntryRow has no subtitle, so put a label under its contents. The label
@@ -133,7 +76,7 @@ void add_entry_row_description(Gtk::Widget* row, const std::string& text) {
 }
 
 void add_option_description(Gtk::Widget* row, const std::string& help) {
-    auto text = short_description(help);
+    auto text = option_help::short_description(help);
     if (text.empty()) return;  // gettext("") returns the catalog header
 
     if (ADW_IS_ACTION_ROW(row->gobj()))
@@ -142,8 +85,8 @@ void add_option_description(Gtk::Widget* row, const std::string& help) {
         add_entry_row_description(row, _(text.c_str()));
 
     // Offer the full help on hover when there is more of it
-    if (collapse_whitespace(help) != text)
-        row->set_tooltip_text(help.substr(0, help.find_last_not_of(" \t\r\n") + 1));
+    if (option_help::collapse_whitespace(help) != text)
+        row->set_tooltip_text(translated_help(help));
 }
 
 // Shows a provider's icon and name
