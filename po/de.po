@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.47\n"
+"Project-Id-Version: MtSync 0.9.48\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:31+1000\n"
+"POT-Creation-Date: 2026-12-30 09:54+1000\n"
 "PO-Revision-Date: 2026-09-07 10:31+1000\n"
 "Last-Translator: Mt. Sync contributors <noreply@github.com>\n"
 "Language-Team: German <https://github.com/gavindi/MtSync>\n"
@@ -16,23 +16,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:153
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:155
 msgid "Mt. Sync - rclone GUI"
 msgstr "Mt. Sync - rclone-Oberfläche"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:612
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:614
 msgid "Job Started"
 msgstr "Auftrag gestartet"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1106
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1108
 msgid "Sync Complete"
 msgstr "Synchronisierung abgeschlossen"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1109
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1111
 msgid "Sync Failed"
 msgstr "Synchronisierung fehlgeschlagen"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1176
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1178
 msgid "Watch Setup Failed"
 msgstr "Einrichten der Überwachung fehlgeschlagen"
 
@@ -9773,13 +9773,14 @@ msgstr "Remote-Konfiguration speichern und zur Remote-Liste zurückkehren"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:294
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:390
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:394
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:322
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:602
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:913
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1185
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1373
 #: /home/ggraham/Projects/MtSync/src/views/location_picker_dialog.cpp:63
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:181
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -9959,9 +9960,10 @@ msgstr ""
 "wechseln"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:131
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:391
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:395
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:822
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:914
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:182
 msgid "Delete"
 msgstr "Löschen"
 
@@ -10040,34 +10042,44 @@ msgid_plural "Copying {} items to {}…"
 msgstr[0] "{} Element wird nach {} kopiert …"
 msgstr[1] "{} Elemente werden nach {} kopiert …"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:309
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:310
 msgid "Move failed. See the Activity Log in the Jobs tab."
 msgstr ""
 "Verschieben fehlgeschlagen. Siehe Aktivitätsprotokoll im Reiter Aufträge."
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:310
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:311
 msgid "Copy failed. See the Activity Log in the Jobs tab."
 msgstr "Kopieren fehlgeschlagen. Siehe Aktivitätsprotokoll im Reiter Aufträge."
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:314
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:313
+#, c++-format
+msgid "Move failed: {}"
+msgstr "Verschieben fehlgeschlagen: {}"
+
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:313
+#, c++-format
+msgid "Copy failed: {}"
+msgstr "Kopieren fehlgeschlagen: {}"
+
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:318
 #, c++-format
 msgid "Moved {} item to {}"
 msgid_plural "Moved {} items to {}"
 msgstr[0] "{} Element nach {} verschoben"
 msgstr[1] "{} Elemente nach {} verschoben"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:315
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:319
 #, c++-format
 msgid "Copied {} item to {}"
 msgid_plural "Copied {} items to {}"
 msgstr[0] "{} Element nach {} kopiert"
 msgstr[1] "{} Elemente nach {} kopiert"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:388
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:392
 msgid "Delete Files?"
 msgstr "Dateien löschen?"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:389
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:393
 msgid "The selected files will be permanently deleted."
 msgstr "Die ausgewählten Dateien werden dauerhaft gelöscht."
 
@@ -11055,15 +11067,25 @@ msgstr "Protokolldatei konnte nicht gelesen werden: "
 msgid "Open in default app"
 msgstr "In Standard-App öffnen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:208
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:179
+msgid "Turn Off the Activity Log?"
+msgstr "Aktivitätsprotokoll ausschalten?"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:180
+msgid ""
+"All activity log entries and error log files will be permanently deleted, "
+"and no new ones will be saved."
+msgstr "Alle Aktivitätsprotokolleinträge und Fehlerprotokolldateien werden endgültig gelöscht, und es werden keine neuen gespeichert."
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:271
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:212
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:275
 msgid "On Job Start"
 msgstr "Beim Auftragsstart"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:213
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:276
 msgid ""
 "Show a desktop notification whenever a sync, copy, move, or mount job begins "
 "running"
@@ -11071,21 +11093,21 @@ msgstr ""
 "Desktop-Benachrichtigung anzeigen, sobald ein Sync-, Kopier-, Verschiebe- "
 "oder Mount-Auftrag zu laufen beginnt"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:218
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:281
 msgid "On Completion"
 msgstr "Bei Abschluss"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:219
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:282
 msgid "Show a desktop notification when a job finishes successfully"
 msgstr ""
 "Desktop-Benachrichtigung anzeigen, wenn ein Auftrag erfolgreich "
 "abgeschlossen wird"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:224
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:287
 msgid "On Completion with Errors/Warnings"
 msgstr "Bei Abschluss mit Fehlern/Warnungen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:225
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:288
 msgid ""
 "Show a desktop notification when a job finishes but encountered errors or "
 "warnings during the transfer"
@@ -11093,15 +11115,15 @@ msgstr ""
 "Desktop-Benachrichtigung anzeigen, wenn ein Auftrag abgeschlossen wird, aber "
 "während der Übertragung Fehler oder Warnungen auftraten"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:231
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:294
 msgid "Start Up & Shut Down"
 msgstr "Starten und Beenden"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:235
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:298
 msgid "Start daemon on login"
 msgstr "Daemon bei der Anmeldung starten"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:236
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:299
 msgid ""
 "Automatically start the Mt. Sync background daemon when you log in, so "
 "scheduled jobs run even when the app window is closed"
@@ -11109,11 +11131,11 @@ msgstr ""
 "Den Mt. Sync-Hintergrund-Daemon automatisch bei der Anmeldung starten, damit "
 "geplante Aufträge auch bei geschlossenem App-Fenster laufen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:241
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:304
 msgid "Start minimized to tray"
 msgstr "Minimiert im Tray starten"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:242
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:305
 msgid ""
 "Launch Mt. Sync with the window hidden; the app appears only as a system "
 "tray icon until you open it"
@@ -11121,11 +11143,11 @@ msgstr ""
 "Mt. Sync mit verstecktem Fenster starten; die App erscheint nur als Symbol "
 "im System-Tray, bis Sie sie öffnen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:247
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:310
 msgid "Shutdown daemon when closing application"
 msgstr "Daemon beim Schließen der Anwendung beenden"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:248
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:311
 msgid ""
 "Stop the background daemon and all running jobs when the app window is "
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
@@ -11135,58 +11157,58 @@ msgstr ""
 "Fenster geschlossen wird; ist dies deaktiviert, läuft der Daemon weiter und "
 "geplante Aufträge werden im Hintergrund fortgesetzt"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:254
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:317
 msgid "Appearance"
 msgstr "Erscheinungsbild"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:258
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:321
 msgid "Theme"
 msgstr "Design"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:259
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:322
 msgid "Choose a light or dark appearance, or follow your desktop's setting"
 msgstr ""
 "Wählen Sie ein helles oder dunkles Erscheinungsbild, oder folgen Sie der "
 "Einstellung Ihres Desktops"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
 msgctxt "theme"
 msgid "System"
 msgstr "System"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
 msgctxt "theme"
 msgid "Light"
 msgstr "Hell"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
 msgctxt "theme"
 msgid "Dark"
 msgstr "Dunkel"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:270
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:333
 msgid "Show tooltips"
 msgstr "Tooltips anzeigen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:271
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:334
 msgid "Show a short description when the pointer rests on a button or setting"
 msgstr ""
 "Eine kurze Beschreibung anzeigen, wenn der Mauszeiger auf einer Schaltfläche "
 "oder Einstellung verweilt"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:277
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:340
 msgid "Transfers"
 msgstr "Übertragungen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:281
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:344
 msgid "Default bandwidth limit (e.g. 10M)"
 msgstr "Standard-Bandbreitenlimit (z. B. 10M)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:287
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:350
 msgid "Verify checksums"
 msgstr "Prüfsummen überprüfen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:351
 msgid ""
 "Verify file integrity using checksums during transfers — slower but "
 "guarantees bit-perfect copies"
@@ -11194,19 +11216,19 @@ msgstr ""
 "Dateiintegrität während Übertragungen mit Prüfsummen überprüfen — langsamer, "
 "garantiert aber bitgenaue Kopien"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:293
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:356
 msgid "Parallel transfers"
 msgstr "Parallele Übertragungen"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:299
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:362
 msgid "Retries on failure"
 msgstr "Wiederholungen bei Fehlern"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:305
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:368
 msgid "Watch mode debounce (ms)"
 msgstr "Verzögerung im Überwachungsmodus (ms)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:306
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:369
 msgid ""
 "How long to wait after the last detected file change before syncing a job "
 "with \"Watch for Changes\" enabled — default per job unless overridden"
@@ -11215,11 +11237,11 @@ msgstr ""
 "aktiviertem „Auf Änderungen überwachen“ synchronisiert wird – Vorgabe für "
 "alle Aufträge ohne eigenen Wert"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:312
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:375
 msgid "Watch mode max wait (ms)"
 msgstr "Maximale Wartezeit im Überwachungsmodus (ms)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:313
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:376
 msgid ""
 "Upper bound on how long a burst of file changes can keep postponing a watch-"
 "triggered sync — guarantees a sync still runs periodically during a "
@@ -11229,77 +11251,72 @@ msgstr ""
 "durch die Überwachung ausgelöste Synchronisierung aufschieben können – so "
 "wird auch bei anhaltenden Änderungen regelmäßig synchronisiert"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:320
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:383
 msgid "Activity Log"
 msgstr "Aktivitätsprotokoll"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:387
 msgid "Delete entries older than (days)"
 msgstr "Einträge löschen, die älter sind als (Tage)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:325
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:388
 msgid ""
 "Automatically delete activity log entries and their error log files older "
-"than this many days. Enter 0 to keep everything."
-msgstr ""
-"Löscht Aktivitätsprotokolleinträge und die zugehörigen "
-"Fehlerprotokolldateien automatisch, wenn sie älter als diese Anzahl von "
-"Tagen sind. Geben Sie 0 ein, um alles zu behalten."
+"than this many days. Enter 0 to keep everything, or -1 to keep no activity "
+"log."
+msgstr "Löscht Aktivitätsprotokolleinträge und die zugehörigen Fehlerprotokolldateien automatisch, wenn sie älter als diese Anzahl von Tagen sind. Geben Sie 0 ein, um alles zu behalten, oder -1, um kein Aktivitätsprotokoll zu führen."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:331
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:394
 msgid ""
-"0 keeps all entries. Old entries and error log files are removed daily and "
-"when this value changes."
-msgstr ""
-"0 behält alle Einträge. Alte Einträge und Fehlerprotokolldateien werden "
-"täglich und beim Ändern dieses Werts entfernt."
+"0 keeps all entries. -1 turns the activity log off, so the reason a job "
+"failed isn't saved either. Old entries and error log files are removed daily "
+"and when this value changes."
+msgstr "0 behält alle Einträge. -1 schaltet das Aktivitätsprotokoll aus; dann wird auch nicht gespeichert, warum ein Auftrag fehlgeschlagen ist. Alte Einträge und Fehlerprotokolldateien werden täglich und beim Ändern dieses Werts entfernt."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:345
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:408
 msgid "rclone binary path"
 msgstr "Pfad zur rclone-Binärdatei"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:351
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:414
 msgid "Leave empty to use PATH lookup. Restart required."
 msgstr "Leer lassen, um die PATH-Suche zu verwenden. Neustart erforderlich."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:359
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:422
 msgid "Global rclone flags"
 msgstr "Globale rclone-Flags"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:365
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:428
 msgid ""
 "Added to every job at execution time (e.g. --log-level DEBUG --checkers 8)."
 msgstr ""
 "Werden jeder Aufgabe zur Ausführungszeit hinzugefügt (z. B. --log-level "
 "DEBUG --checkers 8)."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:489
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:552
 msgid "Parallel transfers must be a whole number, 1 or more."
 msgstr "Parallele Übertragungen müssen eine ganze Zahl von mindestens 1 sein."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:493
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:556
 msgid "Retries on failure must be a whole number, 0 or more."
 msgstr ""
 "Wiederholungen bei Fehlern müssen eine ganze Zahl von mindestens 0 sein."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:497
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:560
 msgid "Watch mode debounce must be a whole number of milliseconds, 1 or more."
 msgstr ""
 "Die Entprellzeit des Überwachungsmodus muss eine ganze Zahl von "
 "Millisekunden sein, mindestens 1."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:501
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:564
 msgid "Watch mode max wait must be a whole number of milliseconds, 1 or more."
 msgstr ""
 "Die maximale Wartezeit des Überwachungsmodus muss eine ganze Zahl von "
 "Millisekunden sein, mindestens 1."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:505
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:568
 msgid ""
-"Days to keep activity log entries must be a whole number from 0 to 36500."
-msgstr ""
-"Die Aufbewahrungsdauer für Aktivitätsprotokolleinträge muss eine ganze Zahl "
-"von 0 bis 36500 Tagen sein."
+"Days to keep activity log entries must be a whole number from -1 to 36500."
+msgstr "Die Aufbewahrungsdauer für Aktivitätsprotokolleinträge muss eine ganze Zahl von -1 bis 36500 sein."
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:27
 msgid "Welcome"

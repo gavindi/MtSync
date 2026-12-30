@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.47\n"
+"Project-Id-Version: MtSync 0.9.48\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:31+1000\n"
+"POT-Creation-Date: 2026-12-30 09:54+1000\n"
 "PO-Revision-Date: 2026-12-27 14:47+1000\n"
 "Last-Translator: Mt. Sync contributors <noreply@github.com>\n"
 "Language-Team: Chinese (Simplified) <https://github.com/gavindi/MtSync>\n"
@@ -16,23 +16,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:153
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:155
 msgid "Mt. Sync - rclone GUI"
 msgstr "Mt. Sync - rclone 图形界面"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:612
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:614
 msgid "Job Started"
 msgstr "任务已开始"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1106
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1108
 msgid "Sync Complete"
 msgstr "同步完成"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1109
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1111
 msgid "Sync Failed"
 msgstr "同步失败"
 
-#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1176
+#: /home/ggraham/Projects/MtSync/src/daemon.cpp:1178
 msgid "Watch Setup Failed"
 msgstr "监视设置失败"
 
@@ -8775,13 +8775,14 @@ msgstr "保存远程存储配置并返回远程存储列表"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:294
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:390
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:394
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:322
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:602
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:913
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1185
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1373
 #: /home/ggraham/Projects/MtSync/src/views/location_picker_dialog.cpp:63
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:181
 msgid "Cancel"
 msgstr "取消"
 
@@ -8949,9 +8950,10 @@ msgid ""
 msgstr "交换左（源）右（目标）窗格，使二者角色互换"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:131
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:391
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:395
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:822
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:914
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:182
 msgid "Delete"
 msgstr "删除"
 
@@ -9021,31 +9023,41 @@ msgid "Copying {} item to {}…"
 msgid_plural "Copying {} items to {}…"
 msgstr[0] "正在将 {} 个项目复制到 {}…"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:309
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:310
 msgid "Move failed. See the Activity Log in the Jobs tab."
 msgstr "移动失败。请查看“任务”标签页中的活动日志。"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:310
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:311
 msgid "Copy failed. See the Activity Log in the Jobs tab."
 msgstr "复制失败。请查看“任务”标签页中的活动日志。"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:314
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:313
+#, c++-format
+msgid "Move failed: {}"
+msgstr "移动失败：{}"
+
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:313
+#, c++-format
+msgid "Copy failed: {}"
+msgstr "复制失败：{}"
+
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:318
 #, c++-format
 msgid "Moved {} item to {}"
 msgid_plural "Moved {} items to {}"
 msgstr[0] "已将 {} 个项目移动到 {}"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:315
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:319
 #, c++-format
 msgid "Copied {} item to {}"
 msgid_plural "Copied {} items to {}"
 msgstr[0] "已将 {} 个项目复制到 {}"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:388
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:392
 msgid "Delete Files?"
 msgstr "删除文件？"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:389
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:393
 msgid "The selected files will be permanently deleted."
 msgstr "选中的文件将被永久删除。"
 
@@ -9952,47 +9964,57 @@ msgstr "无法读取日志文件："
 msgid "Open in default app"
 msgstr "在默认应用程序中打开"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:208
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:179
+msgid "Turn Off the Activity Log?"
+msgstr "关闭活动日志？"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:180
+msgid ""
+"All activity log entries and error log files will be permanently deleted, "
+"and no new ones will be saved."
+msgstr "所有活动日志条目和错误日志文件都将被永久删除，并且不再保存新的记录。"
+
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:271
 msgid "Notifications"
 msgstr "通知"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:212
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:275
 msgid "On Job Start"
 msgstr "任务开始时"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:213
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:276
 msgid ""
 "Show a desktop notification whenever a sync, copy, move, or mount job begins "
 "running"
 msgstr "同步、复制、移动或挂载任务开始运行时显示桌面通知"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:218
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:281
 msgid "On Completion"
 msgstr "完成时"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:219
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:282
 msgid "Show a desktop notification when a job finishes successfully"
 msgstr "任务成功完成时显示桌面通知"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:224
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:287
 msgid "On Completion with Errors/Warnings"
 msgstr "完成但有错误或警告时"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:225
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:288
 msgid ""
 "Show a desktop notification when a job finishes but encountered errors or "
 "warnings during the transfer"
 msgstr "任务已完成但传输过程中出现错误或警告时显示桌面通知"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:231
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:294
 msgid "Start Up & Shut Down"
 msgstr "启动与关闭"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:235
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:298
 msgid "Start daemon on login"
 msgstr "登录时启动守护进程"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:236
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:299
 msgid ""
 "Automatically start the Mt. Sync background daemon when you log in, so "
 "scheduled jobs run even when the app window is closed"
@@ -10000,22 +10022,22 @@ msgstr ""
 "登录时自动启动 Mt. Sync 后台守护进程，这样即使应用程序窗口已关闭，计划任务也"
 "会运行"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:241
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:304
 msgid "Start minimized to tray"
 msgstr "启动时最小化到托盘"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:242
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:305
 msgid ""
 "Launch Mt. Sync with the window hidden; the app appears only as a system "
 "tray icon until you open it"
 msgstr ""
 "启动 Mt. Sync 时隐藏窗口；在您打开窗口之前，应用程序仅显示为系统托盘图标"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:247
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:310
 msgid "Shutdown daemon when closing application"
 msgstr "关闭应用程序时停止守护进程"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:248
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:311
 msgid ""
 "Stop the background daemon and all running jobs when the app window is "
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
@@ -10024,72 +10046,72 @@ msgstr ""
 "关闭应用程序窗口时停止后台守护进程和所有正在运行的任务；关闭此选项后，守护进"
 "程会继续运行，计划任务也会在后台继续执行"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:254
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:317
 msgid "Appearance"
 msgstr "外观"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:258
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:321
 msgid "Theme"
 msgstr "主题"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:259
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:322
 msgid "Choose a light or dark appearance, or follow your desktop's setting"
 msgstr "选择浅色或深色外观，或跟随桌面设置"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
 msgctxt "theme"
 msgid "System"
 msgstr "跟随系统"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
 msgctxt "theme"
 msgid "Light"
 msgstr "浅色"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:261
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
 msgctxt "theme"
 msgid "Dark"
 msgstr "深色"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:270
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:333
 msgid "Show tooltips"
 msgstr "显示工具提示"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:271
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:334
 msgid "Show a short description when the pointer rests on a button or setting"
 msgstr "指针停留在按钮或设置上时显示简短说明"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:277
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:340
 msgid "Transfers"
 msgstr "传输"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:281
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:344
 msgid "Default bandwidth limit (e.g. 10M)"
 msgstr "默认带宽限制（例如 10M）"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:287
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:350
 msgid "Verify checksums"
 msgstr "验证校验和"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:351
 msgid ""
 "Verify file integrity using checksums during transfers — slower but "
 "guarantees bit-perfect copies"
 msgstr "传输时使用校验和验证文件完整性；速度较慢，但可确保副本逐位一致"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:293
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:356
 msgid "Parallel transfers"
 msgstr "并行传输数"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:299
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:362
 msgid "Retries on failure"
 msgstr "失败重试次数"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:305
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:368
 msgid "Watch mode debounce (ms)"
 msgstr "监视模式防抖时间（毫秒）"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:306
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:369
 msgid ""
 "How long to wait after the last detected file change before syncing a job "
 "with \"Watch for Changes\" enabled — default per job unless overridden"
@@ -10097,11 +10119,11 @@ msgstr ""
 "对于启用了“监视更改”的任务，检测到最后一次文件更改后等待多久再同步；除非单独"
 "设置，否则每个任务均使用此默认值"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:312
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:375
 msgid "Watch mode max wait (ms)"
 msgstr "监视模式最长等待时间（毫秒）"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:313
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:376
 msgid ""
 "Upper bound on how long a burst of file changes can keep postponing a watch-"
 "triggered sync — guarantees a sync still runs periodically during a "
@@ -10110,64 +10132,65 @@ msgstr ""
 "连续的文件更改最多可将监视触发的同步推迟多久；确保在文件持续大量更改期间仍会"
 "定期同步"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:320
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:383
 msgid "Activity Log"
 msgstr "活动日志"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:387
 msgid "Delete entries older than (days)"
 msgstr "删除早于以下天数的条目"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:325
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:388
 msgid ""
 "Automatically delete activity log entries and their error log files older "
-"than this many days. Enter 0 to keep everything."
-msgstr ""
-"自动删除早于此天数的活动日志条目及其错误日志文件。输入 0 可保留所有内容。"
+"than this many days. Enter 0 to keep everything, or -1 to keep no activity "
+"log."
+msgstr "自动删除早于此天数的活动日志条目及其错误日志文件。输入 0 可保留所有内容，输入 -1 则不保留活动日志。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:331
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:394
 msgid ""
-"0 keeps all entries. Old entries and error log files are removed daily and "
-"when this value changes."
-msgstr "0 表示保留所有条目。旧条目和错误日志文件会在每天以及此值更改时移除。"
+"0 keeps all entries. -1 turns the activity log off, so the reason a job "
+"failed isn't saved either. Old entries and error log files are removed daily "
+"and when this value changes."
+msgstr "0 表示保留所有条目。-1 表示关闭活动日志，此时也不会保存任务失败的原因。旧条目和错误日志文件会在每天以及此值更改时移除。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:345
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:408
 msgid "rclone binary path"
 msgstr "rclone 可执行文件路径"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:351
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:414
 msgid "Leave empty to use PATH lookup. Restart required."
 msgstr "留空则在 PATH 中查找。需要重新启动。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:359
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:422
 msgid "Global rclone flags"
 msgstr "全局 rclone 参数"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:365
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:428
 msgid ""
 "Added to every job at execution time (e.g. --log-level DEBUG --checkers 8)."
 msgstr "运行时添加到每个任务（例如 --log-level DEBUG --checkers 8）。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:489
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:552
 msgid "Parallel transfers must be a whole number, 1 or more."
 msgstr "并行传输数必须是大于或等于 1 的整数。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:493
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:556
 msgid "Retries on failure must be a whole number, 0 or more."
 msgstr "失败重试次数必须是大于或等于 0 的整数。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:497
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:560
 msgid "Watch mode debounce must be a whole number of milliseconds, 1 or more."
 msgstr "监视模式防抖时间必须是大于或等于 1 的整数（毫秒）。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:501
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:564
 msgid "Watch mode max wait must be a whole number of milliseconds, 1 or more."
 msgstr "监视模式最长等待时间必须是大于或等于 1 的整数（毫秒）。"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:505
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:568
 msgid ""
-"Days to keep activity log entries must be a whole number from 0 to 36500."
-msgstr "活动日志条目的保留天数必须是 0 到 36500 之间的整数。"
+"Days to keep activity log entries must be a whole number from -1 to 36500."
+msgstr "活动日志条目的保留天数必须是 -1 到 36500 之间的整数。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:27
 msgid "Welcome"

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.48 — Turn Off the Activity Log
+
+- **Keep no activity log** ([#34](https://github.com/gavindi/MtSync/issues/34)): enter `-1` in **Settings → Activity Log → Delete entries older than (days)** to turn the log off. After you confirm, Mt. Sync deletes all entries and error log files and saves no new ones. The reason a job failed isn't saved either, but the job still shows that its last run failed. `0` still keeps everything
+- **Copy and move errors in the Browse tab**: with the activity log off, the message shown when a copy or move fails includes the error
+- **Fixed: blank messages in the Browse tab**: the message about a copy or move had no text if the folder name contained `&` or `<`
+
 ## 0.9.47 — Remote Help in Your Language
 
 - **The full help for remote options is translated** ([#27](https://github.com/gavindi/MtSync/issues/27)): resting the pointer on an option while adding or editing a remote always showed rclone's help in English. That help, and the short description below each option, is now available in German, French, Spanish, Japanese and Simplified Chinese. The notes beside the choices in some lists are still in English

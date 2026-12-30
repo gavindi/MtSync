@@ -78,6 +78,10 @@ private:
     std::vector<GObject*> m_signal_sources;
     sigc::connection      m_unmap_conn;
     AdwToast*             m_error_toast = nullptr;  // owned ref, or nullptr
+    // Confirmation for turning the activity log off: scheduled or on screen.
+    bool                  m_log_off_pending = false;
+    sigc::connection      m_log_off_idle;
+    AdwDialog*            m_log_off_dialog = nullptr;  // owned ref, or nullptr
 
     enum class CommitMode { Interactive, Silent };
 
@@ -89,6 +93,10 @@ private:
     EntryField* find_entry_field(GtkWidget* row);
     // Returns true if the row's value is valid (and saved if it changed).
     bool commit_entry(EntryField& field, CommitMode mode);
+    // Asks before turning the activity log off, which deletes all of it.
+    void confirm_log_off();
+    void present_log_off_dialog();
+    void finish_log_off(bool confirmed);
     void show_error_toast(const std::string& message);
     void clear_entry_focus();
     static void write_autostart(bool enable);

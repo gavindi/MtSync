@@ -306,8 +306,12 @@ void BrowserView::start_transfer(DragPayload payload, BrowserPane* target,
             std::string error = result.error();
             for (auto& c : error) if (c == '\n' || c == '\r') c = ' ';
             activity_log::append_line(std::format("FAILED    browse [{}] {}", type, error));
-            show_toast(is_move ? _("Move failed. See the Activity Log in the Jobs tab.")
-                               : _("Copy failed. See the Activity Log in the Jobs tab."));
+            if (activity_log::enabled())
+                show_toast(is_move ? _("Move failed. See the Activity Log in the Jobs tab.")
+                                   : _("Copy failed. See the Activity Log in the Jobs tab."));
+            else
+                show_toast(std::vformat(is_move ? _("Move failed: {}") : _("Copy failed: {}"),
+                    std::make_format_args(error)));
         } else {
             activity_log::append_line(std::format("COMPLETED browse [{}] SUCCESS", type));
             show_toast(std::vformat(is_move
@@ -330,7 +334,10 @@ void BrowserView::start_transfer(DragPayload payload, BrowserPane* target,
 void BrowserView::show_toast(const std::string& message) {
     auto* overlay = gtk_widget_get_ancestor(GTK_WIDGET(gobj()), ADW_TYPE_TOAST_OVERLAY);
     if (!overlay) return;
-    adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(overlay), adw_toast_new(message.c_str()));
+    auto* toast = adw_toast_new(message.c_str());
+    // Errors and paths can contain & or <, which would make the title invalid markup.
+    adw_toast_set_use_markup(toast, FALSE);
+    adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(overlay), toast);
 }
 
 void BrowserView::set_active_pane(BrowserPane* pane) {

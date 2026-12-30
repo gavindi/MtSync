@@ -17,6 +17,7 @@
  */
 
 #include "log/activity_log.hpp"
+#include "settings.hpp"
 
 #include <glib.h>
 #include <glibmm.h>
@@ -123,6 +124,15 @@ void delete_error_log(const std::string& path) {
     fs::remove(file, ec);
 }
 
+void delete_all_error_logs() {
+    std::error_code ec;
+    for (fs::directory_iterator it(error_log_dir(), ec), end; !ec && it != end; it.increment(ec)) {
+        std::error_code file_ec;
+        if (it->is_regular_file(file_ec) && !file_ec)
+            fs::remove(it->path(), file_ec);
+    }
+}
+
 void prune_error_logs(int retention_days) {
     std::error_code ec;
     auto dir = error_log_dir();
@@ -151,12 +161,18 @@ fs::path error_log_dir() {
     return fs::path(g_get_user_state_dir()) / "mtsync" / "errors";
 }
 
+bool enabled() {
+    return load_settings().activity_log_retention_days != kActivityLogOff;
+}
+
 void append_line(const std::string& message) {
     auto path = log_file_path();
     std::error_code ec;
     fs::create_directories(path.parent_path(), ec);
 
     FileLock lock(lock_file_path());
+    // Checked under the lock, so an append can't follow the wipe in prune().
+    if (!enabled()) return;
 
     std::ofstream f(path, std::ios::app);
     if (!f) return;
@@ -165,6 +181,21 @@ void append_line(const std::string& message) {
 }
 
 void prune(int retention_days) {
+    if (retention_days == kActivityLogOff) {
+        auto log = log_file_path();
+        std::error_code dir_ec;
+        fs::create_directories(log.parent_path(), dir_ec);
+        {
+            FileLock lock(lock_file_path());
+            std::error_code log_ec, tmp_ec;
+            fs::remove(log, log_ec);
+            fs::remove(log.parent_path() / (log.filename().string() + ".tmp"), tmp_ec);
+            if (log_ec)
+                g_warning("activity_log: failed to delete %s", log.c_str());
+        }
+        delete_all_error_logs();
+        return;
+    }
     if (retention_days <= 0) return;
 
     const int days = std::clamp(retention_days, 0, 36500);

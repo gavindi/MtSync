@@ -32,12 +32,17 @@ struct EntryToDelete {
 std::filesystem::path log_file_path();
 std::filesystem::path error_log_dir();
 
-// Append a timestamped line to the activity log. Safe to call from the daemon
-// and the GUI at the same time.
+// False when the retention setting turns the activity log off. Reads the settings
+// file, so the daemon sees a change made in the GUI without a restart.
+bool enabled();
+
+// Append a timestamped line to the activity log. Does nothing when the log is
+// off. Safe to call from the daemon and the GUI at the same time.
 void append_line(const std::string& message);
 
 // Delete activity log lines and error log files older than retention_days.
-// A value <= 0 keeps everything.
+// 0 keeps everything. kActivityLogOff deletes everything; save the setting first,
+// so that nothing is appended afterwards.
 void prune(int retention_days);
 
 // Remove the given lines from the activity log (one occurrence per entry) and

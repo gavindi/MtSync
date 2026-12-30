@@ -102,6 +102,8 @@ static std::string sanitize_filename(const std::string& s) {
 }
 
 static std::string write_error_log(const rclone::Job& job, const std::string& error_msg) {
+    if (!mtsync::activity_log::enabled()) return "";
+
     auto dir = fs::path(g_get_user_state_dir()) / "mtsync" / "errors";
     std::error_code ec;
     fs::create_directories(dir, ec);

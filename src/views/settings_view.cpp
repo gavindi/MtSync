@@ -30,6 +30,7 @@
 #include <glibmm/i18n.h>
 #include <limits>
 #include <optional>
+#include <string_view>
 
 namespace mtsync {
 
@@ -49,6 +50,11 @@ SettingsView::~SettingsView() {
         g_signal_handlers_disconnect_by_data(obj, this);
     if (m_error_toast)
         g_object_unref(m_error_toast);
+    m_log_off_idle.disconnect();
+    if (m_log_off_dialog) {
+        g_signal_handlers_disconnect_by_data(m_log_off_dialog, this);
+        g_object_unref(m_log_off_dialog);
+    }
 }
 
 namespace {
@@ -120,6 +126,15 @@ bool SettingsView::commit_entry(EntryField& field, CommitMode mode) {
     std::string text = trimmed(adw::entry_row_get_text(field.row));
     int old_retention = m_settings.activity_log_retention_days;
 
+    if (field.row == m_log_retention_row && old_retention != kActivityLogOff
+        && parse_int(text) == kActivityLogOff) {
+        if (mode == CommitMode::Silent)  // can't ask: keep the stored value
+            adw::entry_row_set_text(field.row, field.stored_text().c_str());
+        else
+            confirm_log_off();
+        return false;
+    }
+
     CommitResult r = field.commit(text);
     if (!r.error.empty()) {
         if (mode == CommitMode::Silent) {
@@ -141,6 +156,55 @@ bool SettingsView::commit_entry(EntryField& field, CommitMode mode) {
             activity_log::prune(m_settings.activity_log_retention_days);
     }
     return true;
+}
+
+void SettingsView::confirm_log_off() {
+    // The dialog takes focus from the row, which commits the row again.
+    if (m_log_off_pending) return;
+    m_log_off_pending = true;
+    // Not presented from here: this can run inside a focus change.
+    m_log_off_idle = Glib::signal_idle().connect([this]() -> bool {
+        present_log_off_dialog();
+        return false;
+    });
+}
+
+void SettingsView::present_log_off_dialog() {
+    auto* root = get_root();
+    if (!root || !get_mapped()) {  // the user switched to another page
+        finish_log_off(false);
+        return;
+    }
+
+    auto* dlg = ADW_ALERT_DIALOG(adw_alert_dialog_new(
+        _("Turn Off the Activity Log?"),
+        _("All activity log entries and error log files will be permanently deleted, and no new ones will be saved.")));
+    adw_alert_dialog_add_response(dlg, "cancel", _("Cancel"));
+    adw_alert_dialog_add_response(dlg, "delete", _("Delete"));
+    adw_alert_dialog_set_response_appearance(dlg, "delete", ADW_RESPONSE_DESTRUCTIVE);
+    adw_alert_dialog_set_default_response(dlg, "cancel");
+    adw_alert_dialog_set_close_response(dlg, "cancel");
+
+    g_signal_connect(dlg, "response",
+        G_CALLBACK(+[](AdwAlertDialog*, const char* response, gpointer data) {
+            static_cast<SettingsView*>(data)->finish_log_off(
+                std::string_view(response) == "delete");
+        }), this);
+
+    m_log_off_dialog = ADW_DIALOG(g_object_ref_sink(dlg));
+    adw_dialog_present(m_log_off_dialog, GTK_WIDGET(root->gobj()));
+}
+
+void SettingsView::finish_log_off(bool confirmed) {
+    if (confirmed) {
+        m_settings.activity_log_retention_days = kActivityLogOff;
+        save();  // before pruning, so the daemon stops logging first
+        activity_log::prune(kActivityLogOff);
+    }
+    adw::entry_row_set_text(m_log_retention_row,
+        std::format("{}", m_settings.activity_log_retention_days).c_str());
+    g_clear_object(&m_log_off_dialog);
+    m_log_off_pending = false;
 }
 
 void SettingsView::show_error_toast(const std::string& message) {
@@ -322,13 +386,13 @@ void SettingsView::setup_ui() {
 
     m_log_retention_row = adw::entry_row();
     adw::preferences_row_set_title(m_log_retention_row, _("Delete entries older than (days)"));
-    m_log_retention_row->set_tooltip_text(_("Automatically delete activity log entries and their error log files older than this many days. Enter 0 to keep everything."));
+    m_log_retention_row->set_tooltip_text(_("Automatically delete activity log entries and their error log files older than this many days. Enter 0 to keep everything, or -1 to keep no activity log."));
     adw::entry_row_set_text(m_log_retention_row,
         std::format("{}", m_settings.activity_log_retention_days).c_str());
     adw::preferences_group_add(log_group, m_log_retention_row);
 
     auto* log_hint = Gtk::make_managed<Gtk::Label>(
-        _("0 keeps all entries. Old entries and error log files are removed daily and when this value changes."));
+        _("0 keeps all entries. -1 turns the activity log off, so the reason a job failed isn't saved either. Old entries and error log files are removed daily and when this value changes."));
     log_hint->add_css_class("dim-label");
     log_hint->set_xalign(0.0f);
     log_hint->set_margin_start(12);
@@ -501,8 +565,8 @@ void SettingsView::setup_ui() {
             N_("Watch mode max wait must be a whole number of milliseconds, 1 or more.")),
         stored_int(&Settings::watch_max_wait_ms));
     add_entry_field(m_log_retention_row,
-        bounded_int(&Settings::activity_log_retention_days, 0, 36500,
-            N_("Days to keep activity log entries must be a whole number from 0 to 36500.")),
+        bounded_int(&Settings::activity_log_retention_days, kActivityLogOff, 36500,
+            N_("Days to keep activity log entries must be a whole number from -1 to 36500.")),
         stored_int(&Settings::activity_log_retention_days));
     add_entry_field(m_rclone_path_row,
         free_text(&Settings::rclone_path), stored_string(&Settings::rclone_path));

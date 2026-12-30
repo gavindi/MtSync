@@ -139,7 +139,7 @@ RcloneView 1.7.
 | Capability | Mt. Sync | RcloneView |
 | --- | --- | --- |
 | Live per-job progress: files, bytes, speed, ETA | Yes, from rclone RC | Yes (free) |
-| Structured activity log | Yes, last 100 entries, colour-coded; delete rows; retention in days | Yes (free) |
+| Structured activity log | Yes, last 100 entries, colour-coded; delete rows; retention in days, or off | Yes (free) |
 | Start and completion times per transfer | Time column only | *Started at* and *Completed at* columns, kept across restarts *(1.7)* |
 | Drill into an entry's full error log | Yes, in-app viewer plus open externally | Error dialog (last 100 lines); *Open log folder* button *(1.7)* |
 | Sign-in failure handling | Error hints | Explains rejection, offers *Edit Remote* and *Retry* *(1.7)* |

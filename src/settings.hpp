@@ -27,6 +27,9 @@
 
 namespace mtsync {
 
+// activity_log_retention_days value that turns the activity log off.
+inline constexpr int kActivityLogOff = -1;
+
 enum class Theme { System, Light, Dark };
 
 // The first entry is also used for values that aren't recognised.
@@ -59,7 +62,7 @@ struct Settings {
     bool        notify_on_completion  = false;
     bool        notify_on_errors      = true;
     // Activity log
-    int         activity_log_retention_days = 30;  // 0 = keep forever
+    int         activity_log_retention_days = 30;  // 0 = keep forever, kActivityLogOff = log nothing
     // Onboarding
     bool        show_welcome_on_startup = true;
 };
