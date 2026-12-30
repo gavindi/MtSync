@@ -19,6 +19,7 @@
 #include "views/backend_edit_view.hpp"
 #include "rclone/option_help.hpp"
 #include "widgets/adw_wrapper.hpp"
+#include "widgets/entry_editing.hpp"
 #include "widgets/provider_icon.hpp"
 #include <algorithm>
 #include <unordered_set>
@@ -174,6 +175,7 @@ void BackendEditView::setup_ui() {
     m_scroll.set_vexpand(true);
     m_scroll.set_policy(Gtk::PolicyType::NEVER, Gtk::PolicyType::AUTOMATIC);
     append(m_scroll);
+    end_editing_on_click_away(GTK_WIDGET(gobj()));
 
     auto* clamp = Glib::wrap(GTK_WIDGET(adw_clamp_new()));
     adw_clamp_set_maximum_size(ADW_CLAMP(clamp->gobj()), 600);
@@ -198,6 +200,7 @@ void BackendEditView::setup_ui() {
         adw::entry_row_set_text(m_name_row, m_editing->name.c_str());
         gtk_widget_set_sensitive(m_name_row->gobj(), false);
     }
+    end_editing_on_enter(m_name_row);
     adw::preferences_group_add(basic_group, m_name_row);
 
     // Provider combo with icon factory
@@ -409,6 +412,9 @@ void BackendEditView::build_form(const rclone::ProviderInfo& provider) {
                 adw::entry_row_set_text(widget, opt.default_value.c_str());
             type = "string";
         }
+
+        if (type == "string" || type == "password")
+            end_editing_on_enter(widget);
 
         add_option_description(widget, opt.help);
 

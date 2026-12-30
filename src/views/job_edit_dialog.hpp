@@ -19,11 +19,13 @@
 #pragma once
 
 #include "rclone/rclone_types.hpp"
+#include <adwaita.h>
 #include <gtkmm.h>
 #include <functional>
 #include <memory>
 #include <optional>
 #include <string>
+#include <vector>
 
 namespace mtsync {
 
@@ -66,6 +68,8 @@ private:
     Gtk::Widget* m_mount_startup_switch    = nullptr;
     Gtk::Widget* m_cache_mode_row          = nullptr;
 
+    AdwViewStack* m_stack = nullptr;
+
     // Advanced tab
     Gtk::Widget* m_bandwidth_entry          = nullptr;
     Gtk::Widget* m_parallel_transfers_entry = nullptr;
@@ -98,6 +102,17 @@ private:
     Gtk::Button* m_action_btn  = nullptr;
     Gtk::Button* m_save_btn    = nullptr;
 
+    // Number rows on the Advanced tab, checked when focus leaves them and
+    // before the job is used. Blank means "use the default from Settings".
+    struct NumberField {
+        Gtk::Widget*        row   = nullptr;
+        int                 min   = 0;
+        const char*         error = nullptr;  // untranslated
+        GtkEventController* focus = nullptr;
+    };
+    std::vector<NumberField> m_number_fields;
+    Gtk::Label*              m_error_label = nullptr;
+
     // Dry-run preview opened from m_dry_run_btn
     std::unique_ptr<CompareDialog> m_compare_dialog;
 
@@ -111,6 +126,11 @@ private:
                   const std::string& initial_dst);
 
     // Form helpers
+    void add_number_field(Gtk::Widget* row, int min, const char* error);
+    bool check_number(const NumberField& field);  // marks the row if invalid
+    void update_error_label();
+    // Checks every number; if one is invalid, shows it and returns false.
+    bool validate();
     rclone::Job build_job() const;
 
     // Cron helpers

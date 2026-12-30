@@ -20,10 +20,10 @@
 #include "log/activity_log.hpp"
 #include "sandbox.hpp"
 #include "widgets/adw_wrapper.hpp"
+#include "widgets/entry_editing.hpp"
 #include "widgets/theme.hpp"
 #include "widgets/tooltips.hpp"
 #include <adwaita.h>
-#include <charconv>
 #include <filesystem>
 #include <fstream>
 #include <format>
@@ -56,26 +56,6 @@ SettingsView::~SettingsView() {
         g_object_unref(m_log_off_dialog);
     }
 }
-
-namespace {
-
-std::string trimmed(const std::string& s) {
-    const char* ws = " \t\n\r\f\v";
-    auto first = s.find_first_not_of(ws);
-    if (first == std::string::npos) return {};
-    auto last = s.find_last_not_of(ws);
-    return s.substr(first, last - first + 1);
-}
-
-// Whole-string integer parse: "12abc", "", "1.5" and overflow are rejected.
-std::optional<int> parse_int(const std::string& s) {
-    int v = 0;
-    auto [ptr, ec] = std::from_chars(s.data(), s.data() + s.size(), v);
-    if (ec != std::errc{} || ptr != s.data() + s.size()) return std::nullopt;
-    return v;
-}
-
-} // namespace
 
 void SettingsView::add_entry_field(Gtk::Widget* row,
                                    std::function<CommitResult(const std::string&)> commit,
@@ -573,28 +553,7 @@ void SettingsView::setup_ui() {
     add_entry_field(m_global_flags_row,
         free_text(&Settings::global_rclone_flags), stored_string(&Settings::global_rclone_flags));
 
-    // Clicking anywhere on the page that isn't a text row ends editing. GTK
-    // doesn't move focus on clicks on blank space, labels or group titles, so
-    // without this the focus outline stays on the last edited row. The gesture
-    // runs in the capture phase and never claims the click, so switches and
-    // other widgets still receive it.
-    auto* click = gtk_gesture_click_new();
-    gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(click), GTK_PHASE_CAPTURE);
-    g_signal_connect(click, "pressed",
-        G_CALLBACK(+[](GtkGestureClick*, int, double x, double y, gpointer data) {
-            auto* self = static_cast<SettingsView*>(data);
-            auto* page = GTK_WIDGET(self->gobj());
-            auto* picked = gtk_widget_pick(page, x, y, GTK_PICK_DEFAULT);
-            if (picked && gtk_widget_get_ancestor(picked, ADW_TYPE_ENTRY_ROW))
-                return;  // clicked into a text row: normal focus handling
-            auto* root = gtk_widget_get_root(page);
-            auto* focus = root ? gtk_root_get_focus(root) : nullptr;
-            if (focus && gtk_widget_get_ancestor(focus, ADW_TYPE_ENTRY_ROW)
-                      && gtk_widget_is_ancestor(focus, page))
-                gtk_root_set_focus(root, nullptr);  // focus-leave commits the row
-        }), this);
-    gtk_widget_add_controller(GTK_WIDGET(gobj()), GTK_EVENT_CONTROLLER(click));
-    m_signal_sources.push_back(G_OBJECT(click));
+    end_editing_on_click_away(GTK_WIDGET(gobj()));  // focus-leave commits the row
 
     // Leaving the page (other tab, window closed) commits whatever was typed.
     m_unmap_conn = signal_unmap().connect([this]() {

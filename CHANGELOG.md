@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.49 — Enter Finishes Editing Everywhere
+
+- **Finish editing a field with Enter or a click** ([#31](https://github.com/gavindi/MtSync/issues/31)): when you add or edit a remote or a job, pressing **Enter** or clicking outside a text field now ends editing and clears its highlight, as in Settings. Your changes are still saved only when you click **Save**, **Update**, **Schedule** or **Run Now**, so a half-finished job can't run, and **Cancel** still discards them
+- **Invalid numbers in a job are reported**: **Parallel Transfers** and **Retries on Failure** silently used the default for `abc`, and saved `12abc` as `12`. An invalid number is now outlined in red with a message, and the job can't be saved, run or previewed until you correct it. Leave the field blank to use the default from Settings
+
 ## 0.9.48 — Turn Off the Activity Log
 
 - **Keep no activity log** ([#34](https://github.com/gavindi/MtSync/issues/34)): enter `-1` in **Settings → Activity Log → Delete entries older than (days)** to turn the log off. After you confirm, Mt. Sync deletes all entries and error log files and saves no new ones. The reason a job failed isn't saved either, but the job still shows that its last run failed. `0` still keeps everything

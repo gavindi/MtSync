@@ -24,6 +24,7 @@
 #include "settings.hpp"
 #include "watch/directory_watcher.hpp"
 #include "widgets/adw_wrapper.hpp"
+#include "widgets/entry_editing.hpp"
 #include <adwaita.h>
 #include <format>
 #include <glibmm/i18n.h>
@@ -87,8 +88,14 @@ JobEditDialog::JobEditDialog(rclone::RcloneManager& manager, rclone::JobType typ
     setup_ui(type, src, dst);
 }
 
-// Out of line so the unique_ptr<CompareDialog> member sees the complete type
-JobEditDialog::~JobEditDialog() = default;
+JobEditDialog::~JobEditDialog() {
+    // Children are destroyed after this destructor runs, and destroying a
+    // focused entry emits focus-leave; drop the handlers that point here first.
+    for (auto& field : m_number_fields) {
+        g_signal_handlers_disconnect_by_data(field.row->gobj(), this);
+        g_signal_handlers_disconnect_by_data(field.focus, this);
+    }
+}
 
 void JobEditDialog::setup_ui(rclone::JobType initial_type,
                                const std::string& initial_src,
@@ -101,8 +108,9 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     // ── Outer container ───────────────────────────────────────────────────
     auto* outer = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
     set_child(*outer);
+    end_editing_on_click_away(GTK_WIDGET(outer->gobj()));
 
-    auto* stack = adw::view_stack_new();
+    auto* stack = m_stack = adw::view_stack_new();
     auto* switcher = adw::view_switcher(stack);
     switcher->set_margin_top(6);
     switcher->set_margin_start(4);
@@ -584,7 +592,26 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
         adw::entry_row_set_text(m_extra_flags_entry, m_editing->extra_flags.c_str());
     adw::preferences_group_add(adv_group, m_extra_flags_entry);
 
+    add_number_field(m_parallel_transfers_entry, 1,
+        N_("Parallel transfers must be a whole number, 1 or more."));
+    add_number_field(m_retries_entry, 0,
+        N_("Retries on failure must be a whole number, 0 or more."));
+
+    for (auto* row : {m_source_entry, m_dest_entry, m_includes_entry,
+                      m_minute_entry, m_hour_entry, m_dom_entry,
+                      m_bandwidth_entry, m_parallel_transfers_entry,
+                      m_retries_entry, m_extra_flags_entry})
+        end_editing_on_enter(row);
+
     // ── Buttons (outside tab stack) ───────────────────────────────────────
+    m_error_label = Gtk::make_managed<Gtk::Label>();
+    m_error_label->set_wrap(true);
+    m_error_label->set_margin_start(12);
+    m_error_label->set_margin_end(12);
+    m_error_label->add_css_class("error");
+    m_error_label->set_visible(false);
+    outer->append(*m_error_label);
+
     m_dry_run_btn = Gtk::make_managed<Gtk::Button>(_("Dry Run"));
     m_dry_run_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobEditDialog::on_dry_run));
 
@@ -779,6 +806,7 @@ void JobEditDialog::update_dry_run_btn() {
 }
 
 void JobEditDialog::on_dry_run() {
+    if (!validate()) return;
     auto job = build_job();
     if (job.source.empty() || job.destination.empty() || job.bisync
         || job.type == rclone::JobType::Mount) return;
@@ -898,6 +926,58 @@ void JobEditDialog::refresh_calendar_marks() {
     }
 }
 
+void JobEditDialog::add_number_field(Gtk::Widget* row, int min, const char* error) {
+    auto* focus = gtk_event_controller_focus_new();
+    g_signal_connect(focus, "leave",
+        G_CALLBACK(+[](GtkEventControllerFocus* c, gpointer data) {
+            auto* self = static_cast<JobEditDialog*>(data);
+            for (auto& field : self->m_number_fields)
+                if (field.focus == GTK_EVENT_CONTROLLER(c)) self->check_number(field);
+            self->update_error_label();
+        }), this);
+    gtk_widget_add_controller(row->gobj(), focus);
+
+    // Typing clears the error; the value is checked again when focus leaves
+    g_signal_connect(row->gobj(), "changed",
+        G_CALLBACK(+[](GtkEditable* e, gpointer data) {
+            gtk_widget_remove_css_class(GTK_WIDGET(e), "error");
+            static_cast<JobEditDialog*>(data)->update_error_label();
+        }), this);
+
+    m_number_fields.push_back({row, min, error, focus});
+}
+
+bool JobEditDialog::check_number(const NumberField& field) {
+    auto text  = trimmed(adw::entry_row_get_text(field.row));
+    auto value = parse_int(text);
+    bool ok    = text.empty() || (value && *value >= field.min);
+    if (ok) field.row->remove_css_class("error");
+    else    field.row->add_css_class("error");
+    return ok;
+}
+
+void JobEditDialog::update_error_label() {
+    for (auto& field : m_number_fields) {
+        if (!field.row->has_css_class("error")) continue;
+        m_error_label->set_text(_(field.error));
+        m_error_label->set_visible(true);
+        return;
+    }
+    m_error_label->set_visible(false);
+}
+
+bool JobEditDialog::validate() {
+    const NumberField* invalid = nullptr;
+    for (auto& field : m_number_fields)
+        if (!check_number(field) && !invalid) invalid = &field;
+    update_error_label();
+    if (!invalid) return true;
+
+    adw_view_stack_set_visible_child_name(m_stack, "advanced");
+    gtk_widget_grab_focus(invalid->row->gobj());
+    return false;
+}
+
 rclone::Job JobEditDialog::build_job() const {
     rclone::Job job;
     job.id              = m_editing ? m_editing->id : jobs::generate_uuid();
@@ -911,10 +991,11 @@ rclone::Job JobEditDialog::build_job() const {
                        && adw::switch_row_get_active(m_bisync_force_switch);
     job.ignore_checksum = !adw::switch_row_get_active(m_enable_checksum_switch);
     job.bandwidth       = adw::entry_row_get_text(m_bandwidth_entry);
-    try { job.parallel_transfers = std::stoi(adw::entry_row_get_text(m_parallel_transfers_entry)); }
-    catch (...) { job.parallel_transfers = -1; }
-    try { job.retries = std::stoi(adw::entry_row_get_text(m_retries_entry)); }
-    catch (...) { job.retries = -1; }
+    // Blank: -1, use the default from Settings
+    job.parallel_transfers = parse_int(trimmed(
+        adw::entry_row_get_text(m_parallel_transfers_entry))).value_or(-1);
+    job.retries = parse_int(trimmed(
+        adw::entry_row_get_text(m_retries_entry))).value_or(-1);
     job.extra_flags     = adw::entry_row_get_text(m_extra_flags_entry);
     {
         auto cron = get_cron_job();
@@ -949,6 +1030,7 @@ rclone::Job JobEditDialog::build_job() const {
 }
 
 void JobEditDialog::on_commit() {
+    if (!validate()) return;
     auto job = build_job();
     if (job.source.empty() || job.destination.empty()) return;
     if (m_on_done) m_on_done(std::move(job));
@@ -960,6 +1042,7 @@ void JobEditDialog::set_save_callback(DoneCallback cb) {
 }
 
 void JobEditDialog::on_save() {
+    if (!validate()) return;
     auto job = build_job();
     if (job.source.empty() || job.destination.empty()) return;
     if (m_on_save) m_on_save(std::move(job));

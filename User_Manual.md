@@ -33,6 +33,8 @@ A *remote* is a named connection to a storage service — Google Drive, an SFTP 
 6. Expand **Advanced Options** if you need to configure less common settings. Each option has a short description below it, supplied by rclone. Rest the pointer on an option to read the full help, if there is more
 7. Click **Save** — the remote appears in the list with its storage usage shown below the name
 
+Press **Enter** or click outside a text field to finish editing it. Nothing is saved until you click **Save** (or **Update** for an existing remote).
+
 ### Google Drive: Using Your Own Client ID
 
 By default, Google Drive remotes sign in through rclone's built-in client ID. Every rclone user who hasn't set up their own shares that client ID's request quota, so when Google is busy, browsing or syncing can fail with an error like `Error 403: Quota exceeded ... project_number:202264815644 ... rateLimitExceeded`. Mt. Sync then shows a hint above the error. Trying again later often works. For a lasting fix, use your own client ID:
@@ -223,6 +225,8 @@ Selecting a preset fills all fields instantly. Editing any field automatically s
 - **Schedule** — saves the job with its schedule active (shown when Enable Schedule is on)
 - **Save** — saves the job without running it (available when no schedule is set)
 - **Cancel** — closes the dialog without saving
+
+Press **Enter** or click outside a text field to finish editing it. The job isn't saved until you click one of the buttons above. If **Parallel Transfers** or **Retries on Failure** isn't a valid number, the field is outlined in red and a message explains the allowed values. Correct it, or leave it blank to use the default from Settings, before you save, run or preview the job.
 
 ---
 

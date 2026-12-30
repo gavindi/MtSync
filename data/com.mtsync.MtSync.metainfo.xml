@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.49" date="2026-12-30">
+      <description>
+        <p>When adding or editing a remote or job, press Enter or click outside a field to finish editing it. Invalid numbers in a job are now reported.</p>
+      </description>
+    </release>
     <release version="0.9.48" date="2026-12-30">
       <description>
         <p>Enter -1 as the number of days to keep activity log entries to turn the activity log off.</p>
