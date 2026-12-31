@@ -42,6 +42,9 @@ public:
     void add_job(rclone::Job job);
     void add_job_no_run(rclone::Job job);
 
+    // Emitted by the button shown in place of the activity log when it is off.
+    sigc::signal<void()> signal_open_log_settings;
+
 private:
     rclone::RcloneManager& m_manager;
     DaemonProxy* m_daemon_proxy = nullptr;
@@ -53,6 +56,8 @@ private:
     Gtk::Widget* m_group_mount = nullptr;
 
     Gtk::Paned                                 m_paned;
+    Gtk::Box*                                  m_log_box = nullptr;
+    Gtk::Box*                                  m_log_off_bar = nullptr;  // shown instead when the log is off
     Gtk::ScrolledWindow                        m_log_scroll;
     Gtk::ColumnView*                           m_log_column_view = nullptr;
     Glib::RefPtr<Gio::ListStore<LogEntry>>     m_log_store;
@@ -93,6 +98,7 @@ private:
     void on_stop_job(size_t index);
     void on_delete_job(size_t index);
     void refresh_log();
+    void update_log_visibility();
     void on_log_row_activated(guint position);
     void on_delete_log_entries();
     void delete_selected_log_entries();

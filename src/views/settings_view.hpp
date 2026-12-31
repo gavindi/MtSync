@@ -32,6 +32,9 @@ public:
     explicit SettingsView(Settings& settings);
     ~SettingsView() override;
 
+    // Scrolls to the activity log retention row and focuses it.
+    void focus_log_retention();
+
 private:
     Settings&    m_settings;
 

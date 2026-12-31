@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.50 — More Room for Jobs
+
+- **No empty log panel** ([#34](https://github.com/gavindi/MtSync/issues/34)): with the activity log turned off, the **Jobs** tab now shows a single line saying so instead of an empty log, which leaves more room for your jobs. Its **Settings** button takes you to the setting that turns the log back on
+- **Fixed: log panel too tall at first**: the first time you opened the **Jobs** tab after starting Mt. Sync, the activity log often took up about half the window
+
 ## 0.9.49 — Enter Finishes Editing Everywhere
 
 - **Finish editing a field with Enter or a click** ([#31](https://github.com/gavindi/MtSync/issues/31)): when you add or edit a remote or a job, pressing **Enter** or clicking outside a text field now ends editing and clears its highlight, as in Settings. Your changes are still saved only when you click **Save**, **Update**, **Schedule** or **Run Now**, so a half-finished job can't run, and **Cancel** still discards them

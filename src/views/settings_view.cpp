@@ -200,6 +200,17 @@ void SettingsView::show_error_toast(const std::string& message) {
     adw_toast_overlay_add_toast(ADW_TOAST_OVERLAY(overlay), m_error_toast);
 }
 
+void SettingsView::focus_log_retention() {
+    // Focusing the row scrolls to it, but only once the page has been laid
+    // out, which hasn't happened yet the first time it is shown.
+    add_tick_callback([this](const Glib::RefPtr<Gdk::FrameClock>&) -> bool {
+        if (!get_mapped()) return false;  // the user switched to another page
+        if (m_log_retention_row->get_height() <= 0) return true;
+        m_log_retention_row->grab_focus();
+        return false;
+    });
+}
+
 void SettingsView::clear_entry_focus() {
     if (auto* root = gtk_widget_get_root(GTK_WIDGET(gobj())))
         gtk_root_set_focus(root, nullptr);

@@ -112,6 +112,10 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
         sigc::mem_fun(m_job_view, &JobView::add_job));
     m_browser_view.signal_job_saved.connect(
         sigc::mem_fun(m_job_view, &JobView::add_job_no_run));
+    m_job_view.signal_open_log_settings.connect([this]() {
+        adw_view_stack_set_visible_child_name(m_view_stack, "settings");
+        m_settings_view.focus_log_retention();
+    });
 
     signal_close_request().connect([this]() -> bool {
         // The default size follows manual resizes, and keeps the un-maximized

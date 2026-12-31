@@ -293,6 +293,8 @@ Click a row to select it, and use Ctrl-click or Shift-click to select several ro
 
 Older entries can also be removed automatically, or the log turned off — see **Settings → Activity Log** below.
 
+With the log turned off, a single line saying **Activity log is off** takes its place, leaving more room for the job list. Click **Settings** on that line to go to the setting that turns the log back on.
+
 ### Exporting and Importing Jobs
 
 Use export and import to copy jobs to another computer, keep a backup, or share a job with someone. Both are in the **⋮** menu next to the **+** button at the top of the Jobs tab.
@@ -371,7 +373,7 @@ These are the defaults applied to all new jobs. Individual jobs can override the
 |---------|-------------|
 | **Delete entries older than (days)** | Automatically delete activity log entries and their linked error log files once they are older than this many days. Enter `0` to keep everything, or `-1` to turn the activity log off |
 
-With `-1`, Mt. Sync asks for confirmation, then deletes all existing entries and error log files and saves no new ones. This includes the reason a job failed, so choose another value if you need to find out why a job isn't working. Each job's last run time and status are still kept, because they belong to the job.
+With `-1`, Mt. Sync asks for confirmation, then deletes all existing entries and error log files and saves no new ones. This includes the reason a job failed, so choose another value if you need to find out why a job isn't working. Each job's last run time and status are still kept, because they belong to the job. On the Jobs tab, a single line with a button to this setting replaces the log.
 
 Retention is applied when the daemon starts, once a day while it runs, and immediately when you save a new value. Deleting log history does not affect your jobs or transferred files.
 

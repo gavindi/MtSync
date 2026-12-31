@@ -161,7 +161,7 @@ JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
     }
 
     // Log section
-    auto* log_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
+    m_log_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
 
     auto* log_header_row = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 6);
     log_header_row->set_margin_start(12);
@@ -187,7 +187,7 @@ JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
         sigc::mem_fun(*this, &JobView::on_delete_log_entries));
     log_header_row->append(*m_log_delete_btn);
 
-    log_box->append(*log_header_row);
+    m_log_box->append(*log_header_row);
 
     m_log_store = Gio::ListStore<LogEntry>::create();
     m_log_selection = Gtk::MultiSelection::create(m_log_store);
@@ -349,25 +349,60 @@ JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
     m_log_scroll.set_policy(Gtk::PolicyType::AUTOMATIC, Gtk::PolicyType::AUTOMATIC);
     m_log_scroll.set_size_request(-1, 80);
     m_log_scroll.set_vexpand(true);
-    log_box->append(m_log_scroll);
+    m_log_box->append(m_log_scroll);
 
     m_paned.set_vexpand(true);
     m_paned.set_wide_handle(true);
     m_paned.set_start_child(m_scroll);
-    m_paned.set_end_child(*log_box);
+    m_paned.set_end_child(*m_log_box);
     m_paned.set_shrink_start_child(false);
     m_paned.set_shrink_end_child(false);
     m_paned.set_resize_start_child(false);
     m_paned.set_resize_end_child(true);
     append(m_paned);
 
+    // Outside the paned: with its end child hidden, the paned hides its handle
+    // and gives the job list all of the space.
+    m_log_off_bar = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
+    m_log_off_bar->append(*Gtk::make_managed<Gtk::Separator>(Gtk::Orientation::HORIZONTAL));
+    auto* log_off_row = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 6);
+    log_off_row->set_margin_start(12);
+    log_off_row->set_margin_end(6);
+    log_off_row->set_margin_top(4);
+    log_off_row->set_margin_bottom(4);
+    auto* log_off_label = Gtk::make_managed<Gtk::Label>(_("Activity log is off"));
+    log_off_label->set_xalign(0.0f);
+    log_off_label->set_hexpand(true);
+    log_off_label->set_ellipsize(Pango::EllipsizeMode::END);
+    log_off_label->add_css_class("caption");
+    log_off_label->add_css_class("dim-label");
+    log_off_row->append(*log_off_label);
+    auto* log_settings_btn = Gtk::make_managed<Gtk::Button>(_("Settings"));
+    log_settings_btn->add_css_class("flat");
+    log_settings_btn->set_tooltip_text(_("Open the activity log setting"));
+    log_settings_btn->signal_clicked().connect([this]() { signal_open_log_settings.emit(); });
+    log_off_row->append(*log_settings_btn);
+    m_log_off_bar->append(*log_off_row);
+    m_log_off_bar->set_visible(false);
+    append(*m_log_off_bar);
+
     signal_map().connect([this]() {
         load_jobs();
         rebuild_ui();
-        refresh_log();
+        update_log_visibility();
         Glib::signal_idle().connect_once([this]() {
+            // Not earlier: when coming from the Settings page, that page saves
+            // a retention value being edited only after this one is mapped.
+            refresh_log();
+        });
+        // The height isn't known until the page has been laid out, which
+        // hasn't happened yet the first time it is shown.
+        add_tick_callback([this](const Glib::RefPtr<Gdk::FrameClock>&) -> bool {
+            if (!get_mapped()) return false;  // the user switched to another page
             int height = m_paned.get_height();
-            m_paned.set_position(height > 0 ? height - 200 : 400);
+            if (height <= 0) return true;
+            m_paned.set_position(height - 200);
+            return false;
         });
     });
 }
@@ -815,7 +850,15 @@ std::string JobView::format_speed(double bytes_per_sec) {
     return std::format("{:.1f} GB/s", bytes_per_sec / (1024.0 * 1024 * 1024));
 }
 
+void JobView::update_log_visibility() {
+    const bool on = activity_log::enabled();
+    m_log_box->set_visible(on);
+    m_log_off_bar->set_visible(!on);
+}
+
 void JobView::refresh_log() {
+    update_log_visibility();
+
     auto path = fs::path(g_get_user_state_dir()) / "mtsync" / "mtsync.log";
     std::ifstream f(path);
     m_log_store->remove_all();

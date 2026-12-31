@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.49\n"
+"Project-Id-Version: MtSync 0.9.50\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 09:54+1000\n"
+"POT-Creation-Date: 2026-12-31 09:13+1000\n"
 "PO-Revision-Date: 2026-09-07 10:31+1000\n"
 "Last-Translator: Mt. Sync contributors <noreply@github.com>\n"
 "Language-Team: French <https://github.com/gavindi/MtSync>\n"
@@ -9718,32 +9718,32 @@ msgstr "Déconnecté"
 msgid "unavailable"
 msgstr "indisponible"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:191
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:193
 msgid "Remote Settings"
 msgstr "Paramètres du distant"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:196
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:198
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:395
 msgid "Name"
 msgstr "Nom"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:205
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:208
 msgid "Provider"
 msgstr "Fournisseur"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:236
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:239
 msgid "Authorization"
 msgstr "Autorisation"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:240
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:243
 msgid "OAuth Login"
 msgstr "Connexion OAuth"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:242
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:245
 msgid "Click Authorize to sign in via your browser"
 msgstr "Cliquez sur Autoriser pour vous connecter via votre navigateur"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:246
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:249
 msgid ""
 "Open a browser window to sign in and grant rclone access to this storage "
 "provider via OAuth"
@@ -9751,77 +9751,77 @@ msgstr ""
 "Ouvrir une fenêtre de navigateur pour vous connecter et autoriser rclone à "
 "accéder à ce fournisseur de stockage via OAuth"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:268
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:271
 msgid "Options"
 msgstr "Options"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:274
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:277
 msgid "Advanced Options"
 msgstr "Options avancées"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:291
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:817
 msgid "Update"
 msgstr "Mettre à jour"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:288
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:596
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:291
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:623
 msgid "Save"
 msgstr "Enregistrer"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:290
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:293
 msgid "Save the remote configuration and return to the remotes list"
 msgstr ""
 "Enregistrer la configuration du distant et revenir à la liste des distants"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:294
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:297
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:394
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:397
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:322
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:602
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:913
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1185
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1373
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:629
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:956
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1228
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1416
 #: /home/ggraham/Projects/MtSync/src/views/location_picker_dialog.cpp:63
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:181
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:162
 msgid "Cancel"
 msgstr "Annuler"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:295
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:298
 msgid "Discard all unsaved changes and return to the remotes list"
 msgstr ""
 "Abandonner toutes les modifications non enregistrées et revenir à la liste "
 "des distants"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:357
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:360
 msgid "Authorize"
 msgstr "Autoriser"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:460
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:466
 msgid "Waiting..."
 msgstr "En attente…"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:464
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:470
 msgid "Browser opened — complete sign-in to continue..."
 msgstr "Navigateur ouvert — terminez la connexion pour continuer…"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:477
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:483
 msgid "Authorized"
 msgstr "Autorisé"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:480
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:486
 msgid "Authorization successful."
 msgstr "Autorisation réussie."
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:482
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:488
 msgid "Retry"
 msgstr "Réessayer"
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:483
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:489
 msgid "Authorization failed: "
 msgstr "Échec de l'autorisation : "
 
-#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:512
+#: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:518
 msgid "Could not save remote: "
 msgstr "Impossible d'enregistrer le distant : "
 
@@ -9890,9 +9890,9 @@ msgstr "Modifier le distant"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:77
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:185
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:815
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:135
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:143
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:144
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1126
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1169
 msgid "Copy"
 msgstr "Copier"
 
@@ -9908,9 +9908,9 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:253
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:186
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:820
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:136
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:144
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:146
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1127
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1170
 msgid "Move"
 msgstr "Déplacer"
 
@@ -9924,9 +9924,9 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:93
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:184
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:134
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:142
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:142
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1125
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1168
 msgid "Sync"
 msgstr "Synchroniser"
 
@@ -9941,9 +9941,9 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:101
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:187
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:137
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:145
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:148
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1128
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1171
 msgid "Mount"
 msgstr "Monter"
 
@@ -9967,10 +9967,10 @@ msgstr ""
 "inversent leurs rôles"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:131
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:395
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:398
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:822
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:914
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:182
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:957
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:163
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -10082,11 +10082,11 @@ msgid_plural "Copied {} items to {}"
 msgstr[0] "{} élément copié vers {}"
 msgstr[1] "{} éléments copiés vers {}"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:392
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:395
 msgid "Delete Files?"
 msgstr "Supprimer les fichiers ?"
 
-#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:393
+#: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:396
 msgid "The selected files will be permanently deleted."
 msgstr "Les fichiers sélectionnés seront définitivement supprimés."
 
@@ -10230,8 +10230,8 @@ msgstr "Action"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:616
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:867
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:756
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:782
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:791
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:817
 msgid "Error: "
 msgstr "Erreur : "
 
@@ -10310,83 +10310,83 @@ msgstr[1] "{} fichiers"
 msgid "Page {} of {}  ({})"
 msgstr "Page {} sur {}  ({})"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:40
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:41
 msgid "Every minute"
 msgstr "Chaque minute"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:41
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:42
 msgid "Hourly"
 msgstr "Chaque heure"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:42
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:43
 msgid "Daily"
 msgstr "Chaque jour"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:43
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:44
 msgid "Weekly"
 msgstr "Chaque semaine"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:44
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:45
 msgid "Monthly"
 msgstr "Chaque mois"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:45
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:46
 msgid "Custom"
 msgstr "Personnalisé"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:96
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:103
 msgid "Edit Job"
 msgstr "Modifier la tâche"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:96
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:103
 msgid "New Job"
 msgstr "Nouvelle tâche"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:121
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:129
 msgid "Job"
 msgstr "Tâche"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:129
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:137
 msgid "Job Configuration"
 msgstr "Configuration de la tâche"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:139
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:147
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:276
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:62
 msgid "Type"
 msgstr "Type"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:183
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:191
 msgid "Source"
 msgstr "Source"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:189
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:197
 msgid "Browse for the source"
 msgstr "Parcourir pour choisir la source"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:196
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:204
 msgid "Destination"
 msgstr "Destination"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:202
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:210
 msgid "Browse for the destination"
 msgstr "Parcourir pour choisir la destination"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:212
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:220
 msgid "File Include Filters (space-separated patterns)"
 msgstr "Filtres d'inclusion de fichiers (modèles séparés par des espaces)"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:215
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1139
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:223
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1182
 msgid "All files"
 msgstr "Tous les fichiers"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:229
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:588
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:237
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:615
 msgid "Dry Run"
 msgstr "Essai à blanc"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:230
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:238
 msgid ""
 "Simulate the transfer without moving or modifying any files — useful for "
 "previewing what would change before committing"
@@ -10394,11 +10394,11 @@ msgstr ""
 "Simuler le transfert sans déplacer ni modifier aucun fichier — utile pour "
 "prévisualiser ce qui changerait avant de lancer"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:237
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:245
 msgid "Bi-directional sync"
 msgstr "Synchronisation bidirectionnelle"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:238
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:246
 msgid ""
 "Synchronise changes in both directions so that new or modified files on "
 "either side are propagated to the other; uses rclone bisync"
@@ -10407,11 +10407,11 @@ msgstr ""
 "nouveaux ou modifiés de chaque côté soient propagés à l'autre ; utilise "
 "rclone bisync"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:245
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:253
 msgid "Force Deletes"
 msgstr "Forcer les suppressions"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:246
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:254
 msgid ""
 "Allow bi-directional sync to propagate deletions. rclone's delete-safety "
 "check is unreliable when run this way, so without this enabled ANY deletion "
@@ -10426,11 +10426,11 @@ msgstr ""
 "manuelle. L'activer supprime entièrement cette protection, y compris pour "
 "les suppressions accidentelles massives."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:254
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:262
 msgid "Enable Checksum"
 msgstr "Activer la somme de contrôle"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:255
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:263
 msgid ""
 "Verify each transferred file's checksum against the source — slower but "
 "guarantees bit-perfect copies"
@@ -10438,11 +10438,11 @@ msgstr ""
 "Vérifier la somme de contrôle de chaque fichier transféré par rapport à la "
 "source — plus lent mais garantit des copies identiques au bit près"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:262
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:270
 msgid "Mount at Start-up"
 msgstr "Monter au démarrage"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:263
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:271
 msgid ""
 "Automatically mount this remote when the Mt. Sync daemon starts, so the "
 "mount point is available on every login without manual intervention"
@@ -10451,21 +10451,21 @@ msgstr ""
 "le point de montage soit disponible à chaque connexion sans intervention "
 "manuelle"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:275
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:283
 msgid "Cache Mode"
 msgstr "Mode cache"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:294
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:591
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:670
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:302
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:618
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:697
 msgid "Schedule"
 msgstr "Planification"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:306
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:314
 msgid "Enable Schedule"
 msgstr "Activer la planification"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:307
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:315
 msgid ""
 "Run this job automatically on the cron schedule defined below instead of "
 "only when started manually"
@@ -10473,12 +10473,12 @@ msgstr ""
 "Exécuter cette tâche automatiquement selon la planification cron définie ci-"
 "dessous au lieu de ne l'exécuter que manuellement"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:324
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:332
 msgid "Watch for Changes"
 msgstr "Surveiller les modifications"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:325
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:645
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:333
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:672
 msgid ""
 "Automatically run this job shortly after files change in the source "
 "directory, in addition to (or instead of) the schedule above. Requires a "
@@ -10488,11 +10488,11 @@ msgstr ""
 "dans le répertoire source, en plus (ou à la place) de la planification ci-"
 "dessus. Nécessite un répertoire source local."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:358
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:366
 msgid "Preset"
 msgstr "Préréglage"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:371
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:379
 msgid ""
 "Reset this cron field to wildcard (*), which matches every minute, hour, or "
 "day"
@@ -10500,11 +10500,11 @@ msgstr ""
 "Réinitialiser ce champ cron à la valeur générique (*), qui correspond à "
 "chaque minute, heure ou jour"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:379
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:387
 msgid "Minutes / Hours"
 msgstr "Minutes / Heures"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:382
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:390
 msgid ""
 "Use * for every value, a number, a range (1-5), a list (1,3), or a step (*/"
 "2)."
@@ -10512,192 +10512,206 @@ msgstr ""
 "Utilisez * pour toutes les valeurs, un nombre, une plage (1-5), une liste "
 "(1,3) ou un pas (*/2)."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:385
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:393
 msgid "Minute"
 msgstr "Minute"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:386
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:394
 msgid "Hour"
 msgstr "Heure"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:392
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:400
 msgid "Days"
 msgstr "Jours"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:395
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:403
 msgid "Day of Month"
 msgstr "Jour du mois"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:404
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:412
 msgid "Day of Week"
 msgstr "Jour de la semaine"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:418
 msgid "Sun"
 msgstr "Dim"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:418
 msgid "Mon"
 msgstr "Lun"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:418
 msgid "Tue"
 msgstr "Mar"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:418
 msgid "Wed"
 msgstr "Mer"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:418
 msgid "Thu"
 msgstr "Jeu"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:418
 msgid "Fri"
 msgstr "Ven"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:418
 msgid "Sat"
 msgstr "Sam"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:421
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:429
 msgid "Months"
 msgstr "Mois"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:430
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:438
 msgid "Jan"
 msgstr "Jan"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:430
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:438
 msgid "Feb"
 msgstr "Fév"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:430
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:438
 msgid "Mar"
 msgstr "Mar"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:430
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:438
 msgid "Apr"
 msgstr "Avr"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:430
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:438
 msgid "May"
 msgstr "Mai"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:430
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:438
 msgid "Jun"
 msgstr "Juin"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:431
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:439
 msgid "Jul"
 msgstr "Juil"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:431
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:439
 msgid "Aug"
 msgstr "Août"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:431
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:439
 msgid "Sep"
 msgstr "Sep"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:431
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:439
 msgid "Oct"
 msgstr "Oct"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:431
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:439
 msgid "Nov"
 msgstr "Nov"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:431
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:439
 msgid "Dec"
 msgstr "Déc"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:485
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:493
 msgid "Schedule Preview"
 msgstr "Aperçu de la planification"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:512
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:520
 #, c++-format
 msgid "System Time Zone: {}"
 msgstr "Fuseau horaire du système : {}"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:545
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:553
 msgid "Advanced"
 msgstr "Avancé"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:555
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:563
 msgid "Bandwidth Limit (e.g. 10M)"
 msgstr "Limite de bande passante (ex. 10M)"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:566
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:574
 msgid "Parallel Transfers"
 msgstr "Transferts parallèles"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:575
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:583
 msgid "Retries on Failure"
 msgstr "Nouvelles tentatives en cas d'échec"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:581
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:589
 msgid "Extra rclone Flags"
 msgstr "Indicateurs rclone supplémentaires"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:591
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:670
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:596
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:544
+msgid "Parallel transfers must be a whole number, 1 or more."
+msgstr ""
+"Le nombre de transferts parallèles doit être un nombre entier supérieur ou "
+"égal à 1."
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:598
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:548
+msgid "Retries on failure must be a whole number, 0 or more."
+msgstr ""
+"Le nombre de tentatives en cas d'échec doit être un nombre entier supérieur "
+"ou égal à 0."
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:618
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:697
 msgid "Run Now"
 msgstr "Exécuter maintenant"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:593
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:620
 msgid "Run or schedule this job immediately with the current settings"
 msgstr ""
 "Exécuter ou planifier immédiatement cette tâche avec les paramètres actuels"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:599
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:626
 msgid "Save this job's configuration without running or scheduling it now"
 msgstr ""
 "Enregistrer la configuration de cette tâche sans l'exécuter ni la planifier "
 "maintenant"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:604
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:631
 msgid "Discard any unsaved changes and close this dialog"
 msgstr ""
 "Abandonner toutes les modifications non enregistrées et fermer cette boîte "
 "de dialogue"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:646
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:673
 msgid "Watch mode requires a local source directory"
 msgstr "Le mode surveillance nécessite un répertoire source local"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:728
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:755
 msgid "Example: onedrive:Documents"
 msgstr "Exemple : onedrive:Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:729
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:756
 msgid "Example: /home/username/Documents or onedrive:Documents"
 msgstr "Exemple : /home/username/Documents ou onedrive:Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:731
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:758
 msgid "Example: /home/username/OneDrive"
 msgstr "Exemple : /home/username/OneDrive"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:732
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:759
 msgid "Example: onedrive:Documents or /home/username/Documents"
 msgstr "Exemple : onedrive:Documents ou /home/username/Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:741
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:768
 msgid "Choose Source"
 msgstr "Choisir la source"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:741
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:768
 msgid "Choose Destination"
 msgstr "Choisir la destination"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:777
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:804
 msgid "Dry run preview isn't available for bi-directional sync"
 msgstr ""
 "L'aperçu de l'essai à blanc n'est pas disponible pour la synchronisation "
 "bidirectionnelle"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:778
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:805
 msgid ""
 "Simulate this job now with the current settings and preview what would "
 "change. Nothing is modified, regardless of the Dry Run toggle."
@@ -10751,7 +10765,7 @@ msgid "Activity log (Double click for details)"
 msgstr "Journal d'activité (Double-cliquez pour les détails)"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:185
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:880
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:923
 msgid "Delete the selected activity log entries"
 msgstr "Supprimer les entrées du journal d'activité sélectionnées"
 
@@ -10782,25 +10796,38 @@ msgstr ""
 msgid "Activity"
 msgstr "Activité"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:509
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:373
+msgid "Activity log is off"
+msgstr "Le journal d'activité est désactivé"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:380
+#: /home/ggraham/Projects/MtSync/src/window.cpp:75
+msgid "Settings"
+msgstr "Paramètres"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:382
+msgid "Open the activity log setting"
+msgstr "Ouvrir le paramètre du journal d'activité"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:544
 msgid "Run this job immediately"
 msgstr "Exécuter immédiatement cette tâche"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:518
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:553
 msgid "Stop this job while it is running"
 msgstr "Arrêter cette tâche pendant son exécution"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:525
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:560
 msgid "Edit this job's configuration, schedule, and advanced settings"
 msgstr ""
 "Modifier la configuration, la planification et les paramètres avancés de "
 "cette tâche"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:533
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:568
 msgid "Permanently delete this job from the list"
 msgstr "Supprimer définitivement cette tâche de la liste"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:541
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:576
 msgid ""
 "Show or hide this job's details, including source path, destination path, "
 "and UUID"
@@ -10808,44 +10835,44 @@ msgstr ""
 "Afficher ou masquer les détails de cette tâche, y compris le chemin source, "
 "le chemin de destination et l'UUID"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:596
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:631
 msgid "Last run: "
 msgstr "Dernière exécution : "
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:621
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:632
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:763
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:656
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:667
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:798
 msgid "Mounted"
 msgstr "Monté"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:627
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:763
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:662
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:798
 msgid "Running..."
 msgstr "En cours…"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:734
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1013
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:769
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1056
 msgid "Starting..."
 msgstr "Démarrage…"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:746
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:773
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:781
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:808
 msgid "Error: not connected to daemon"
 msgstr "Erreur : non connecté au démon"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:784
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1095
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:819
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1138
 msgid "Stopped"
 msgstr "Arrêté"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:884
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:927
 #, c-format
 msgid "Delete %u selected activity log entry"
 msgid_plural "Delete %u selected activity log entries"
 msgstr[0] "Supprimer %u entrée du journal d'activité sélectionnée"
 msgstr[1] "Supprimer %u entrées du journal d'activité sélectionnées"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:905
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:948
 #, c-format
 msgid ""
 "The selected log entry will be permanently removed from the activity log. "
@@ -10861,15 +10888,15 @@ msgstr[1] ""
 "d'activité. Les fichiers journaux d'erreurs associés seront également "
 "supprimés."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:911
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:954
 msgid "Delete Log Entries?"
 msgstr "Supprimer les entrées du journal ?"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:948
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:991
 msgid "Could Not Update the Activity Log"
 msgstr "Impossible de mettre à jour le journal d'activité"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:949
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:992
 msgid ""
 "The activity log file could not be rewritten, so the selected entries were "
 "not deleted."
@@ -10877,48 +10904,48 @@ msgstr ""
 "Le fichier du journal d'activité n'a pas pu être réécrit ; les entrées "
 "sélectionnées n'ont pas été supprimées."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:950
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1160
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:993
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1203
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:134
 msgid "Close"
 msgstr "Fermer"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1030
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1073
 msgid "file"
 msgid_plural "files"
 msgstr[0] "fichier"
 msgstr[1] "fichiers"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1034
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1077
 msgid "ETA"
 msgstr "ETA"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1052
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1095
 msgid "Last run: success"
 msgstr "Dernière exécution : réussie"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1065
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1108
 msgid "Last run: error"
 msgstr "Dernière exécution : échec"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1095
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1138
 msgid "Unmounted"
 msgstr "Démonté"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1135
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1178
 msgid "Mt. Sync jobs (JSON)"
 msgstr "Tâches Mt. Sync (JSON)"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1169
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1212
 msgid "There are no jobs to export"
 msgstr "Il n'y a aucune tâche à exporter"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1183
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1257
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1226
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1300
 msgid "Export Jobs"
 msgstr "Exporter des tâches"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1184
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1227
 msgid ""
 "Choose the jobs to save to a file. The file holds each job's settings and "
 "the names of the remotes it uses, not the remotes' passwords or tokens."
@@ -10927,52 +10954,52 @@ msgstr ""
 "paramètres de chaque tâche et les noms des distants qu'elle utilise, mais "
 "pas les mots de passe ni les jetons des distants."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1186
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1229
 msgid "Export…"
 msgstr "Exporter…"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1271
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1282
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1314
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1325
 msgid "Could Not Export Jobs"
 msgstr "Impossible d'exporter les tâches"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1286
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1329
 #, c-format
 msgid "Exported %d job"
 msgid_plural "Exported %d jobs"
 msgstr[0] "%d tâche exportée"
 msgstr[1] "%d tâches exportées"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1296
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1339
 msgid "Import Jobs"
 msgstr "Importer des tâches"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1308
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1319
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1327
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1334
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1351
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1362
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1370
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1377
 msgid "Could Not Import Jobs"
 msgstr "Impossible d'importer les tâches"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1328
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1371
 msgid "The file is too large to be a Mt. Sync jobs file."
 msgstr ""
 "Le fichier est trop volumineux pour être un fichier de tâches Mt. Sync."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1364
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1407
 #, c-format
 msgid "%d Job Already Exists"
 msgid_plural "%d Jobs Already Exist"
 msgstr[0] "%d tâche existe déjà"
 msgstr[1] "%d tâches existent déjà"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1366
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1409
 msgid "This job in the file is already in your job list:"
 msgid_plural "These jobs in the file are already in your job list:"
 msgstr[0] "Cette tâche du fichier figure déjà dans votre liste de tâches :"
 msgstr[1] "Ces tâches du fichier figurent déjà dans votre liste de tâches :"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1370
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1413
 msgid ""
 "Skip keeps your jobs as they are. Import as Copies adds the file's versions "
 "as new jobs. Replace overwrites your jobs with the file's versions."
@@ -10981,41 +11008,41 @@ msgstr ""
 "versions du fichier comme nouvelles tâches. Remplacer écrase vos tâches avec "
 "les versions du fichier."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1374
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1417
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:53
 msgid "Skip"
 msgstr "Ignorer"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1375
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1418
 msgid "Import as Copies"
 msgstr "Importer comme copies"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1376
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1419
 msgid "Replace"
 msgstr "Remplacer"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1493
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1536
 #, c-format
 msgid "%d job was added."
 msgid_plural "%d jobs were added."
 msgstr[0] "%d tâche a été ajoutée."
 msgstr[1] "%d tâches ont été ajoutées."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1495
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1538
 #, c-format
 msgid "%d job was replaced."
 msgid_plural "%d jobs were replaced."
 msgstr[0] "%d tâche a été remplacée."
 msgstr[1] "%d tâches ont été remplacées."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1497
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1540
 #, c-format
 msgid "%d job that already exists was skipped."
 msgid_plural "%d jobs that already exist were skipped."
 msgstr[0] "%d tâche déjà existante a été ignorée."
 msgstr[1] "%d tâches déjà existantes ont été ignorées."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1499
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1542
 #, c-format
 msgid "%d entry in the file was not a valid job and was left out."
 msgid_plural "%d entries in the file were not valid jobs and were left out."
@@ -11023,7 +11050,7 @@ msgstr[0] "%d entrée du fichier n'était pas une tâche valide et a été écar
 msgstr[1] ""
 "%d entrées du fichier n'étaient pas des tâches valides et ont été écartées."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1503
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1546
 msgid ""
 "Schedules, watch mode and mount at start-up are turned off on imported jobs, "
 "so nothing runs until you check them. Edit a job to turn them back on."
@@ -11032,7 +11059,7 @@ msgstr ""
 "désactivés sur les tâches importées : rien ne s'exécute tant que vous ne les "
 "avez pas vérifiées. Modifiez une tâche pour les réactiver."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1514
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1557
 #, c-format
 msgid ""
 "This remote is not set up on this computer: %s. Add it in the Remotes tab "
@@ -11047,11 +11074,11 @@ msgstr[1] ""
 "Ces distants ne sont pas configurés sur cet ordinateur : %s. Ajoutez-les "
 "dans l'onglet Distants avant d'exécuter les tâches qui les utilisent."
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1522
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1565
 msgid "Jobs Imported"
 msgstr "Tâches importées"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1522
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1565
 msgid "No Jobs Imported"
 msgstr "Aucune tâche importée"
 
@@ -11082,25 +11109,28 @@ msgstr "Impossible de lire le fichier journal : "
 msgid "Open in default app"
 msgstr "Ouvrir dans l'application par défaut"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:179
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:160
 msgid "Turn Off the Activity Log?"
 msgstr "Désactiver le journal d'activité ?"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:180
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:161
 msgid ""
 "All activity log entries and error log files will be permanently deleted, "
 "and no new ones will be saved."
-msgstr "Toutes les entrées du journal d'activité et tous les fichiers journaux d'erreurs seront définitivement supprimés, et aucun nouveau ne sera enregistré."
+msgstr ""
+"Toutes les entrées du journal d'activité et tous les fichiers journaux "
+"d'erreurs seront définitivement supprimés, et aucun nouveau ne sera "
+"enregistré."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:271
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:263
 msgid "Notifications"
 msgstr "Notifications"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:275
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:267
 msgid "On Job Start"
 msgstr "Au démarrage d'une tâche"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:276
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:268
 msgid ""
 "Show a desktop notification whenever a sync, copy, move, or mount job begins "
 "running"
@@ -11108,20 +11138,20 @@ msgstr ""
 "Afficher une notification de bureau lorsqu'une tâche de synchronisation, de "
 "copie, de déplacement ou de montage commence"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:281
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:273
 msgid "On Completion"
 msgstr "À la fin"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:282
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:274
 msgid "Show a desktop notification when a job finishes successfully"
 msgstr ""
 "Afficher une notification de bureau lorsqu'une tâche se termine avec succès"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:287
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:279
 msgid "On Completion with Errors/Warnings"
 msgstr "À la fin avec erreurs/avertissements"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:280
 msgid ""
 "Show a desktop notification when a job finishes but encountered errors or "
 "warnings during the transfer"
@@ -11129,15 +11159,15 @@ msgstr ""
 "Afficher une notification de bureau lorsqu'une tâche se termine mais a "
 "rencontré des erreurs ou des avertissements pendant le transfert"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:294
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:286
 msgid "Start Up & Shut Down"
 msgstr "Démarrage et arrêt"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:298
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:290
 msgid "Start daemon on login"
 msgstr "Démarrer le démon à la connexion"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:299
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:291
 msgid ""
 "Automatically start the Mt. Sync background daemon when you log in, so "
 "scheduled jobs run even when the app window is closed"
@@ -11146,11 +11176,11 @@ msgstr ""
 "connexion, afin que les tâches planifiées s'exécutent même lorsque la "
 "fenêtre de l'application est fermée"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:304
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:296
 msgid "Start minimized to tray"
 msgstr "Démarrer réduit dans la barre d'état système"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:305
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:297
 msgid ""
 "Launch Mt. Sync with the window hidden; the app appears only as a system "
 "tray icon until you open it"
@@ -11158,11 +11188,11 @@ msgstr ""
 "Lancer Mt. Sync avec la fenêtre masquée ; l'application n'apparaît que comme "
 "icône de barre d'état système jusqu'à ce que vous l'ouvriez"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:310
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:302
 msgid "Shutdown daemon when closing application"
 msgstr "Arrêter le démon à la fermeture de l'application"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:311
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:303
 msgid ""
 "Stop the background daemon and all running jobs when the app window is "
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
@@ -11172,57 +11202,57 @@ msgstr ""
 "fermeture de la fenêtre de l'application ; si désactivé, le démon continue "
 "de s'exécuter et les tâches planifiées se poursuivent en arrière-plan"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:317
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:309
 msgid "Appearance"
 msgstr "Apparence"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:321
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:313
 msgid "Theme"
 msgstr "Thème"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:322
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:314
 msgid "Choose a light or dark appearance, or follow your desktop's setting"
 msgstr ""
 "Choisir une apparence claire ou sombre, ou suivre le réglage de votre bureau"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:316
 msgctxt "theme"
 msgid "System"
 msgstr "Système"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:316
 msgctxt "theme"
 msgid "Light"
 msgstr "Clair"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:324
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:316
 msgctxt "theme"
 msgid "Dark"
 msgstr "Sombre"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:333
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:325
 msgid "Show tooltips"
 msgstr "Afficher les infobulles"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:334
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:326
 msgid "Show a short description when the pointer rests on a button or setting"
 msgstr ""
 "Afficher une courte description lorsque le pointeur reste sur un bouton ou "
 "un réglage"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:340
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:332
 msgid "Transfers"
 msgstr "Transferts"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:344
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:336
 msgid "Default bandwidth limit (e.g. 10M)"
 msgstr "Limite de bande passante par défaut (ex. 10M)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:350
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:342
 msgid "Verify checksums"
 msgstr "Vérifier les sommes de contrôle"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:351
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:343
 msgid ""
 "Verify file integrity using checksums during transfers — slower but "
 "guarantees bit-perfect copies"
@@ -11230,19 +11260,19 @@ msgstr ""
 "Vérifier l'intégrité des fichiers à l'aide de sommes de contrôle pendant les "
 "transferts — plus lent mais garantit des copies identiques au bit près"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:356
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:348
 msgid "Parallel transfers"
 msgstr "Transferts parallèles"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:362
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:354
 msgid "Retries on failure"
 msgstr "Nouvelles tentatives en cas d'échec"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:368
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:360
 msgid "Watch mode debounce (ms)"
 msgstr "Délai du mode surveillance (ms)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:369
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:361
 msgid ""
 "How long to wait after the last detected file change before syncing a job "
 "with \"Watch for Changes\" enabled — default per job unless overridden"
@@ -11251,11 +11281,11 @@ msgstr ""
 "synchroniser une tâche avec « Surveiller les modifications » activé — valeur "
 "par défaut pour chaque tâche, sauf réglage propre"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:375
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:367
 msgid "Watch mode max wait (ms)"
 msgstr "Attente maximale du mode surveillance (ms)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:376
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:368
 msgid ""
 "Upper bound on how long a burst of file changes can keep postponing a watch-"
 "triggered sync — guarantees a sync still runs periodically during a "
@@ -11265,42 +11295,49 @@ msgstr ""
 "une synchronisation déclenchée par la surveillance — garantit une "
 "synchronisation régulière même si les modifications se succèdent sans arrêt"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:383
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:375
 msgid "Activity Log"
 msgstr "Journal d'activité"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:387
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:379
 msgid "Delete entries older than (days)"
 msgstr "Supprimer les entrées plus anciennes que (jours)"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:388
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:380
 msgid ""
 "Automatically delete activity log entries and their error log files older "
 "than this many days. Enter 0 to keep everything, or -1 to keep no activity "
 "log."
-msgstr "Supprime automatiquement les entrées du journal d'activité et leurs fichiers journaux d'erreurs plus anciens que ce nombre de jours. Saisissez 0 pour tout conserver, ou -1 pour ne garder aucun journal d'activité."
+msgstr ""
+"Supprime automatiquement les entrées du journal d'activité et leurs fichiers "
+"journaux d'erreurs plus anciens que ce nombre de jours. Saisissez 0 pour "
+"tout conserver, ou -1 pour ne garder aucun journal d'activité."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:394
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:386
 msgid ""
 "0 keeps all entries. -1 turns the activity log off, so the reason a job "
 "failed isn't saved either. Old entries and error log files are removed daily "
 "and when this value changes."
-msgstr "0 conserve toutes les entrées. -1 désactive le journal d'activité : la raison de l'échec d'une tâche n'est alors pas enregistrée non plus. Les anciennes entrées et les fichiers journaux d'erreurs sont supprimés quotidiennement et lorsque cette valeur change."
+msgstr ""
+"0 conserve toutes les entrées. -1 désactive le journal d'activité : la "
+"raison de l'échec d'une tâche n'est alors pas enregistrée non plus. Les "
+"anciennes entrées et les fichiers journaux d'erreurs sont supprimés "
+"quotidiennement et lorsque cette valeur change."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:408
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:400
 msgid "rclone binary path"
 msgstr "Chemin du binaire rclone"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:414
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:406
 msgid "Leave empty to use PATH lookup. Restart required."
 msgstr ""
 "Laissez vide pour utiliser la recherche dans le PATH. Redémarrage requis."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:422
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:414
 msgid "Global rclone flags"
 msgstr "Indicateurs rclone globaux"
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:428
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:420
 msgid ""
 "Added to every job at execution time (e.g. --log-level DEBUG --checkers 8)."
 msgstr ""
@@ -11308,33 +11345,23 @@ msgstr ""
 "checkers 8)."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:552
-msgid "Parallel transfers must be a whole number, 1 or more."
-msgstr ""
-"Le nombre de transferts parallèles doit être un nombre entier supérieur ou "
-"égal à 1."
-
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:556
-msgid "Retries on failure must be a whole number, 0 or more."
-msgstr ""
-"Le nombre de tentatives en cas d'échec doit être un nombre entier supérieur "
-"ou égal à 0."
-
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:560
 msgid "Watch mode debounce must be a whole number of milliseconds, 1 or more."
 msgstr ""
 "Le délai d'anti-rebond du mode surveillance doit être un nombre entier de "
 "millisecondes, supérieur ou égal à 1."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:564
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:556
 msgid "Watch mode max wait must be a whole number of milliseconds, 1 or more."
 msgstr ""
 "L'attente maximale du mode surveillance doit être un nombre entier de "
 "millisecondes, supérieur ou égal à 1."
 
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:568
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:560
 msgid ""
 "Days to keep activity log entries must be a whole number from -1 to 36500."
-msgstr "La durée de conservation des entrées du journal d'activité doit être un nombre entier compris entre -1 et 36500."
+msgstr ""
+"La durée de conservation des entrées du journal d'activité doit être un "
+"nombre entier compris entre -1 et 36500."
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:27
 msgid "Welcome"
@@ -11536,10 +11563,6 @@ msgstr "Parcourir"
 #: /home/ggraham/Projects/MtSync/src/window.cpp:71
 msgid "Remotes"
 msgstr "Distants"
-
-#: /home/ggraham/Projects/MtSync/src/window.cpp:75
-msgid "Settings"
-msgstr "Paramètres"
 
 #: /home/ggraham/Projects/MtSync/src/window.cpp:79
 msgid "About"
