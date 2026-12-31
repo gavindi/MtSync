@@ -95,19 +95,30 @@ inline void toolbar_view_set_content(Gtk::Widget* toolbar, Gtk::Widget* content)
         content->gobj());
 }
 
-// Makes `header` the window's only title bar, blended into `content`. The
-// header bar carries the window buttons. An invisible titlebar widget stops GTK
-// drawing its default one above it (the same thing AdwApplicationWindow does
-// internally). Call before the window is shown. Returns the toolbar view.
-inline Gtk::Widget* window_set_content(
-    Gtk::Window& window, Gtk::Widget* header, Gtk::Widget* content) {
-    auto* no_titlebar = Gtk::make_managed<Gtk::Box>();
-    no_titlebar->set_visible(false);
-    window.set_titlebar(*no_titlebar);
-
+// A toolbar view with `header` blended into `content`.
+inline Gtk::Widget* toolbar_view_with(Gtk::Widget* header, Gtk::Widget* content) {
     auto* toolbar = toolbar_view();
     toolbar_view_add_top_bar(toolbar, header);
     toolbar_view_set_content(toolbar, content);
+    return toolbar;
+}
+
+// An invisible titlebar widget stops GTK drawing its default title bar (the
+// same thing AdwApplicationWindow does internally), so that a header bar in the
+// window's content can take its place. Call before the window is shown.
+inline void window_hide_titlebar(Gtk::Window& window) {
+    auto* no_titlebar = Gtk::make_managed<Gtk::Box>();
+    no_titlebar->set_visible(false);
+    window.set_titlebar(*no_titlebar);
+}
+
+// Makes `header` the window's only title bar, blended into `content`. The
+// header bar carries the window buttons. Call before the window is shown.
+// Returns the toolbar view.
+inline Gtk::Widget* window_set_content(
+    Gtk::Window& window, Gtk::Widget* header, Gtk::Widget* content) {
+    window_hide_titlebar(window);
+    auto* toolbar = toolbar_view_with(header, content);
     window.set_child(*toolbar);
     return toolbar;
 }
@@ -215,6 +226,17 @@ inline void navigation_view_pop(Gtk::Widget* nav) {
 inline AdwNavigationPage* navigation_page_new(Gtk::Widget* child, const char* title) {
     return ADW_NAVIGATION_PAGE(
         adw_navigation_page_new(child->gobj(), title));
+}
+
+// The navigation view around `widget`, if `widget` is on its visible page.
+// Null while that page slides out: it still receives clicks then, so check this
+// before acting on one.
+inline AdwNavigationView* navigation_view_showing(Gtk::Widget* widget) {
+    auto* nav = gtk_widget_get_ancestor(widget->gobj(), ADW_TYPE_NAVIGATION_VIEW);
+    if (!nav) return nullptr;
+    auto* page = adw_navigation_view_get_visible_page(ADW_NAVIGATION_VIEW(nav));
+    return page && gtk_widget_is_ancestor(widget->gobj(), GTK_WIDGET(page))
+        ? ADW_NAVIGATION_VIEW(nav) : nullptr;
 }
 
 // --- Entry Row ---

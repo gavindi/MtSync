@@ -47,7 +47,7 @@ By default, Google Drive remotes sign in through rclone's built-in client ID. Ev
 
 ### Editing or Deleting a Remote
 
-Each remote row has an **Edit** button (pencil icon) and a **Delete** button (trash icon). Editing opens the same dialog with your existing settings pre-filled.
+Each remote row has an **Edit** button (pencil icon) and a **Delete** button (trash icon). Editing opens the same form with your existing settings pre-filled.
 
 > **Note:** Deleting a remote only removes it from Mt. Sync's configuration. No files are deleted from the storage service itself.
 
@@ -88,7 +88,7 @@ The **Swap ↔** button in the centre of the action bar swaps the remote and pat
 
 ### Using Panes to Pre-fill Jobs
 
-> **This is the fastest way to set up a job.** Navigate to your source location in the **left pane** and your destination in the **right pane**, then click one of the green action buttons — **Copy**, **Move**, **Sync**, or **Mount**. The Add Job dialog opens with the source and destination already filled in. If you have files or folders selected, they are automatically added as **File Filters** so only those items are transferred.
+> **This is the fastest way to set up a job.** Navigate to your source location in the **left pane** and your destination in the **right pane**, then click one of the green action buttons — **Copy**, **Move**, **Sync**, or **Mount**. The New Job form slides in with the source and destination already filled in. If you have files or folders selected, they are automatically added as **File Filters** so only those items are transferred.
 
 ---
 
@@ -136,7 +136,7 @@ Mounts the **left-pane remote location** as a virtual filesystem **at the right-
 - The **right pane** is the local folder where it will be mounted
 - Use the red **Stop** button on the job row to unmount
 
-Mount-specific options (**Mount at Start-up** and **VFS Cache Mode**) are available on the **Job** tab of the Add/Edit Job dialog.
+Mount-specific options (**Mount at Start-up** and **VFS Cache Mode**) are available on the **Job** tab of the job form.
 
 ---
 
@@ -144,7 +144,7 @@ Mount-specific options (**Mount at Start-up** and **VFS Cache Mode**) are availa
 
 Jobs can be added from the **Browser** tab (using the green action buttons) or directly from the **Jobs** tab using the **+** button.
 
-The Add/Edit Job dialog is split into three tabs.
+The job form slides in over the main window, and its three tabs replace the main tabs in the title bar until you finish or cancel.
 
 ### Job Tab
 
@@ -220,11 +220,11 @@ Selecting a preset fills all fields instantly. Editing any field automatically s
 
 ### Running or Saving
 
-- **Dry Run** — previews the job without changing anything (Sync, Copy and Move only). It always simulates the job with the dialog's current settings, whatever the **Dry Run** toggle says, then opens the Compare window listing every file that would be copied, updated, moved or deleted. The job isn't saved and the dialog stays open, so you can go straight on to **Run Now**. Not available for bi-directional sync
+- **Dry Run** — previews the job without changing anything (Sync, Copy and Move only). It always simulates the job with the form's current settings, whatever the **Dry Run** toggle says, then opens the Compare window listing every file that would be copied, updated, moved or deleted. The job isn't saved and the form stays open, so you can go straight on to **Run Now**. Not available for bi-directional sync
 - **Run Now** — executes the job immediately and saves it (shown when no schedule is set)
 - **Schedule** — saves the job with its schedule active (shown when Enable Schedule is on)
 - **Save** — saves the job without running it (available when no schedule is set)
-- **Cancel** — closes the dialog without saving
+- **Cancel** — returns to where you were without saving. The back button in the title bar and **Esc** do the same
 
 Press **Enter** or click outside a text field to finish editing it. The job isn't saved until you click one of the buttons above. If **Parallel Transfers** or **Retries on Failure** isn't a valid number, the field is outlined in red and a message explains the allowed values. Correct it, or leave it blank to use the default from Settings, before you save, run or preview the job.
 
@@ -234,7 +234,7 @@ Press **Enter** or click outside a text field to finish editing it. The job isn'
 
 Any job can be run automatically on a schedule.
 
-1. Open the job dialog (add new or edit existing)
+1. Open the job form (add new or edit existing)
 2. Switch to the **Schedule** tab
 3. Toggle **Enable Schedule** on
 4. Choose a **Preset** for common schedules, or set the fields manually:
@@ -251,7 +251,7 @@ Scheduled jobs skip execution if the previous run is still in progress.
 
 Watch Mode runs a job automatically shortly after files change, instead of waiting for a cron schedule or a manual **Run**. It's useful for keeping a destination close to up to date without picking an arbitrary polling interval.
 
-1. Open the job dialog (add new or edit existing) for a **Sync**, **Copy**, or **Move** job whose **Source** is a local folder
+1. Open the job form (add new or edit existing) for a **Sync**, **Copy**, or **Move** job whose **Source** is a local folder
 2. Switch to the **Schedule** tab
 3. Toggle **Watch for Changes** on
 

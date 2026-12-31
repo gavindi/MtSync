@@ -17,7 +17,7 @@
  */
 
 #include "views/job_view.hpp"
-#include "views/job_edit_dialog.hpp"
+#include "views/job_edit_view.hpp"
 #include "views/log_view_dialog.hpp"
 #include "log/activity_log.hpp"
 #include "rclone/cron_utils.hpp"
@@ -113,7 +113,7 @@ JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
     add_btn->add_css_class("flat");
     add_btn->add_css_class("circular");
     add_btn->set_tooltip_text(_("Add a new sync, copy, move, or mount job"));
-    add_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobView::show_add_dialog));
+    add_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobView::show_add_form));
 
     m_job_actions = Gio::SimpleActionGroup::create();
     m_job_actions->add_action("import", sigc::mem_fun(*this, &JobView::on_import_jobs));
@@ -558,7 +558,7 @@ void JobView::append_job_row(size_t index) {
     ui.edit_btn->set_valign(Gtk::Align::CENTER);
     ui.edit_btn->add_css_class("flat");
     ui.edit_btn->set_tooltip_text(_("Edit this job's configuration, schedule, and advanced settings"));
-    ui.edit_btn->signal_clicked().connect([this, i]() { show_edit_dialog(i); });
+    ui.edit_btn->signal_clicked().connect([this, i]() { show_edit_form(i); });
 
     ui.del_btn = std::make_unique<Gtk::Button>();
     ui.del_btn->set_icon_name("user-trash-symbolic");
@@ -681,45 +681,37 @@ void JobView::append_job_row(size_t index) {
     update_group_visibility();
 }
 
-void JobView::show_add_dialog() {
-    auto* toplevel = dynamic_cast<Gtk::Window*>(get_root());
-    m_edit_dialog = std::unique_ptr<JobEditDialog>(new JobEditDialog(m_manager,
-        [this](rclone::Job job) { add_job(std::move(job)); }));
-    m_edit_dialog->set_save_callback([this](rclone::Job job) {
-        add_job_no_run(std::move(job));
-    });
-    if (toplevel) m_edit_dialog->set_transient_for(*toplevel);
-    m_edit_dialog->present();
+void JobView::show_add_form() {
+    auto* form = Gtk::make_managed<JobEditView>(m_manager,
+        [this](rclone::Job job) { add_job(std::move(job)); });
+    form->set_save_callback([this](rclone::Job job) { add_job_no_run(std::move(job)); });
+    form->present_over(*this);
 }
 
-void JobView::show_edit_dialog(size_t index) {
+void JobView::show_edit_form(size_t index) {
     if (index >= m_jobs.size()) return;
-    auto* toplevel = dynamic_cast<Gtk::Window*>(get_root());
-    m_edit_dialog = std::unique_ptr<JobEditDialog>(new JobEditDialog(m_manager, m_jobs[index],
-        [this, index](rclone::Job job) {
-            if (index < m_jobs.size()) {
-                m_jobs[index] = std::move(job);
-                save_jobs();
-                rebuild_ui();
-                if (m_daemon_proxy && m_daemon_proxy->is_connected()) {
-                    m_daemon_proxy->update_job(index, m_jobs[index], [](auto) {});
-                    if (!m_jobs[index].schedule_enabled)
-                        on_run_job(index);
-                }
-            }
-        }));
-    m_edit_dialog->set_save_callback([this, index](rclone::Job job) {
-        if (index < m_jobs.size()) {
-            m_jobs[index] = std::move(job);
-            save_jobs();
-            rebuild_ui();
-            if (m_daemon_proxy && m_daemon_proxy->is_connected()) {
-                m_daemon_proxy->update_job(index, m_jobs[index], [](auto) {});
-            }
-        }
-    });
-    if (toplevel) m_edit_dialog->set_transient_for(*toplevel);
-    m_edit_dialog->present();
+    auto* form = Gtk::make_managed<JobEditView>(m_manager, m_jobs[index],
+        [this](rclone::Job job) { update_job(std::move(job), true); });
+    form->set_save_callback([this](rclone::Job job) { update_job(std::move(job), false); });
+    form->present_over(*this);
+}
+
+void JobView::update_job(rclone::Job job, bool run) {
+    // By id: the list may have changed while the form was open
+    auto it = std::ranges::find(m_jobs, job.id, &rclone::Job::id);
+    if (it == m_jobs.end()) {
+        show_toast(_("The job no longer exists, so your changes were not saved"));
+        return;
+    }
+    size_t index = static_cast<size_t>(it - m_jobs.begin());
+    *it = std::move(job);
+    save_jobs();
+    rebuild_ui();
+    if (m_daemon_proxy && m_daemon_proxy->is_connected()) {
+        m_daemon_proxy->update_job(index, m_jobs[index], [](auto) {});
+        if (run && !m_jobs[index].schedule_enabled)
+            on_run_job(index);
+    }
 }
 
 void JobView::add_job(rclone::Job job) {

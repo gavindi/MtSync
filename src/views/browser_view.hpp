@@ -28,7 +28,6 @@
 
 namespace mtsync {
 
-class JobEditDialog;
 class CompareDialog;
 
 class BrowserView : public Gtk::Box {
@@ -46,7 +45,6 @@ private:
     BrowserPane* m_right_pane  = nullptr;
     BrowserPane* m_active_pane = nullptr;
 
-    std::unique_ptr<JobEditDialog>  m_job_dialog;
     std::unique_ptr<CompareDialog>  m_compare_dialog;
 
     // Pane-to-pane drag in progress, if any
@@ -54,7 +52,7 @@ private:
 
     void set_active_pane(BrowserPane* pane);
     void swap_source_destination();
-    void show_job_dialog(rclone::JobType type);
+    void show_job_form(rclone::JobType type);
     void on_compare();
     void on_delete_confirm();
     void on_delete();

@@ -37,7 +37,7 @@ desktop application backed by a persistent daemon.
 - **Jobs system** — Define Sync, Copy, Move, and Mount jobs; run them on demand, on a cron
   schedule, or reactively via watch mode; real-time progress with transfer stats (files, speed, ETA); jobs persist across GUI
   restarts; each job row shows a type icon, a `SourceDir → DestDir` display name, and a footer
-  with the job UUID and last status; the add/edit dialog is split into three tabs — **Job**
+  with the job UUID and last status; the add/edit form slides in over the main window and is split into three tabs — **Job**
   (type, source, destination, filters, dry run, bi-directional sync, checksum, mount options),
   **Schedule** (enable toggle; preset dropdown — Every minute, Hourly, Daily, Weekly, Monthly,
   Custom; text entries for Minute, Hour, and Day of Month each with a clear-to-`*` button;
@@ -223,13 +223,16 @@ Mt. Sync expects `rclone` to be available on `PATH`.
 ```
 MtSyncApplication (Gtk::Application)
  └── MtSyncWindow (Gtk::ApplicationWindow)
-      ├── AdwHeaderBar + AdwViewSwitcher
-      └── AdwViewStack
-           ├── BrowserView   — dual-pane file browser (two BrowserPane widgets)
-           ├── JobView       — job list with progress, run/stop controls, activity log
-           ├── BackendsView  — remote list with provider icons and drill-down edit form
-           ├── SettingsView  — application and transfer settings
-           └── AboutView     — version, license, and copyright
+      └── AdwNavigationView
+           ├── Main page
+           │    ├── AdwHeaderBar + AdwViewSwitcher
+           │    └── AdwViewStack
+           │         ├── BrowserView   — dual-pane file browser (two BrowserPane widgets)
+           │         ├── JobView       — job list with progress, run/stop controls, activity log
+           │         ├── BackendsView  — remote list with provider icons and drill-down edit form
+           │         ├── SettingsView  — application and transfer settings
+           │         └── AboutView     — version, license, and copyright
+           └── JobEditView   — add/edit job form, slides in from BrowserView or JobView
 
 MtSyncDaemon (background process, mtsync --daemon)
  ├── IpcServer             — Unix socket at ~/.cache/mtsync/socket

@@ -40,7 +40,7 @@ Mt. Sync/
 ├── src/
 │   ├── main.cpp                        # Entry point, adw_init(), --daemon dispatch
 │   ├── application.hpp/cpp             # MtSyncApplication (Gtk::Application subclass)
-│   ├── window.hpp/cpp                  # MtSyncWindow — AdwToolbarView + AdwViewStack + AdwViewSwitcher
+│   ├── window.hpp/cpp                  # MtSyncWindow — AdwNavigationView > AdwToolbarView + AdwViewStack + AdwViewSwitcher
 │   ├── daemon.hpp/cpp                  # MtSyncDaemon — background process, job scheduler
 │   ├── daemon_proxy.hpp/cpp            # GUI-side IPC client wrapper
 │   ├── settings.hpp                    # Settings struct + load/save (settings.json)
@@ -60,7 +60,7 @@ Mt. Sync/
 │   │   ├── backends_view.hpp/cpp       # Remote list with AdwNavigationView for drill-down
 │   │   ├── backend_edit_view.hpp/cpp   # Dynamic form for create/edit remote
 │   │   ├── job_view.hpp/cpp            # Job list with progress, run/stop controls
-│   │   ├── job_edit_dialog.hpp/cpp     # Dialog to configure a job (type, src, dst, schedule)
+│   │   ├── job_edit_view.hpp/cpp       # Form to configure a job (type, src, dst, schedule)
 │   │   ├── browser_view.hpp/cpp        # Dual-pane file browser (two BrowserPane widgets)
 │   │   ├── settings_view.hpp/cpp       # Application and transfer settings
 │   │   └── about_view.hpp/cpp          # Version, license, and copyright
@@ -111,7 +111,7 @@ frame and did not update on `NewIcon` alone.
 - Request/Response pattern with `request_id` correlation
 
 **Navigation**: `AdwViewStack` + `AdwViewSwitcher` for 5 top-level views (GNOME HIG pattern).
-`AdwNavigationView` used only inside `BackendsView` for list → edit push/pop.
+`AdwNavigationView` is used at window level, where `JobEditView` slides in over the whole window (title bar included), and inside `BackendsView` for list → edit push/pop.
 
 **Async model**: Both `Gio::Subprocess::communicate_utf8_async()` and
 `soup_session_send_and_read_async()` dispatch on GLib main loop = GTK thread. No manual
@@ -164,7 +164,7 @@ still in-flight (`m_poll_in_flight` guard). A 60-second `m_mount_health_timer` p
 - Each job row shows: type icon (symbolic), `SourceDir → DestDir` display name derived from the last path component of source and destination, source/destination full paths, progress bar (visible while running), footer with UUID left and last status right
 - Activity log panel at the bottom of the tab (auto-scrolling, persisted to `~/.local/state/mtsync/mtsync.log`)
 - Run/Stop per job; live progress (bytes, speed, ETA) via polling `core/stats` + `job/status`
-- **JobEditDialog**: source, destination, job type, file filter patterns (space-separated `--include` patterns), cron schedule (five fields + human-readable summary), "Mount at Start-up" option for mount jobs; bi-directional sync toggle for Sync jobs
+- **JobEditView**: pushed on the window's `AdwNavigationView` from `JobView` and `BrowserView`; source, destination, job type, file filter patterns (space-separated `--include` patterns), cron schedule (five fields + human-readable summary), "Mount at Start-up" option for mount jobs; bi-directional sync toggle for Sync jobs
 
 ### Tab 3: Remotes
 - **BackendsView**: `AdwPreferencesGroup` with `AdwActionRow` per remote; "Add Remote" pushes BackendEditView via `AdwNavigationView`

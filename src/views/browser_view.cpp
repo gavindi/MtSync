@@ -18,7 +18,7 @@
 
 #include "views/browser_view.hpp"
 #include "views/compare_dialog.hpp"
-#include "views/job_edit_dialog.hpp"
+#include "views/job_edit_view.hpp"
 #include "log/activity_log.hpp"
 #include <format>
 #include <glibmm/i18n.h>
@@ -78,7 +78,7 @@ BrowserView::BrowserView(rclone::RcloneManager& manager)
     copy_btn->add_css_class("action-green");
     copy_btn->set_tooltip_text(_("Copy files from the source pane to the destination pane, creating a new rclone Copy job"));
     copy_btn->signal_clicked().connect([this]() {
-        show_job_dialog(rclone::JobType::Copy);
+        show_job_form(rclone::JobType::Copy);
     });
 
     // Move button
@@ -86,7 +86,7 @@ BrowserView::BrowserView(rclone::RcloneManager& manager)
     move_btn->add_css_class("action-green");
     move_btn->set_tooltip_text(_("Move files from the source pane to the destination and delete them from the source, creating a new rclone Move job"));
     move_btn->signal_clicked().connect([this]() {
-        show_job_dialog(rclone::JobType::Move);
+        show_job_form(rclone::JobType::Move);
     });
 
     // Sync button
@@ -94,7 +94,7 @@ BrowserView::BrowserView(rclone::RcloneManager& manager)
     sync_btn->add_css_class("action-green");
     sync_btn->set_tooltip_text(_("Synchronise the source directory with the destination, making it an exact mirror; files deleted from the source are also removed from the destination"));
     sync_btn->signal_clicked().connect([this]() {
-        show_job_dialog(rclone::JobType::Sync);
+        show_job_form(rclone::JobType::Sync);
     });
 
     // Mount button
@@ -102,7 +102,7 @@ BrowserView::BrowserView(rclone::RcloneManager& manager)
     mount_btn->add_css_class("action-green");
     mount_btn->set_tooltip_text(_("Mount the source remote as a local filesystem at the destination path using rclone mount"));
     mount_btn->signal_clicked().connect([this]() {
-        show_job_dialog(rclone::JobType::Mount);
+        show_job_form(rclone::JobType::Mount);
     });
 
     // Swap button - reverses source/destination
@@ -351,7 +351,7 @@ void BrowserView::swap_source_destination() {
     m_left_pane->swap_location_with(*m_right_pane);
 }
 
-void BrowserView::show_job_dialog(rclone::JobType type) {
+void BrowserView::show_job_form(rclone::JobType type) {
     auto* src_pane = m_left_pane;
     auto* dst_pane = m_right_pane;
 
@@ -367,14 +367,12 @@ void BrowserView::show_job_dialog(rclone::JobType type) {
         }
     }
 
-    m_job_dialog = std::make_unique<JobEditDialog>(m_manager, type, src, dst, includes,
+    auto* form = Gtk::make_managed<JobEditView>(m_manager, type, src, dst, includes,
         [this](rclone::Job job) { signal_job_created.emit(job); });
-    m_job_dialog->set_save_callback([this](rclone::Job job) {
+    form->set_save_callback([this](rclone::Job job) {
         signal_job_saved.emit(job);
     });
-    if (auto* win = dynamic_cast<Gtk::Window*>(get_root()))
-        m_job_dialog->set_transient_for(*win);
-    m_job_dialog->present();
+    form->present_over(*this);
 }
 
 void BrowserView::on_compare() {

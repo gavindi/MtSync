@@ -33,19 +33,24 @@ namespace rclone { class RcloneManager; }
 class CompareDialog;
 class LocationPickerDialog;
 
-class JobEditDialog : public Gtk::Window {
+// The form for adding or editing a job, shown as a page of the main window.
+class JobEditView : public Gtk::Box {
 public:
     using DoneCallback = std::function<void(rclone::Job)>;
 
-    JobEditDialog(rclone::RcloneManager& manager, DoneCallback on_done);
-    JobEditDialog(rclone::RcloneManager& manager, const rclone::Job& job,
+    JobEditView(rclone::RcloneManager& manager, DoneCallback on_done);
+    JobEditView(rclone::RcloneManager& manager, const rclone::Job& job,
                   DoneCallback on_done);
-    JobEditDialog(rclone::RcloneManager& manager, rclone::JobType type,
+    JobEditView(rclone::RcloneManager& manager, rclone::JobType type,
                   const std::string& src, const std::string& dst,
                   const std::vector<std::string>& includes,
                   DoneCallback on_done);
-    ~JobEditDialog() override;
+    ~JobEditView() override;
     void set_save_callback(DoneCallback cb);
+
+    // Slides the form in over the page that `from` is on. The page owns the
+    // form, so create it with Gtk::make_managed.
+    void present_over(Gtk::Widget& from);
 
 private:
     rclone::RcloneManager& m_manager;
@@ -121,6 +126,11 @@ private:
     // Filter text the picker last wrote; empty if it wrote none
     std::string m_picked_filters;
 
+    // Signal handlers that receive `this`, and the objects they are on
+    std::vector<gpointer> m_connected;
+    void connect(gpointer instance, const char* signal, GCallback callback);
+    void drop_handlers();
+
     void setup_ui(rclone::JobType initial_type,
                   const std::string& initial_src,
                   const std::string& initial_dst);
@@ -132,6 +142,10 @@ private:
     // Checks every number; if one is invalid, shows it and returns false.
     bool validate();
     rclone::Job build_job() const;
+    // Slides the form out; false if it is already on its way out.
+    bool leave();
+    // Leaves and passes the job to `callback`, if the form is valid.
+    void submit(const DoneCallback& callback);
 
     // Cron helpers
     rclone::Job get_cron_job() const;

@@ -108,11 +108,17 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     logo->set_tooltip_text("Mt. Sync");
     adw::header_bar_pack_start(header, logo);
 
-    // Toast overlay wraps the view stack
-    m_toast_overlay = adw::toast_overlay();
-    adw::toast_overlay_set_child(m_toast_overlay, adw::view_stack_widget(m_view_stack));
+    // The job form slides in over the whole window, title bar included
+    auto* nav_view = adw::navigation_view();
+    auto* main_page = adw::toolbar_view_with(header, adw::view_stack_widget(m_view_stack));
+    adw::navigation_view_push_page(nav_view, adw::navigation_page_new(main_page, "Mt. Sync"));
 
-    adw::window_set_content(*this, header, m_toast_overlay);
+    // Toast overlay wraps every page
+    m_toast_overlay = adw::toast_overlay();
+    adw::toast_overlay_set_child(m_toast_overlay, nav_view);
+
+    adw::window_hide_titlebar(*this);
+    set_child(*m_toast_overlay);
 
     m_browser_view.signal_job_created.connect(
         sigc::mem_fun(m_job_view, &JobView::add_job));

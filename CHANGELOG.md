@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.54 — Job Form in the Main Window
+
+- **Jobs open in the main window**: adding or editing a job now slides in over the main window, as it does for a remote, instead of opening a separate window. This also applies to **Copy**, **Move**, **Sync** and **Mount** in the **Browse** tab. While the form is open, its **Job**, **Schedule** and **Advanced** tabs replace the main tabs in the title bar. **Cancel**, the back button and **Esc** return to where you were without saving
+
 ## 0.9.53 — Matching Title Bars
 
 - **Every window has the main window's title bar** ([#32](https://github.com/gavindi/MtSync/issues/32)): the title bar and its buttons now blend into the content when you add or edit a job, compare folders, preview a dry run, choose a location, open a log entry or see the welcome screen

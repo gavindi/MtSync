@@ -25,7 +25,7 @@ This is the fastest way to set up a transfer:
 3. Select specific files/folders if you only want to transfer those (otherwise the whole folder is used)
 4. Click a green action button: **Copy**, **Move**, **Sync**, or **Mount**
 
-The Add Job dialog opens with source, destination, and any selected files already filled in.
+The New Job form slides in with source, destination, and any selected files already filled in.
 
 ## 4. Understand the Job Types
 
@@ -40,7 +40,7 @@ The Add Job dialog opens with source, destination, and any selected files alread
 
 ## 5. Run It
 
-In the Add Job dialog:
+In the New Job form:
 - **Dry Run** previews what the job would do, without changing anything, in the Compare window
 - **Run Now** runs the job immediately (no schedule set)
 - **Schedule** (Schedule tab → Enable Schedule) runs it automatically on a cron-style schedule

@@ -16,7 +16,7 @@
  * with this program; if not, see <https://www.gnu.org/licenses/>.
  */
 
-#include "views/job_edit_dialog.hpp"
+#include "views/job_edit_view.hpp"
 #include "jobs/job_transfer.hpp"
 #include "rclone/cron_utils.hpp"
 #include "views/compare_dialog.hpp"
@@ -68,54 +68,72 @@ constexpr rclone::JobType index_to_job_type(guint i) {
 
 } // namespace
 
-JobEditDialog::JobEditDialog(rclone::RcloneManager& manager, DoneCallback on_done)
-    : m_manager(manager), m_on_done(std::move(on_done)) {
+JobEditView::JobEditView(rclone::RcloneManager& manager, DoneCallback on_done)
+    : Gtk::Box(Gtk::Orientation::VERTICAL)
+    , m_manager(manager), m_on_done(std::move(on_done)) {
     setup_ui(rclone::JobType::Sync, "", "");
 }
 
-JobEditDialog::JobEditDialog(rclone::RcloneManager& manager, const rclone::Job& job,
+JobEditView::JobEditView(rclone::RcloneManager& manager, const rclone::Job& job,
                                DoneCallback on_done)
-    : m_manager(manager), m_on_done(std::move(on_done)), m_editing(job),
+    : Gtk::Box(Gtk::Orientation::VERTICAL)
+    , m_manager(manager), m_on_done(std::move(on_done)), m_editing(job),
       m_includes(job.includes) {
     setup_ui(job.type, job.source, job.destination);
 }
 
-JobEditDialog::JobEditDialog(rclone::RcloneManager& manager, rclone::JobType type,
+JobEditView::JobEditView(rclone::RcloneManager& manager, rclone::JobType type,
                                const std::string& src, const std::string& dst,
                                const std::vector<std::string>& includes,
                                DoneCallback on_done)
-    : m_manager(manager), m_on_done(std::move(on_done)), m_includes(includes) {
+    : Gtk::Box(Gtk::Orientation::VERTICAL)
+    , m_manager(manager), m_on_done(std::move(on_done)), m_includes(includes) {
     setup_ui(type, src, dst);
 }
 
-JobEditDialog::~JobEditDialog() {
-    // Children are destroyed after this destructor runs, and destroying a
-    // focused entry emits focus-leave; drop the handlers that point here first.
-    for (auto& field : m_number_fields) {
-        g_signal_handlers_disconnect_by_data(field.row->gobj(), this);
-        g_signal_handlers_disconnect_by_data(field.focus, this);
-    }
+JobEditView::~JobEditView() = default;
+
+void JobEditView::connect(gpointer instance, const char* signal, GCallback callback) {
+    g_signal_connect(instance, signal, callback, this);
+    m_connected.push_back(instance);
 }
 
-void JobEditDialog::setup_ui(rclone::JobType initial_type,
+void JobEditView::drop_handlers() {
+    for (auto* instance : m_connected)
+        g_signal_handlers_disconnect_by_data(instance, this);
+    m_connected.clear();
+}
+
+void JobEditView::setup_ui(rclone::JobType initial_type,
                                const std::string& initial_src,
                                const std::string& initial_dst) {
-    set_title(m_editing ? _("Edit Job") : _("New Job"));
-    set_default_size(840, -1);
-    set_modal(true);
-    set_destroy_with_parent(true);
+    // GTK destroys the child widgets before this object, and some of them emit
+    // signals then (a focused entry emits focus-leave), so stop listening while
+    // they all still exist.
+    signal_unrealize().connect([this]() { drop_handlers(); });
 
     // ── Outer container ───────────────────────────────────────────────────
     auto* outer = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
     auto* stack = m_stack = adw::view_stack_new();
     outer->append(*adw::view_stack_widget(stack));
 
-    // The tabs sit in the title bar, as in the main window
+    // The tabs take the place of the main ones in the title bar
     auto* header = adw::header_bar();
     adw::header_bar_set_title_widget(header, adw::view_switcher(stack));
-    auto* toolbar = adw::window_set_content(*this, header, outer);
+    auto* toolbar = adw::toolbar_view_with(header, outer);
+    toolbar->set_vexpand(true);
+    append(*toolbar);
     // On the toolbar view, so that clicking a tab ends editing too (#31)
     end_editing_on_click_away(GTK_WIDGET(toolbar->gobj()));
+
+    // Tabs scroll when the window is too low for them
+    auto scrolled = [](Gtk::Widget* child) {
+        auto* scroll = Gtk::make_managed<Gtk::ScrolledWindow>();
+        scroll->set_policy(Gtk::PolicyType::NEVER, Gtk::PolicyType::AUTOMATIC);
+        scroll->set_vexpand(true);
+        scroll->set_child(*child);
+        return scroll;
+    };
 
     // ── "Job" tab ─────────────────────────────────────────────────────────
     auto* job_clamp = Glib::wrap(GTK_WIDGET(adw_clamp_new()));
@@ -125,7 +143,7 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     job_clamp->set_margin_start(12);
     job_clamp->set_margin_end(12);
     adw_view_stack_page_set_icon_name(
-        adw::view_stack_add_titled(stack, job_clamp, "job", _("Job")),
+        adw::view_stack_add_titled(stack, scrolled(job_clamp), "job", _("Job")),
         "document-edit-symbolic");
 
     auto* vbox = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 18);
@@ -487,7 +505,7 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     right_vbox->set_margin_bottom(16);
     right_vbox->set_margin_start(16);
     right_vbox->set_margin_end(16);
-    sched_columns->append(*right_vbox);
+    sched_columns->append(*scrolled(right_vbox));
 
     auto* preview_title = Gtk::make_managed<Gtk::Label>(_("Schedule Preview"));
     preview_title->add_css_class("heading");
@@ -537,9 +555,9 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
 
     // Calendar navigation → refresh marks
     m_preview_calendar->property_year().signal_changed().connect(
-        sigc::mem_fun(*this, &JobEditDialog::refresh_calendar_marks));
+        sigc::mem_fun(*this, &JobEditView::refresh_calendar_marks));
     m_preview_calendar->property_month().signal_changed().connect(
-        sigc::mem_fun(*this, &JobEditDialog::refresh_calendar_marks));
+        sigc::mem_fun(*this, &JobEditView::refresh_calendar_marks));
 
     // ── "Advanced" tab ────────────────────────────────────────────────────
     auto* adv_clamp = Glib::wrap(GTK_WIDGET(adw_clamp_new()));
@@ -549,7 +567,7 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     adv_clamp->set_margin_start(12);
     adv_clamp->set_margin_end(12);
     adw_view_stack_page_set_icon_name(
-        adw::view_stack_add_titled(stack, adv_clamp, "advanced", _("Advanced")),
+        adw::view_stack_add_titled(stack, scrolled(adv_clamp), "advanced", _("Advanced")),
         "preferences-other-symbolic");
 
     auto* adv_vbox = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 18);
@@ -612,23 +630,23 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     outer->append(*m_error_label);
 
     m_dry_run_btn = Gtk::make_managed<Gtk::Button>(_("Dry Run"));
-    m_dry_run_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobEditDialog::on_dry_run));
+    m_dry_run_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobEditView::on_dry_run));
 
     m_action_btn = Gtk::make_managed<Gtk::Button>(sched_on ? _("Schedule") : _("Run Now"));
     m_action_btn->add_css_class("destructive-action");
     m_action_btn->set_tooltip_text(_("Run or schedule this job immediately with the current settings"));
-    m_action_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobEditDialog::on_commit));
+    m_action_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobEditView::on_commit));
 
     m_save_btn = Gtk::make_managed<Gtk::Button>(_("Save"));
     m_save_btn->add_css_class("suggested-action");
     m_save_btn->set_visible(!sched_on);
     m_save_btn->set_tooltip_text(_("Save this job's configuration without running or scheduling it now"));
-    m_save_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobEditDialog::on_save));
+    m_save_btn->signal_clicked().connect(sigc::mem_fun(*this, &JobEditView::on_save));
 
     auto* cancel_btn = Gtk::make_managed<Gtk::Button>(_("Cancel"));
     cancel_btn->add_css_class("success");
-    cancel_btn->set_tooltip_text(_("Discard any unsaved changes and close this dialog"));
-    cancel_btn->signal_clicked().connect([this]() { close(); });
+    cancel_btn->set_tooltip_text(_("Discard any unsaved changes and go back"));
+    cancel_btn->signal_clicked().connect([this]() { leave(); });
 
     auto* btn_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 12);
     btn_box->set_halign(Gtk::Align::CENTER);
@@ -643,9 +661,9 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     // ── Reactive wiring ───────────────────────────────────────────────────
 
     // Show/hide type-specific options when type changes
-    g_signal_connect(m_type_combo->gobj(), "notify::selected",
+    connect(m_type_combo->gobj(), "notify::selected",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
-            auto* self = static_cast<JobEditDialog*>(data);
+            auto* self = static_cast<JobEditView*>(data);
             guint sel = adw::combo_row_get_selected(self->m_type_combo);
             self->m_bisync_switch->set_visible(sel == 0);             // Sync only
             self->m_bisync_force_switch->set_visible(sel == 0
@@ -658,48 +676,47 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
             self->m_watch_switch->set_visible(sel != 3);              // Not for Mount
             self->update_path_hints();
             self->update_dry_run_btn();
-            self->set_default_size(460, 1);
-        }), this);
+        }));
 
     // Source entry → watch mode only makes sense for a local source directory
-    g_signal_connect(m_source_entry->gobj(), "changed",
+    connect(m_source_entry->gobj(), "changed",
         G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            auto* self = static_cast<JobEditDialog*>(data);
+            auto* self = static_cast<JobEditView*>(data);
             bool local = watch::is_local_path(adw::entry_row_get_text(self->m_source_entry));
             self->m_watch_switch->set_sensitive(local);
             self->m_watch_switch->set_tooltip_text(local
                 ? _("Automatically run this job shortly after files change in the source directory, in addition to (or instead of) the schedule above. Requires a local source directory.")
                 : _("Watch mode requires a local source directory"));
             self->update_dry_run_btn();
-        }), this);
+        }));
 
     // Destination entry → dry run needs both ends of the transfer
-    g_signal_connect(m_dest_entry->gobj(), "changed",
+    connect(m_dest_entry->gobj(), "changed",
         G_CALLBACK(+[](GtkEditable*, gpointer data) {
-            static_cast<JobEditDialog*>(data)->update_dry_run_btn();
-        }), this);
+            static_cast<JobEditView*>(data)->update_dry_run_btn();
+        }));
 
     // Bi-directional sync switch → show/hide dependent Force Deletes row
-    g_signal_connect(m_bisync_switch->gobj(), "notify::active",
+    connect(m_bisync_switch->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
-            auto* self = static_cast<JobEditDialog*>(data);
+            auto* self = static_cast<JobEditView*>(data);
             self->m_bisync_force_switch->set_visible(self->m_bisync_switch->get_visible()
                 && adw::switch_row_get_active(self->m_bisync_switch));
             self->update_dry_run_btn();
-        }), this);
+        }));
 
     // Schedule switch → update button label and save visibility
-    g_signal_connect(m_schedule_switch->gobj(), "notify::active",
+    connect(m_schedule_switch->gobj(), "notify::active",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
-            auto* self = static_cast<JobEditDialog*>(data);
+            auto* self = static_cast<JobEditView*>(data);
             bool on = adw::switch_row_get_active(self->m_schedule_switch);
             self->m_action_btn->set_label(on ? _("Schedule") : _("Run Now"));
             self->m_save_btn->set_visible(!on);
-        }), this);
+        }));
 
     // Cron entry fields → update preview, switch preset to Custom
     auto entry_changed_cb = G_CALLBACK(+[](GtkEditable*, gpointer data) {
-        auto* self = static_cast<JobEditDialog*>(data);
+        auto* self = static_cast<JobEditView*>(data);
         if (!self->m_preset_updating) {
             self->m_preset_updating = true;
             adw_combo_row_set_selected(ADW_COMBO_ROW(self->m_preset_combo->gobj()), 5);
@@ -707,9 +724,9 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
         }
         self->update_preview();
     });
-    g_signal_connect(m_minute_entry->gobj(), "changed", entry_changed_cb, this);
-    g_signal_connect(m_hour_entry->gobj(),   "changed", entry_changed_cb, this);
-    g_signal_connect(m_dom_entry->gobj(),    "changed", entry_changed_cb, this);
+    connect(m_minute_entry->gobj(), "changed", entry_changed_cb);
+    connect(m_hour_entry->gobj(),   "changed", entry_changed_cb);
+    connect(m_dom_entry->gobj(),    "changed", entry_changed_cb);
 
     // Checkboxes → update preview, switch preset to Custom
     auto check_cb = [this]() {
@@ -724,9 +741,9 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
     for (auto* cb : m_month_checks) cb->signal_toggled().connect(check_cb);
 
     // Preset combo → populate all fields
-    g_signal_connect(m_preset_combo->gobj(), "notify::selected",
+    connect(m_preset_combo->gobj(), "notify::selected",
         G_CALLBACK(+[](GObject*, GParamSpec*, gpointer data) {
-            auto* self = static_cast<JobEditDialog*>(data);
+            auto* self = static_cast<JobEditView*>(data);
             if (self->m_preset_updating) return;
             guint idx = adw::combo_row_get_selected(self->m_preset_combo);
             if (idx >= 5) return;
@@ -738,14 +755,14 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
             self->set_month_from_cron(k_presets[idx].month);
             self->m_preset_updating = false;
             self->update_preview();
-        }), this);
+        }));
 
     // Initial preview
     update_preview();
     update_dry_run_btn();
 }
 
-void JobEditDialog::update_path_hints() {
+void JobEditView::update_path_hints() {
     // A mount goes from a remote to a local folder; the other types accept
     // either kind of path at both ends.
     bool mount = index_to_job_type(adw::combo_row_get_selected(m_type_combo))
@@ -758,7 +775,7 @@ void JobEditDialog::update_path_hints() {
         : _("Example: onedrive:Documents or /home/username/Documents"));
 }
 
-void JobEditDialog::open_picker(bool for_source) {
+void JobEditView::open_picker(bool for_source) {
     bool mount = index_to_job_type(adw::combo_row_get_selected(m_type_combo))
               == rclone::JobType::Mount;
     auto* entry = for_source ? m_source_entry : m_dest_entry;
@@ -787,11 +804,12 @@ void JobEditDialog::open_picker(bool for_source) {
                 adw::entry_row_set_text(m_includes_entry, filters.c_str());
             m_picked_filters = filters;
         });
-    m_picker->set_transient_for(*this);
+    if (auto* win = dynamic_cast<Gtk::Window*>(get_root()))
+        m_picker->set_transient_for(*win);
     m_picker->present();
 }
 
-void JobEditDialog::update_dry_run_btn() {
+void JobEditView::update_dry_run_btn() {
     guint sel = adw::combo_row_get_selected(m_type_combo);
     bool bisync = m_bisync_switch->get_visible() && adw::switch_row_get_active(m_bisync_switch);
     auto non_empty = [](const char* t) { return t && *t; };
@@ -804,19 +822,20 @@ void JobEditDialog::update_dry_run_btn() {
         : _("Simulate this job now with the current settings and preview what would change. Nothing is modified, regardless of the Dry Run toggle."));
 }
 
-void JobEditDialog::on_dry_run() {
+void JobEditView::on_dry_run() {
     if (!validate()) return;
     auto job = build_job();
     if (job.source.empty() || job.destination.empty() || job.bisync
         || job.type == rclone::JobType::Mount) return;
-    // The edit dialog stays open (and nothing is saved) so the user can go
+    // The form stays open (and nothing is saved) so the user can go
     // straight on to Run Now, or adjust the settings and preview again.
     m_compare_dialog = std::make_unique<CompareDialog>(job, m_manager);
-    m_compare_dialog->set_transient_for(*this);
+    if (auto* win = dynamic_cast<Gtk::Window*>(get_root()))
+        m_compare_dialog->set_transient_for(*win);
     m_compare_dialog->present();
 }
 
-rclone::Job JobEditDialog::get_cron_job() const {
+rclone::Job JobEditView::get_cron_job() const {
     rclone::Job tmp;
     tmp.cron_minute  = adw::entry_row_get_text(m_minute_entry);
     tmp.cron_hour    = adw::entry_row_get_text(m_hour_entry);
@@ -829,7 +848,7 @@ rclone::Job JobEditDialog::get_cron_job() const {
     return tmp;
 }
 
-std::string JobEditDialog::dow_to_cron() const {
+std::string JobEditView::dow_to_cron() const {
     int count = 0;
     std::string s;
     for (int i = 0; i < 7; ++i) {
@@ -842,7 +861,7 @@ std::string JobEditDialog::dow_to_cron() const {
     return (count == 7) ? "*" : s;
 }
 
-std::string JobEditDialog::month_to_cron() const {
+std::string JobEditView::month_to_cron() const {
     int count = 0;
     std::string s;
     for (int i = 0; i < 12; ++i) {
@@ -855,7 +874,7 @@ std::string JobEditDialog::month_to_cron() const {
     return (count == 12) ? "*" : s;
 }
 
-void JobEditDialog::set_dow_from_cron(const std::string& s) {
+void JobEditView::set_dow_from_cron(const std::string& s) {
     auto vals = cron::detail::expand_field(s, 0, 6);
     bool all = (vals.size() == 7) || s == "*";
     for (int i = 0; i < 7; ++i)
@@ -863,7 +882,7 @@ void JobEditDialog::set_dow_from_cron(const std::string& s) {
             std::ranges::find(vals, i) != vals.end());
 }
 
-void JobEditDialog::set_month_from_cron(const std::string& s) {
+void JobEditView::set_month_from_cron(const std::string& s) {
     auto vals = cron::detail::expand_field(s, 1, 12);
     bool all = (vals.size() == 12) || s == "*";
     for (int i = 0; i < 12; ++i)
@@ -871,7 +890,7 @@ void JobEditDialog::set_month_from_cron(const std::string& s) {
             std::ranges::find(vals, i + 1) != vals.end());
 }
 
-void JobEditDialog::update_preview() {
+void JobEditView::update_preview() {
     if (!m_preview_calendar) return;
     rclone::Job tmp = get_cron_job();
 
@@ -901,7 +920,7 @@ void JobEditDialog::update_preview() {
     if (cursor) g_date_time_unref(cursor);
 }
 
-void JobEditDialog::refresh_calendar_marks() {
+void JobEditView::refresh_calendar_marks() {
     m_preview_calendar->clear_marks();
     rclone::Job tmp = get_cron_job();
     auto date = m_preview_calendar->get_date();
@@ -925,28 +944,28 @@ void JobEditDialog::refresh_calendar_marks() {
     }
 }
 
-void JobEditDialog::add_number_field(Gtk::Widget* row, int min, const char* error) {
+void JobEditView::add_number_field(Gtk::Widget* row, int min, const char* error) {
     auto* focus = gtk_event_controller_focus_new();
-    g_signal_connect(focus, "leave",
+    connect(focus, "leave",
         G_CALLBACK(+[](GtkEventControllerFocus* c, gpointer data) {
-            auto* self = static_cast<JobEditDialog*>(data);
+            auto* self = static_cast<JobEditView*>(data);
             for (auto& field : self->m_number_fields)
                 if (field.focus == GTK_EVENT_CONTROLLER(c)) self->check_number(field);
             self->update_error_label();
-        }), this);
+        }));
     gtk_widget_add_controller(row->gobj(), focus);
 
     // Typing clears the error; the value is checked again when focus leaves
-    g_signal_connect(row->gobj(), "changed",
+    connect(row->gobj(), "changed",
         G_CALLBACK(+[](GtkEditable* e, gpointer data) {
             gtk_widget_remove_css_class(GTK_WIDGET(e), "error");
-            static_cast<JobEditDialog*>(data)->update_error_label();
-        }), this);
+            static_cast<JobEditView*>(data)->update_error_label();
+        }));
 
     m_number_fields.push_back({row, min, error, focus});
 }
 
-bool JobEditDialog::check_number(const NumberField& field) {
+bool JobEditView::check_number(const NumberField& field) {
     auto text  = trimmed(adw::entry_row_get_text(field.row));
     auto value = parse_int(text);
     bool ok    = text.empty() || (value && *value >= field.min);
@@ -955,7 +974,7 @@ bool JobEditDialog::check_number(const NumberField& field) {
     return ok;
 }
 
-void JobEditDialog::update_error_label() {
+void JobEditView::update_error_label() {
     for (auto& field : m_number_fields) {
         if (!field.row->has_css_class("error")) continue;
         m_error_label->set_text(_(field.error));
@@ -965,7 +984,7 @@ void JobEditDialog::update_error_label() {
     m_error_label->set_visible(false);
 }
 
-bool JobEditDialog::validate() {
+bool JobEditView::validate() {
     const NumberField* invalid = nullptr;
     for (auto& field : m_number_fields)
         if (!check_number(field) && !invalid) invalid = &field;
@@ -977,7 +996,7 @@ bool JobEditDialog::validate() {
     return false;
 }
 
-rclone::Job JobEditDialog::build_job() const {
+rclone::Job JobEditView::build_job() const {
     rclone::Job job;
     job.id              = m_editing ? m_editing->id : jobs::generate_uuid();
     job.type            = index_to_job_type(adw::combo_row_get_selected(m_type_combo));
@@ -1028,24 +1047,47 @@ rclone::Job JobEditDialog::build_job() const {
     return job;
 }
 
-void JobEditDialog::on_commit() {
+void JobEditView::present_over(Gtk::Widget& from) {
+    auto* page = adw::navigation_page_new(this, m_editing ? _("Edit Job") : _("New Job"));
+    g_object_ref_sink(page);
+    // Otherwise a second click while the form slides in would open another one
+    if (auto* nav = adw::navigation_view_showing(&from))
+        adw_navigation_view_push(nav, page);
+    else
+        drop_handlers();  // never shown, so never unrealized
+    g_object_unref(page);
+}
+
+bool JobEditView::leave() {
+    auto* nav = adw::navigation_view_showing(this);
+    if (!nav) return false;
+    // Without animations the page is dropped at once. Keep it, and this object
+    // with it, until the click that led here has been handled.
+    auto* page = adw_navigation_view_get_visible_page(nav);
+    g_object_ref(page);
+    g_idle_add_once(+[](gpointer data) { g_object_unref(data); }, page);
+    return adw_navigation_view_pop(nav);
+}
+
+void JobEditView::submit(const DoneCallback& callback) {
     if (!validate()) return;
     auto job = build_job();
     if (job.source.empty() || job.destination.empty()) return;
-    if (m_on_done) m_on_done(std::move(job));
-    close();
+    // Leave first: showing the Jobs tab reloads its list from disk, which would
+    // undo the row state set by the callback.
+    if (leave() && callback) callback(std::move(job));
 }
 
-void JobEditDialog::set_save_callback(DoneCallback cb) {
+void JobEditView::on_commit() {
+    submit(m_on_done);
+}
+
+void JobEditView::set_save_callback(DoneCallback cb) {
     m_on_save = std::move(cb);
 }
 
-void JobEditDialog::on_save() {
-    if (!validate()) return;
-    auto job = build_job();
-    if (job.source.empty() || job.destination.empty()) return;
-    if (m_on_save) m_on_save(std::move(job));
-    close();
+void JobEditView::on_save() {
+    submit(m_on_save);
 }
 
 } // namespace mtsync

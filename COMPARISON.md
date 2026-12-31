@@ -80,7 +80,7 @@ RcloneView 1.7.
 | Include-pattern filters | Yes (fixed in 0.9.34; ignored on real runs before) | Yes, job filter groups including "System files" |
 | Metadata filters (`--metadata-include` etc.) | Not present | Yes *(1.7)* |
 | Dry run toggle | Yes, on by default for new jobs | Yes |
-| Dry-run preview | Yes, results in Compare window; Run Now sits beside Dry Run in the job dialog | Yes, with a **Run** button in the preview itself *(1.7)* |
+| Dry-run preview | Yes, results in Compare window; Run Now sits beside Dry Run in the job form | Yes, with a **Run** button in the preview itself *(1.7)* |
 | Detect renamed files (`--track-renames`) | Only by typing the flag into extra flags | Toggle on one-way Sync and batch Sync, with warnings *(1.7)* |
 | Checksum verification | Yes, per job | Not documented |
 | Bandwidth limit | Yes, global and per job | Yes |

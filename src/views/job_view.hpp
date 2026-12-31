@@ -31,7 +31,6 @@
 namespace mtsync {
 
 namespace rclone { class RcloneManager; }
-class JobEditDialog;
 class LogViewDialog;
 
 class JobView : public Gtk::Box {
@@ -82,7 +81,6 @@ private:
     };
     std::vector<JobUI> m_ui_rows;
 
-    std::unique_ptr<JobEditDialog> m_edit_dialog;
     std::unique_ptr<LogViewDialog> m_log_dialog;
 
     Gtk::Widget* group_for_type(rclone::JobType t);
@@ -92,8 +90,9 @@ private:
     void rebuild_ui();
     void append_job_row(size_t index);
     void remove_job_row(size_t index);
-    void show_add_dialog();
-    void show_edit_dialog(size_t index);
+    void show_add_form();
+    void show_edit_form(size_t index);
+    void update_job(rclone::Job job, bool run);
     void on_run_job(size_t index);
     void on_stop_job(size_t index);
     void on_delete_job(size_t index);
