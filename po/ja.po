@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.51\n"
+"Project-Id-Version: MtSync 0.9.52\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-31 09:13+1000\n"
 "PO-Revision-Date: 2026-12-27 14:47+1000\n"
@@ -895,7 +895,7 @@ msgstr "執筆時点では、OneDrive 個人用の有料アカウントでのみ
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:119
 msgid "Auth Token from alternate authentication - optional (OS_AUTH_TOKEN)."
-msgstr "別の認証方法で取得した認証トークン - 省略可 (OS_AUTH_TOKEN)。"
+msgstr "別の認証方法で取得した認証トークン。省略可 (OS_AUTH_TOKEN)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:120
 msgid "Auth server URL."
@@ -906,8 +906,8 @@ msgid ""
 "AuthVersion - optional - set to (1,2,3) if your auth URL has no version "
 "(ST_AUTH_VERSION)."
 msgstr ""
-"AuthVersion - 省略可 - 認証 URL にバージョンがない場合は (1,2,3) のいずれかを"
-"設定します (ST_AUTH_VERSION)。"
+"AuthVersion。省略可。認証 URL にバージョンがない場合は (1,2,3) のいずれかを設"
+"定します (ST_AUTH_VERSION)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:122
 msgid "Authentication URL for server (OS_AUTH_URL)."
@@ -5494,7 +5494,7 @@ msgstr "小さくするとメモリ使用量は減りますが、性能は下が
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:863
 msgid "Region name - optional (OS_REGION_NAME)."
-msgstr "リージョン名 - 省略可 (OS_REGION_NAME)。"
+msgstr "リージョン名。省略可 (OS_REGION_NAME)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:864
 msgid "Region to connect to."
@@ -6568,7 +6568,7 @@ msgstr "ストレージの接続文字列。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1050
 msgid "Storage URL - optional (OS_STORAGE_URL)."
-msgstr "ストレージ URL - 省略可 (OS_STORAGE_URL)。"
+msgstr "ストレージ URL。省略可 (OS_STORAGE_URL)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1051
 msgid "String format of chunk file names."
@@ -6687,20 +6687,20 @@ msgid ""
 "Tenant ID - optional for v1 auth, this or tenant required otherwise "
 "(OS_TENANT_ID)."
 msgstr ""
-"テナント ID - v1 認証では省略可。それ以外では、これまたはテナントが必要です "
+"テナント ID。v1 認証では省略可。それ以外では、これまたはテナントが必要です "
 "(OS_TENANT_ID)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1071
 msgid "Tenant domain - optional (v3 auth) (OS_PROJECT_DOMAIN_NAME)."
-msgstr "テナントのドメイン - 省略可 (v3 認証) (OS_PROJECT_DOMAIN_NAME)。"
+msgstr "テナントのドメイン。省略可 (v3 認証) (OS_PROJECT_DOMAIN_NAME)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1072
 msgid ""
 "Tenant name - optional for v1 auth, this or tenant_id required otherwise "
 "(OS_TENANT_NAME or OS_PROJECT_NAME)."
 msgstr ""
-"テナント名 - v1 認証では省略可。それ以外では、これまたは tenant_id が必要で"
-"す (OS_TENANT_NAME または OS_PROJECT_NAME)。"
+"テナント名。v1 認証では省略可。それ以外では、これまたは tenant_id が必要です "
+"(OS_TENANT_NAME または OS_PROJECT_NAME)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1073
 msgid ""
@@ -8625,12 +8625,12 @@ msgid ""
 "User ID to log in - optional - most swift systems use user and leave this "
 "blank (v3 auth) (OS_USER_ID)."
 msgstr ""
-"ログインに使用するユーザー ID - 省略可 - ほとんどの Swift システムでは user "
-"を使用し、これは空欄にします (v3 認証) (OS_USER_ID)。"
+"ログインに使用するユーザー ID。省略可。ほとんどの Swift システムでは user を"
+"使用し、これは空欄にします (v3 認証) (OS_USER_ID)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1348
 msgid "User domain - optional (v3 auth) (OS_USER_DOMAIN_NAME)"
-msgstr "ユーザーのドメイン - 省略可 (v3 認証) (OS_USER_DOMAIN_NAME)"
+msgstr "ユーザーのドメイン。省略可 (v3 認証) (OS_USER_DOMAIN_NAME)"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1349
 msgid "User name (usually an email address)"
@@ -9154,7 +9154,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1418
 msgid "Yandex support recommend a value of 1.5s - 3s."
-msgstr "Yandex のサポートは 1.5s - 3s を推奨しています。"
+msgstr "Yandex のサポートは 1.5s から 3s を推奨しています。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1419
 msgid ""
@@ -9508,8 +9508,8 @@ msgid ""
 "Open a browser window to sign in and grant rclone access to this storage "
 "provider via OAuth"
 msgstr ""
-"ブラウザーを開いてサインインし、OAuth でこのストレージプロバイダーへのアクセ"
-"スを rclone に許可します"
+"ブラウザーでサインインし、OAuth でこのストレージプロバイダーへのアクセスを "
+"rclone に許可します"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:271
 msgid "Options"
@@ -9531,7 +9531,7 @@ msgstr "保存"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:293
 msgid "Save the remote configuration and return to the remotes list"
-msgstr "リモートの設定を保存してリモート一覧に戻ります"
+msgstr "リモートを保存して一覧に戻ります"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:297
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
@@ -9548,7 +9548,7 @@ msgstr "キャンセル"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:298
 msgid "Discard all unsaved changes and return to the remotes list"
-msgstr "保存していない変更をすべて破棄してリモート一覧に戻ります"
+msgstr "保存していない変更をすべて破棄して一覧に戻ります"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:360
 msgid "Authorize"
@@ -9608,7 +9608,7 @@ msgstr "設定済みのリモート"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:132
 msgid "Add a new remote storage location such as Google Drive, S3, or SFTP"
-msgstr "Google Drive、S3、SFTP などの新しいリモートストレージを追加します"
+msgstr "Google Drive、S3、SFTP などのストレージを追加します"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:139
 msgid "No Remotes Configured"
@@ -9624,12 +9624,12 @@ msgstr "バックエンド"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:226
 msgid "Edit the connection settings for this remote storage location"
-msgstr "このリモートストレージの接続設定を編集します"
+msgstr "このストレージの接続設定を編集します"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:239
 msgid ""
 "Permanently remove this remote storage location from rclone's configuration"
-msgstr "このリモートストレージを rclone の設定から完全に削除します"
+msgstr "このストレージを rclone の設定から完全に削除します"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:291
 msgid "New Remote"
@@ -9653,8 +9653,8 @@ msgid ""
 "Copy files from the source pane to the destination pane, creating a new "
 "rclone Copy job"
 msgstr ""
-"ソースペインから宛先ペインにファイルをコピーする、新しい rclone コピージョブ"
-"を作成します"
+"ソースペインから宛先ペインにファイルをコピーします。新しいコピージョブが作成"
+"されます"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:85
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:253
@@ -9671,8 +9671,8 @@ msgid ""
 "Move files from the source pane to the destination and delete them from the "
 "source, creating a new rclone Move job"
 msgstr ""
-"ソースペインから宛先にファイルを移動してソースから削除する、新しい rclone 移"
-"動ジョブを作成します"
+"ソースペインから宛先ペインにファイルを移動し、ソースから削除します。新しい移"
+"動ジョブが作成されます"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:93
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:184
@@ -9687,8 +9687,8 @@ msgid ""
 "Synchronise the source directory with the destination, making it an exact "
 "mirror; files deleted from the source are also removed from the destination"
 msgstr ""
-"ソースディレクトリを宛先に同期し、宛先を完全なミラーにします。ソースから削除"
-"されたファイルは宛先からも削除されます"
+"宛先をソースとまったく同じ内容にします。ソースにないファイルは宛先から削除さ"
+"れます"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:101
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:187
@@ -9703,8 +9703,8 @@ msgid ""
 "Mount the source remote as a local filesystem at the destination path using "
 "rclone mount"
 msgstr ""
-"rclone mount を使用して、ソースのリモートを宛先パスにローカルファイルシステム"
-"としてマウントします"
+"rclone mount を使って、ソースのリモートを宛先パスにローカルファイルシステムと"
+"してマウントします"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:109
 msgid "Swap ↔"
@@ -9713,7 +9713,7 @@ msgstr "入れ替え ↔"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:110
 msgid ""
 "Swap the left (source) and right (destination) panes so they exchange roles"
-msgstr "左 (ソース) と右 (宛先) のペインを入れ替えて、役割を交換します"
+msgstr "ソース (左) と宛先 (右) を入れ替えます"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:131
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:398
@@ -9742,8 +9742,8 @@ msgid ""
 "highlighting files that are unique to one side, identical, or differ in "
 "content"
 msgstr ""
-"ソースと宛先のディレクトリを並べて比較し、片方にのみあるファイル、同一のファ"
-"イル、内容が異なるファイルを強調表示します"
+"ソースと宛先のディレクトリを並べて比較します。片方にのみあるファイル、同一の"
+"ファイル、内容が異なるファイルが強調表示されます"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:150
 msgid "Create"
@@ -9755,7 +9755,7 @@ msgstr "新しいフォルダー"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:160
 msgid "Create a new folder at the current location in the active pane"
-msgstr "アクティブなペインの現在の場所に新しいフォルダーを作成します"
+msgstr "アクティブなペインに新しいフォルダーを作成します"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:163
 msgid "Folder name"
@@ -9850,32 +9850,30 @@ msgstr "コピー →"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:217
 msgid "Copy the selected source-only files into the destination directory"
-msgstr "ソースにのみある選択したファイルを宛先ディレクトリにコピーします"
+msgstr "選択したファイルのうち、ソースにのみあるものを宛先にコピーします"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:234
 msgid ""
 "Toggle visibility of files that exist only in the source (left pane) and are "
 "absent from the destination"
-msgstr "ソース (左ペイン) にのみあり、宛先にないファイルの表示を切り替えます"
+msgstr "ソース (左) にのみあるファイルの表示を切り替えます"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:240
 msgid ""
 "Toggle visibility of files that exist only in the destination (right pane) "
 "and are absent from the source"
-msgstr "宛先 (右ペイン) にのみあり、ソースにないファイルの表示を切り替えます"
+msgstr "宛先 (右) にのみあるファイルの表示を切り替えます"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:246
 msgid ""
 "Toggle visibility of files that are identical in both source and destination"
-msgstr "ソースと宛先で同一のファイルの表示を切り替えます"
+msgstr "両方で同一のファイルの表示を切り替えます"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:252
 msgid ""
 "Toggle visibility of files present in both directories whose content or size "
 "differs"
-msgstr ""
-"両方のディレクトリにあり、内容またはサイズが異なるファイルの表示を切り替えま"
-"す"
+msgstr "両方にあり、内容またはサイズが異なるファイルの表示を切り替えます"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:258
 msgid ""
@@ -9890,7 +9888,7 @@ msgstr "← コピー"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:277
 msgid "Copy the selected destination-only files back into the source directory"
-msgstr "宛先にのみある選択したファイルをソースディレクトリにコピーします"
+msgstr "選択したファイルのうち、宛先にのみあるものをソースにコピーします"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:284
 msgid ""
@@ -9914,19 +9912,19 @@ msgstr "大規模なスキャンには時間がかかることがあります"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:326
 msgid "Cancel the dry run and close this dialog"
-msgstr "ドライランをキャンセルしてこのダイアログを閉じます"
+msgstr "ドライランをキャンセルして閉じます"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:327
 msgid "Cancel the comparison scan and close this dialog"
-msgstr "比較スキャンをキャンセルしてこのダイアログを閉じます"
+msgstr "比較をキャンセルして閉じます"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:363
 msgid "Show the previous page of comparison results"
-msgstr "比較結果の前のページを表示します"
+msgstr "前のページを表示します"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:375
 msgid "Show the next page of comparison results"
-msgstr "比較結果の次のページを表示します"
+msgstr "次のページを表示します"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:400
 msgid "Nothing to Do"
@@ -10113,9 +10111,7 @@ msgstr "ドライラン"
 msgid ""
 "Simulate the transfer without moving or modifying any files — useful for "
 "previewing what would change before committing"
-msgstr ""
-"ファイルを移動または変更せずに転送をシミュレートします。実行前に変更内容を確"
-"認するのに便利です"
+msgstr "ファイルを移動も変更もせずに、何が変わるかを確認します"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:245
 msgid "Bi-directional sync"
@@ -10126,8 +10122,7 @@ msgid ""
 "Synchronise changes in both directions so that new or modified files on "
 "either side are propagated to the other; uses rclone bisync"
 msgstr ""
-"変更を双方向に同期し、どちらかで追加または変更されたファイルをもう一方に反映"
-"します。rclone bisync を使用します"
+"追加または変更されたファイルを双方向に反映します。rclone bisync を使用します"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:253
 msgid "Force Deletes"
@@ -10141,10 +10136,10 @@ msgid ""
 "intervene manually. Enabling this removes that protection entirely, "
 "including for large accidental deletions."
 msgstr ""
-"双方向同期で削除を反映することを許可します。この方法で実行すると rclone の削"
-"除安全チェックは信頼できないため、これを有効にしない場合、どちらかで 1 ファイ"
-"ルでも削除されると、手動で対処するまで同期が停止します。有効にすると、誤って"
-"大量に削除した場合も含め、この保護は完全になくなります。"
+"双方向同期で削除も反映します。このモードでは rclone の削除安全チェックを信頼"
+"できません。そのため、これを有効にしないと、どちらかで 1 ファイルでも削除され"
+"たときに、手動で対処するまで同期が停止します。有効にすると、誤って大量に削除"
+"した場合も含め、この保護は完全になくなります。"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:262
 msgid "Enable Checksum"
@@ -10167,8 +10162,8 @@ msgid ""
 "Automatically mount this remote when the Mt. Sync daemon starts, so the "
 "mount point is available on every login without manual intervention"
 msgstr ""
-"Mt. Sync デーモンの起動時にこのリモートを自動的にマウントし、ログインのたびに"
-"手動操作なしでマウントポイントを使えるようにします"
+"Mt. Sync デーモンの起動時に、このリモートを自動的にマウントします。ログインす"
+"るとすぐに使えます"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:283
 msgid "Cache Mode"
@@ -10189,8 +10184,8 @@ msgid ""
 "Run this job automatically on the cron schedule defined below instead of "
 "only when started manually"
 msgstr ""
-"手動で開始したときだけでなく、下で定義した cron スケジュールに従ってこのジョ"
-"ブを自動的に実行します"
+"手動での実行に加えて、下の cron スケジュールに従ってこのジョブを自動的に実行"
+"します"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:332
 msgid "Watch for Changes"
@@ -10216,8 +10211,8 @@ msgid ""
 "Reset this cron field to wildcard (*), which matches every minute, hour, or "
 "day"
 msgstr ""
-"この cron フィールドをワイルドカード (*) に戻します。すべての分、時、または日"
-"に一致します"
+"この cron フィールドをワイルドカード (*) に戻します。フィールドに応じて、毎"
+"分、毎時、または毎日を表します"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:387
 msgid "Minutes / Hours"
@@ -10381,15 +10376,15 @@ msgstr "現在の設定でこのジョブをすぐに実行またはスケジュ
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:626
 msgid "Save this job's configuration without running or scheduling it now"
-msgstr "今は実行もスケジュールもせずに、このジョブの設定を保存します"
+msgstr "今は実行もスケジュールもせずに、このジョブを保存します"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:631
 msgid "Discard any unsaved changes and close this dialog"
-msgstr "保存していない変更を破棄してこのダイアログを閉じます"
+msgstr "保存していない変更を破棄して閉じます"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:673
 msgid "Watch mode requires a local source directory"
-msgstr "監視モードにはローカルのソースディレクトリが必要です"
+msgstr "監視にはローカルのソースディレクトリが必要です"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:755
 msgid "Example: onedrive:Documents"
@@ -10424,8 +10419,8 @@ msgid ""
 "Simulate this job now with the current settings and preview what would "
 "change. Nothing is modified, regardless of the Dry Run toggle."
 msgstr ""
-"現在の設定でこのジョブを今すぐシミュレートし、変更内容をプレビューします。"
-"「ドライラン」の設定にかかわらず、何も変更されません。"
+"現在の設定でこのジョブをシミュレートし、何が変わるかを表示します。「ドライラ"
+"ン」の設定にかかわらず、何も変更されません。"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:66
 msgid "success"
@@ -10491,7 +10486,7 @@ msgstr "ジョブ ID"
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:297
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:126
 msgid "Open the activity log file for this job in the default application"
-msgstr "このジョブのアクティビティログファイルを既定のアプリで開きます"
+msgstr "このジョブのアクティビティログを既定のアプリで開きます"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:320
 msgid "Activity"
@@ -10516,7 +10511,7 @@ msgstr "このジョブをすぐに実行します"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:553
 msgid "Stop this job while it is running"
-msgstr "実行中のこのジョブを停止します"
+msgstr "実行中のジョブを停止します"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:560
 msgid "Edit this job's configuration, schedule, and advanced settings"
@@ -10812,8 +10807,8 @@ msgid ""
 "Show a desktop notification whenever a sync, copy, move, or mount job begins "
 "running"
 msgstr ""
-"同期、コピー、移動、またはマウントジョブの実行が始まるたびにデスクトップ通知"
-"を表示します"
+"同期、コピー、移動、またはマウントジョブが始まったときにデスクトップ通知を表"
+"示します"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:273
 msgid "On Completion"
@@ -10832,8 +10827,7 @@ msgid ""
 "Show a desktop notification when a job finishes but encountered errors or "
 "warnings during the transfer"
 msgstr ""
-"ジョブは完了したものの、転送中にエラーまたは警告が発生したときにデスクトップ"
-"通知を表示します"
+"ジョブがエラーまたは警告を伴って完了したときにデスクトップ通知を表示します"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:286
 msgid "Start Up & Shut Down"
@@ -10848,8 +10842,8 @@ msgid ""
 "Automatically start the Mt. Sync background daemon when you log in, so "
 "scheduled jobs run even when the app window is closed"
 msgstr ""
-"ログイン時に Mt. Sync のバックグラウンドデーモンを自動的に起動し、アプリの"
-"ウィンドウを閉じていてもスケジュールしたジョブが実行されるようにします"
+"ログイン時に Mt. Sync のバックグラウンドデーモンを起動します。ウィンドウを閉"
+"じていても、スケジュールしたジョブが実行されます"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:296
 msgid "Start minimized to tray"
@@ -10860,8 +10854,8 @@ msgid ""
 "Launch Mt. Sync with the window hidden; the app appears only as a system "
 "tray icon until you open it"
 msgstr ""
-"ウィンドウを非表示にして Mt. Sync を起動します。開くまでアプリはシステムトレ"
-"イのアイコンとしてのみ表示されます"
+"ウィンドウを表示せずに Mt. Sync を起動します。ウィンドウはシステムトレイのア"
+"イコンから開けます"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:302
 msgid "Shutdown daemon when closing application"
@@ -10873,9 +10867,9 @@ msgid ""
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
 "the background"
 msgstr ""
-"アプリのウィンドウを閉じると、バックグラウンドデーモンと実行中のすべてのジョ"
-"ブを停止します。オフの場合、デーモンは動作し続け、スケジュールしたジョブも"
-"バックグラウンドで継続します"
+"ウィンドウを閉じたときに、バックグラウンドデーモンと実行中のすべてのジョブを"
+"停止します。オフの場合、デーモンとスケジュールしたジョブはバックグラウンドで"
+"動作し続けます"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:309
 msgid "Appearance"
@@ -10929,8 +10923,8 @@ msgid ""
 "Verify file integrity using checksums during transfers — slower but "
 "guarantees bit-perfect copies"
 msgstr ""
-"転送時にチェックサムでファイルの整合性を検証します。時間はかかりますが、ビッ"
-"ト単位で完全なコピーを保証します"
+"転送したファイルをチェックサムで検証します。時間はかかりますが、ビット単位で"
+"完全なコピーを保証します"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:348
 msgid "Parallel transfers"
@@ -10949,8 +10943,8 @@ msgid ""
 "How long to wait after the last detected file change before syncing a job "
 "with \"Watch for Changes\" enabled — default per job unless overridden"
 msgstr ""
-"「変更を監視」が有効なジョブで、最後にファイルの変更を検出してから同期するま"
-"での待機時間。個別に設定しない限り、各ジョブの既定値になります"
+"「変更を監視」が有効なジョブで、最後にファイルが変更されてから同期するまでの"
+"待機時間です。個別に設定していないすべてのジョブに適用されます"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:367
 msgid "Watch mode max wait (ms)"
@@ -10962,8 +10956,8 @@ msgid ""
 "triggered sync — guarantees a sync still runs periodically during a "
 "sustained storm of changes"
 msgstr ""
-"ファイルの変更が続くときに、監視による同期を延期できる時間の上限。大量の変更"
-"が続いている間も、定期的に同期が実行されるようにします"
+"ファイルの変更が続くときに、監視による同期を延期できる最長時間です。この時間"
+"を過ぎると、変更が続いていても同期します"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:375
 msgid "Activity Log"
@@ -11172,7 +11166,7 @@ msgstr "ローカル"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:306
 msgid "Navigate back to the previous directory in history"
-msgstr "履歴の前のディレクトリに戻ります"
+msgstr "前のディレクトリに戻ります"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:313
 msgid "Navigate up to the parent directory"
@@ -11180,7 +11174,7 @@ msgstr "親ディレクトリに移動します"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:329
 msgid "Reload the current directory listing from the remote"
-msgstr "現在のディレクトリの一覧をリモートから再読み込みします"
+msgstr "現在のディレクトリを再読み込みします"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:527
 #, c++-format

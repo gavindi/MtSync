@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.51\n"
+"Project-Id-Version: MtSync 0.9.52\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-31 09:13+1000\n"
 "PO-Revision-Date: 2026-09-07 10:31+1000\n"
@@ -157,8 +157,8 @@ msgid ""
 "**NB** this section needs updating for Azure Files - pull requests "
 "appreciated!"
 msgstr ""
-"**Hinweis:** Dieser Abschnitt muss für Azure Files noch aktualisiert werden "
-"– Pull Requests sind willkommen!"
+"**Hinweis:** Dieser Abschnitt muss für Azure Files noch aktualisiert werden. "
+"Pull Requests sind willkommen!"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:15
 msgid ""
@@ -426,7 +426,7 @@ msgid ""
 "responsiveness."
 msgstr ""
 "Ein HÖHERER Wert bedeutet MEHR Auflistungen pro Zeitfenster, nicht mehr "
-"Sicherheit: Werte über 19 lösen F7008 aus. Ein niedrigerer Wert schafft mehr "
+"Sicherheit. Werte über 19 lösen F7008 aus. Ein niedrigerer Wert schafft mehr "
 "Spielraum, macht das Auflisten aber träger."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:41
@@ -436,7 +436,7 @@ msgid ""
 "called \"My Authentication Tokens\". Click the Manage button to create one."
 msgstr ""
 "Ein dauerhaftes Authentifizierungstoken lässt sich in der Enterprise File "
-"Fabric erstellen: Im Dashboard des Benutzers gibt es unter „Security“ den "
+"Fabric erstellen. Im Dashboard des Benutzers gibt es unter „Security“ den "
 "Eintrag „My Authentication Tokens“. Klicken Sie dort auf „Manage“, um eines "
 "zu erstellen."
 
@@ -921,7 +921,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:119
 msgid "Auth Token from alternate authentication - optional (OS_AUTH_TOKEN)."
 msgstr ""
-"Auth-Token aus alternativer Authentifizierung - optional (OS_AUTH_TOKEN)."
+"Auth-Token aus alternativer Authentifizierung, optional (OS_AUTH_TOKEN)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:120
 msgid "Auth server URL."
@@ -932,8 +932,8 @@ msgid ""
 "AuthVersion - optional - set to (1,2,3) if your auth URL has no version "
 "(ST_AUTH_VERSION)."
 msgstr ""
-"AuthVersion - optional - auf (1,2,3) setzen, wenn Ihre Auth-URL keine "
-"Version enthält (ST_AUTH_VERSION)."
+"AuthVersion, optional. Auf (1,2,3) setzen, wenn Ihre Auth-URL keine Version "
+"enthält (ST_AUTH_VERSION)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:122
 msgid "Authentication URL for server (OS_AUTH_URL)."
@@ -1192,8 +1192,8 @@ msgstr "Blockgröße beim mehrteiligen Hochladen."
 msgid ""
 "Chunk size to upload files with - must be multiple of 320k (327,680 bytes)."
 msgstr ""
-"Blockgröße beim Hochladen von Dateien – muss ein Vielfaches von 320k "
-"(327.680 Bytes) sein."
+"Blockgröße beim Hochladen von Dateien. Muss ein Vielfaches von 320k (327.680 "
+"Bytes) sein."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:166
 msgid "Chunk size to use for uploading."
@@ -1404,7 +1404,7 @@ msgid ""
 "Copy is an asynchronous operation, specify timeout to wait for copy to "
 "succeed"
 msgstr ""
-"Kopieren ist ein asynchroner Vorgang; geben Sie an, wie lange auf den Erfolg "
+"Kopieren ist ein asynchroner Vorgang. Geben Sie an, wie lange auf den Erfolg "
 "gewartet wird"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:203
@@ -1693,7 +1693,7 @@ msgid ""
 "fail to download them."
 msgstr ""
 "Verwenden Sie diese Option **nicht**, wenn Sie Google-Dokumente "
-"herunterladen möchten – rclone kann sie dann nicht herunterladen."
+"herunterladen möchten. rclone kann sie sonst nicht herunterladen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:258
 msgid ""
@@ -1701,7 +1701,7 @@ msgid ""
 "will fail to download them."
 msgstr ""
 "Verwenden Sie diese Option **nicht**, wenn Sie exportierbare Dateien "
-"herunterladen möchten – rclone kann sie dann nicht herunterladen."
+"herunterladen möchten. rclone kann sie sonst nicht herunterladen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:259
 msgid "Do not escape URL metacharacters in path names."
@@ -1778,7 +1778,7 @@ msgstr "Nicht gleichzeitig env_auth setzen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:273
 msgid "Don't set this value - rclone will set it automatically."
-msgstr "Diesen Wert nicht setzen – rclone setzt ihn automatisch."
+msgstr "Diesen Wert nicht setzen. rclone setzt ihn automatisch."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:274
 msgid "Don't store MD5 checksum with object metadata."
@@ -2275,7 +2275,7 @@ msgid ""
 "able to provide data but your experience will be very stuttering."
 msgstr ""
 "Erhöhen Sie diesen Wert bei sehr langsamen Verbindungen so weit, bis der "
-"Datenstrom Daten liefern kann; die Wiedergabe wird aber stark stocken."
+"Datenstrom Daten liefern kann. Die Wiedergabe wird aber stark stocken."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:367
 msgid "Force the filesystem to report itself as case insensitive."
@@ -2299,7 +2299,7 @@ msgid ""
 "From Feb 2026 this flag will be set by default so this flag can be used for "
 "testing before then."
 msgstr ""
-"Ab Februar 2026 ist diese Option standardmäßig gesetzt; bis dahin kann sie "
+"Ab Februar 2026 ist diese Option standardmäßig gesetzt. Bis dahin kann sie "
 "zum Testen verwendet werden."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:372
@@ -2321,7 +2321,7 @@ msgid ""
 msgstr ""
 "GZIP (Stufen -2 bis 9):\n"
 "- -2 — nur Huffman-Kodierung. Nur verwenden, wenn Sie wissen, was Sie tun.\n"
-"- -1 (Standard) — empfohlen; entspricht Stufe 5.\n"
+"- -1 (Standard) — empfohlen, entspricht Stufe 5.\n"
 "- 0 — schaltet die Komprimierung ab.\n"
 "- 1–9 — stärkere Komprimierung auf Kosten der Geschwindigkeit. Mehr als 6 "
 "bringt meist kaum Vorteile."
@@ -2497,7 +2497,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:401
 msgid "How long to wait for the DB to be available - 0 is unlimited."
 msgstr ""
-"Wie lange auf die Verfügbarkeit der Datenbank gewartet wird – 0 bedeutet "
+"Wie lange auf die Verfügbarkeit der Datenbank gewartet wird. 0 bedeutet "
 "unbegrenzt."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:402
@@ -2708,7 +2708,7 @@ msgstr ""
 "Meldet der Download einer Datei den Fehler „This file has been identified as "
 "malware or spam and cannot be downloaded“ mit dem Code "
 "„cannotDownloadAbusiveFile“, bestätigen Sie mit dieser Option, dass Sie die "
-"Risiken kennen; rclone lädt die Datei dann trotzdem herunter."
+"Risiken kennen. rclone lädt die Datei dann trotzdem herunter."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:437
 msgid ""
@@ -2763,7 +2763,7 @@ msgid ""
 "and overwrite and to keep them indefinitely."
 msgstr ""
 "Ist lifecycle 0 (Standard), wird keine Lebenszyklusregel erstellt, und es "
-"gilt das Standardverhalten von B2: Beim Löschen und Überschreiben entstehen "
+"gilt das Standardverhalten von B2. Beim Löschen und Überschreiben entstehen "
 "Versionen, die unbegrenzt aufbewahrt werden."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:446
@@ -3050,7 +3050,7 @@ msgid ""
 "tiering blob to \"Hot\", \"Cool\" or \"Cold\"."
 msgstr ""
 "Ohne Angabe einer Zugriffsebene wendet rclone keine an. rclone setzt die "
-"Ebene beim Hochladen der Blobs; bei unveränderten Objekten hat eine neue "
+"Ebene beim Hochladen der Blobs. Bei unveränderten Objekten hat eine neue "
 "Zugriffsebene keine Wirkung. Liegen Blobs auf dem Remote in der Archivebene, "
 "sind Datenübertragungen von dort nicht möglich. Stellen Sie die Blobs zuerst "
 "wieder her, indem Sie sie auf „Hot“, „Cool“ oder „Cold“ setzen."
@@ -3174,8 +3174,8 @@ msgid ""
 "the provider setting what to apply, but you can override rclone's choice "
 "here."
 msgstr ""
-"Bei unset (Standard) richtet sich rclone nach dem eingestellten Anbieter; "
-"hier können Sie diese Wahl überschreiben."
+"Bei unset (Standard) richtet sich rclone nach dem eingestellten Anbieter. "
+"Hier können Sie diese Wahl überschreiben."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:498
 msgid ""
@@ -3432,7 +3432,7 @@ msgid ""
 "enough to stop them, at the cost of slowing down uploads."
 msgstr ""
 "Bei 500-Fehlern beim Hochladen genügt meist der Wert 2s, um sie zu "
-"verhindern; das Hochladen wird dadurch langsamer."
+"verhindern. Das Hochladen wird dadurch langsamer."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:530
 msgid ""
@@ -3564,9 +3564,9 @@ msgid ""
 "If you trust the source and want the setuid, setgid and sticky bits restored "
 "- for example when restoring a system backup made by rclone - set this flag."
 msgstr ""
-"Wenn Sie der Quelle vertrauen und die Bits setuid, setgid und sticky "
-"wiederherstellen möchten – etwa beim Wiederherstellen einer mit rclone "
-"erstellten Systemsicherung –, setzen Sie diese Option."
+"Setzen Sie diese Option, wenn Sie der Quelle vertrauen und die Bits setuid, "
+"setgid und sticky wiederherstellen möchten. Das ist zum Beispiel bei einer "
+"mit rclone erstellten Systemsicherung sinnvoll."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:546
 msgid ""
@@ -3589,7 +3589,7 @@ msgid ""
 "If you want rclone to be restricted to a particular folder you can fill it "
 "in - see the docs for more info."
 msgstr ""
-"Ausfüllen, um rclone auf einen bestimmten Ordner zu beschränken – mehr dazu "
+"Ausfüllen, um rclone auf einen bestimmten Ordner zu beschränken. Mehr dazu "
 "in der Dokumentation."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:549
@@ -3684,7 +3684,7 @@ msgid ""
 "etc.) operations and read operations (e.g. downloading) are supported in "
 "this mode. All other operations will be disabled."
 msgstr ""
-"In diesem Modus sind die Funktionen von rclone stark eingeschränkt: Nur "
+"In diesem Modus sind die Funktionen von rclone stark eingeschränkt. Nur "
 "Auflisten (ls, lsl usw.) und Lesen (z. B. Herunterladen) werden unterstützt. "
 "Alle anderen Vorgänge sind deaktiviert."
 
@@ -3875,7 +3875,7 @@ msgid ""
 "JWT Token Expiration time. Don't set this value - rclone will set it "
 "automatically"
 msgstr ""
-"Ablaufzeit des JWT-Tokens. Diesen Wert nicht setzen – rclone setzt ihn "
+"Ablaufzeit des JWT-Tokens. Diesen Wert nicht setzen. rclone setzt ihn "
 "automatisch"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:588
@@ -3883,7 +3883,7 @@ msgid ""
 "JWT Token for performing Shade FS operations. Don't set this value - rclone "
 "will set it automatically"
 msgstr ""
-"JWT-Token für Shade-FS-Vorgänge. Diesen Wert nicht setzen – rclone setzt ihn "
+"JWT-Token für Shade-FS-Vorgänge. Diesen Wert nicht setzen. rclone setzt ihn "
 "automatisch"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:589
@@ -4037,7 +4037,7 @@ msgid ""
 "Leave blank or set to false to enable hashing (recommended), set to true to "
 "disable hashing."
 msgstr ""
-"Leer lassen oder auf false setzen, um Hashing zu aktivieren (empfohlen); auf "
+"Leer lassen oder auf false setzen, um Hashing zu aktivieren (empfohlen). Auf "
 "true setzen, um es zu deaktivieren."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:620
@@ -4056,7 +4056,7 @@ msgstr "Leer lassen, um auf alle unverschlüsselten Bibliotheken zuzugreifen."
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:622
 msgid "Leave blank to use SAS URL or Emulator, otherwise it needs to be set."
 msgstr ""
-"Leer lassen, um eine SAS-URL oder den Emulator zu verwenden; andernfalls "
+"Leer lassen, um eine SAS-URL oder den Emulator zu verwenden. Andernfalls "
 "muss dies gesetzt sein."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:623
@@ -4068,8 +4068,8 @@ msgid ""
 "Leave blank to use SAS URL or connection string, otherwise it needs to be "
 "set."
 msgstr ""
-"Leer lassen, um eine SAS-URL oder Verbindungszeichenfolge zu verwenden; "
-"andernfalls muss dies gesetzt sein."
+"Leer lassen, um eine SAS-URL oder Verbindungszeichenfolge zu verwenden. "
+"Andernfalls muss dies gesetzt sein."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:625
 msgid "Leave blank to use SAS URL or connection string."
@@ -4094,7 +4094,7 @@ msgid ""
 msgstr ""
 "Leer lassen, um die gemeinsame client_id von rclone zu verwenden oder wenn "
 "Sie ein Dienstkonto nutzen. Die gemeinsame client_id wird eingestellt und "
-"funktioniert im Laufe von 2026 nicht mehr; es wird daher dringend empfohlen, "
+"funktioniert im Laufe von 2026 nicht mehr. Es wird daher dringend empfohlen, "
 "eine eigene zu erstellen. Wie das geht, steht unter https://rclone.org/drive/"
 "#making-your-own-client-id."
 
@@ -4166,22 +4166,22 @@ msgstr "Durch Leerzeichen getrennte Liste der Upstreams."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:641
 msgid "Location constraint - must be set to match the Region."
-msgstr "Standorteinschränkung – muss zur Region passen."
+msgstr "Standorteinschränkung. Muss zur Region passen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:642
 msgid "Location constraint - must match endpoint when using IBM Cloud Public."
-msgstr "Standorteinschränkung – muss bei IBM Cloud Public zum Endpunkt passen."
+msgstr "Standorteinschränkung. Muss bei IBM Cloud Public zum Endpunkt passen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:643
 msgid "Location constraint - must match endpoint."
-msgstr "Standorteinschränkung – muss zum Endpunkt passen."
+msgstr "Standorteinschränkung. Muss zum Endpunkt passen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:644
 msgid ""
 "Location constraint - the location where your bucket will be located and "
 "your data stored."
 msgstr ""
-"Standorteinschränkung – der Ort, an dem Ihr Bucket liegt und Ihre Daten "
+"Standorteinschränkung. Der Ort, an dem Ihr Bucket liegt und Ihre Daten "
 "gespeichert werden."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:645
@@ -4243,8 +4243,8 @@ msgid ""
 "Making this larger will improve performance, but note that each chunk is "
 "buffered in memory one per transfer."
 msgstr ""
-"Ein höherer Wert verbessert die Leistung; beachten Sie aber, dass pro "
-"Übertragung ein Block im Arbeitsspeicher gepuffert wird."
+"Ein höherer Wert verbessert die Leistung. Allerdings wird pro Übertragung "
+"ein Block im Arbeitsspeicher gepuffert."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:652
 msgid "Master Keys (internal use only)"
@@ -4483,7 +4483,7 @@ msgid ""
 msgstr ""
 "Normalerweise liest rclone die Größe von Medienelementen nicht, da das eine "
 "weitere Transaktion kostet. Zum Synchronisieren ist sie nicht nötig. rclone "
-"mount muss die Größe jedoch vor dem Lesen kennen; setzen Sie diese Option "
+"mount muss die Größe jedoch vor dem Lesen kennen. Setzen Sie diese Option "
 "daher, wenn Sie Medien über rclone mount lesen möchten."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:695
@@ -4630,7 +4630,7 @@ msgstr "Nicht alle SFTP-Server unterstützen dies."
 msgid ""
 "Not supported with connection_string auth - falls back to normal listing."
 msgstr ""
-"Wird mit connection_string-Authentifizierung nicht unterstützt – es wird "
+"Wird mit connection_string-Authentifizierung nicht unterstützt. Es wird "
 "normal aufgelistet."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:711
@@ -4639,9 +4639,9 @@ msgid ""
 "you've authenticated rclone with) seems to be enough so that the resource "
 "key is not needed."
 msgstr ""
-"Beachten Sie auch: Es scheint zu genügen, den Ordner einmal in der "
-"Weboberfläche zu öffnen (mit dem Benutzer, mit dem Sie rclone "
-"authentifiziert haben), damit der Ressourcenschlüssel nicht mehr nötig ist."
+"Es scheint auch zu genügen, den Ordner einmal in der Weboberfläche zu öffnen "
+"(mit dem Benutzer, mit dem Sie rclone authentifiziert haben), damit der "
+"Ressourcenschlüssel nicht mehr nötig ist."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:712
 msgid ""
@@ -4767,11 +4767,11 @@ msgid ""
 "\"members.read\" scope which it won't normally. This is needed to lookup a "
 "members email address into the internal ID that dropbox uses in the API."
 msgstr ""
-"Beachten Sie: Wenn Sie impersonate verwenden möchten, muss diese Option beim "
-"Ausführen von \"rclone config\" gesetzt sein, damit rclone den Scope "
-"\"members.read\" anfordert, was sonst nicht geschieht. Er wird benötigt, um "
-"die E-Mail-Adresse eines Mitglieds in die interne ID umzuwandeln, die "
-"Dropbox in der API verwendet."
+"Wenn Sie impersonate verwenden möchten, muss diese Option beim Ausführen von "
+"\"rclone config\" gesetzt sein, damit rclone den Scope \"members.read\" "
+"anfordert, was sonst nicht geschieht. Er wird benötigt, um die E-Mail-"
+"Adresse eines Mitglieds in die interne ID umzuwandeln, die Dropbox in der "
+"API verwendet."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:728
 msgid ""
@@ -4779,17 +4779,17 @@ msgid ""
 "flag is set when running \"rclone config\" as this will cause rclone to "
 "request the \"team_data.member\" scope which it won't normally."
 msgstr ""
-"Beachten Sie: Wenn Sie impersonate_admin verwenden möchten, muss diese "
-"Option beim Ausführen von \"rclone config\" gesetzt sein, damit rclone den "
-"Scope \"team_data.member\" anfordert, was sonst nicht geschieht."
+"Wenn Sie impersonate_admin verwenden möchten, muss diese Option beim "
+"Ausführen von \"rclone config\" gesetzt sein, damit rclone den Scope "
+"\"team_data.member\" anfordert, was sonst nicht geschieht."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:729
 msgid ""
 "Note that if your bucket isn't a valid DNS name, i.e. has '.' or '_' in, "
 "you'll need to set this to true."
 msgstr ""
-"Beachten Sie: Ist Ihr Bucket-Name kein gültiger DNS-Name, enthält er also "
-"'.' oder '_', müssen Sie dies auf true setzen."
+"Ist Ihr Bucket-Name kein gültiger DNS-Name, enthält er also '.' oder '_', "
+"müssen Sie dies auf true setzen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:730
 msgid ""
@@ -4814,7 +4814,7 @@ msgid ""
 "routine so this flag shouldn't normally be used."
 msgstr ""
 "Beachten Sie, dass rclone Dateinamen beim Synchronisieren mit Unicode-"
-"Normalisierung vergleicht; diese Option sollte daher normalerweise nicht "
+"Normalisierung vergleicht. Diese Option sollte daher normalerweise nicht "
 "verwendet werden."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:733
@@ -4839,8 +4839,8 @@ msgid ""
 "Note that setting the time will still set the modified time so this is only "
 "useful for reading."
 msgstr ""
-"Beachten Sie, dass beim Setzen der Zeit weiterhin die Änderungszeit gesetzt "
-"wird; dies ist also nur beim Lesen nützlich."
+"Beim Setzen der Zeit wird weiterhin die Änderungszeit gesetzt. Dies ist also "
+"nur beim Lesen nützlich."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:736
 msgid ""
@@ -4864,8 +4864,8 @@ msgid ""
 "Note that these chunks are buffered in memory so increasing them will "
 "increase memory use."
 msgstr ""
-"Beachten Sie, dass diese Blöcke im Arbeitsspeicher gepuffert werden; ein "
-"höherer Wert erhöht daher den Speicherverbrauch."
+"Diese Blöcke werden im Arbeitsspeicher gepuffert. Ein höherer Wert erhöht "
+"daher den Speicherverbrauch."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:739
 msgid ""
@@ -4890,7 +4890,7 @@ msgid ""
 "don't document so it may break in the future."
 msgstr ""
 "Beachten Sie, dass diese Erkennung auf Fehlertexten beruht, die Google nicht "
-"dokumentiert; sie kann daher künftig versagen."
+"dokumentiert. Sie kann daher künftig versagen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:742
 msgid ""
@@ -4924,8 +4924,8 @@ msgid ""
 "Note that this is stored in memory per transfer, so increasing it will "
 "increase memory usage."
 msgstr ""
-"Beachten Sie, dass dies pro Übertragung im Arbeitsspeicher gehalten wird; "
-"ein höherer Wert erhöht daher den Speicherverbrauch."
+"Dies wird pro Übertragung im Arbeitsspeicher gehalten. Ein höherer Wert "
+"erhöht daher den Speicherverbrauch."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:746
 msgid ""
@@ -4954,9 +4954,8 @@ msgid ""
 "shared-folders can be omitted after the first use of a particular shared "
 "folder."
 msgstr ""
-"Beachten Sie, dass der freigegebene Ordner danach eingehängt bleibt; --"
-"dropbox-shared-folders kann daher nach der ersten Verwendung eines Ordners "
-"entfallen."
+"Der freigegebene Ordner bleibt danach eingehängt. --dropbox-shared-folders "
+"kann daher nach der ersten Verwendung eines Ordners entfallen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:750
 msgid ""
@@ -4979,8 +4978,8 @@ msgid ""
 "Note that when using this no file write operations are permitted, so you "
 "can't upload files or delete them."
 msgstr ""
-"Beachten Sie, dass dabei keine Schreibvorgänge möglich sind; Sie können also "
-"keine Dateien hochladen oder löschen."
+"Dabei sind keine Schreibvorgänge möglich. Sie können also keine Dateien "
+"hochladen oder löschen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:753
 msgid ""
@@ -5167,7 +5166,7 @@ msgid ""
 "OneDrive personal accounts do not support the permanentDelete API, it only "
 "applies to OneDrive for Business and SharePoint document libraries."
 msgstr ""
-"Private OneDrive-Konten unterstützen die permanentDelete-API nicht; sie gilt "
+"Private OneDrive-Konten unterstützen die permanentDelete-API nicht. Sie gilt "
 "nur für OneDrive for Business und SharePoint-Dokumentbibliotheken."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:781
@@ -5241,12 +5240,12 @@ msgid ""
 "Optional - needed only for list/create/delete buckets - see your developer "
 "console."
 msgstr ""
-"Optional – nur zum Auflisten/Erstellen/Löschen von Buckets nötig – siehe "
-"Ihre Entwicklerkonsole."
+"Optional, nur zum Auflisten/Erstellen/Löschen von Buckets nötig. Siehe Ihre "
+"Entwicklerkonsole."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:794
 msgid "Optional - needed only for requester pays."
-msgstr "Optional – nur für „Requester Pays“ nötig."
+msgstr "Optional, nur für „Requester Pays“ nötig."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:795
 msgid "Optional but recommended. Should be different to the previous password."
@@ -5636,7 +5635,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:861
 msgid "Reason is that preliminary hashing can exhaust your RAM or disk space."
 msgstr ""
-"Der Grund: Vorheriges Hashen kann Arbeitsspeicher oder Festplattenplatz "
+"Vorheriges Hashen kann nämlich Arbeitsspeicher oder Festplattenplatz "
 "erschöpfen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:862
@@ -5647,7 +5646,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:863
 msgid "Region name - optional (OS_REGION_NAME)."
-msgstr "Name der Region - optional (OS_REGION_NAME)."
+msgstr "Name der Region, optional (OS_REGION_NAME)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:864
 msgid "Region to connect to."
@@ -5658,7 +5657,7 @@ msgid ""
 "Region to connect to. - the location where your bucket will be created and "
 "your data stored. Need bo be same with your endpoint."
 msgstr ""
-"Region, zu der verbunden wird – der Ort, an dem Ihr Bucket erstellt wird und "
+"Region, zu der verbunden wird. Der Ort, an dem Ihr Bucket erstellt wird und "
 "Ihre Daten gespeichert werden. Muss zu Ihrem Endpunkt passen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:866
@@ -6589,7 +6588,7 @@ msgid ""
 "setting."
 msgstr ""
 "Bei manchen Anbietern (z. B. AWS, Aliyun OSS, Netease COS oder Tencent COS) "
-"muss dies false sein – rclone stellt das je nach Anbieter automatisch ein."
+"muss dies false sein. rclone stellt das je nach Anbieter automatisch ein."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1029
 msgid ""
@@ -6600,7 +6599,7 @@ msgid ""
 msgstr ""
 "Manche Anbieter unterstützen URL-kodierte Auflistungen. Wo verfügbar, ist "
 "das bei Steuerzeichen in Dateinamen zuverlässiger. Bei unset (Standard) "
-"richtet sich rclone nach dem eingestellten Anbieter; hier können Sie diese "
+"richtet sich rclone nach dem eingestellten Anbieter. Hier können Sie diese "
 "Wahl überschreiben."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1030
@@ -6735,7 +6734,7 @@ msgstr "Verbindungszeichenfolge des Speichers."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1050
 msgid "Storage URL - optional (OS_STORAGE_URL)."
-msgstr "Speicher-URL - optional (OS_STORAGE_URL)."
+msgstr "Speicher-URL, optional (OS_STORAGE_URL)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1051
 msgid "String format of chunk file names."
@@ -6813,7 +6812,7 @@ msgid ""
 "Swift cannot transparently store files bigger than 5 GiB and rclone will "
 "chunk files larger than `chunk_size` (default 5 GiB) in order to upload them."
 msgstr ""
-"Swift kann Dateien über 5 GiB nicht direkt speichern; rclone teilt Dateien, "
+"Swift kann Dateien über 5 GiB nicht direkt speichern. rclone teilt Dateien, "
 "die größer als `chunk_size` (Standard 5 GiB) sind, zum Hochladen in Blöcke "
 "auf."
 
@@ -6857,20 +6856,20 @@ msgid ""
 "Tenant ID - optional for v1 auth, this or tenant required otherwise "
 "(OS_TENANT_ID)."
 msgstr ""
-"Mandanten-ID - optional bei v1-Authentifizierung, sonst ist diese oder der "
+"Mandanten-ID, optional bei v1-Authentifizierung. Sonst ist diese oder der "
 "Mandant erforderlich (OS_TENANT_ID)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1071
 msgid "Tenant domain - optional (v3 auth) (OS_PROJECT_DOMAIN_NAME)."
 msgstr ""
-"Mandantendomäne - optional (v3-Authentifizierung) (OS_PROJECT_DOMAIN_NAME)."
+"Mandantendomäne, optional (v3-Authentifizierung) (OS_PROJECT_DOMAIN_NAME)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1072
 msgid ""
 "Tenant name - optional for v1 auth, this or tenant_id required otherwise "
 "(OS_TENANT_NAME or OS_PROJECT_NAME)."
 msgstr ""
-"Mandantenname - optional bei v1-Authentifizierung, sonst ist dieser oder "
+"Mandantenname, optional bei v1-Authentifizierung. Sonst ist dieser oder "
 "tenant_id erforderlich (OS_TENANT_NAME oder OS_PROJECT_NAME)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1073
@@ -7058,8 +7057,8 @@ msgid ""
 "window cap. A folder listed only a handful of times (the common case - a "
 "sync re-listing one directory a few times then moving on) never waits."
 msgstr ""
-"Der Burst wird von --zoho-list-folder-limit abgezogen; ein höherer Wert "
-"erhöht also nie die Gesamtzahl pro Zeitfenster: So viele Auflistungen dürfen "
+"Der Burst wird von --zoho-list-folder-limit abgezogen. Ein höherer Wert "
+"erhöht also nie die Gesamtzahl pro Zeitfenster. So viele Auflistungen dürfen "
 "sofort erfolgen, die übrigen (limit - burst) liegen window/(limit - burst) "
 "auseinander. An jeder Fenstergrenze steht der Burst WIEDER BEREIT, sodass "
 "anhaltendes Auflisten in jedem Fenster einen neuen Burst erhält, während ein "
@@ -7078,7 +7077,7 @@ msgid ""
 msgstr ""
 "Der Cache ist derzeit für den Fall ausgelegt, dass nur diese rclone-Instanz "
 "auf dem Mountpunkt arbeitet. Das Ereignissystem der Proton-API, das "
-"Änderungen auf dem Laufwerk meldet, ist noch nicht umgesetzt; Änderungen "
+"Änderungen auf dem Laufwerk meldet, ist noch nicht umgesetzt. Änderungen "
 "anderer Clients erscheinen daher nicht im Cache. Greifen mehrere Clients "
 "gleichzeitig auf denselben Mountpunkt zu, können also veraltete Daten im "
 "Cache liegen."
@@ -7161,7 +7160,7 @@ msgid ""
 "window of this length. A bare number is parsed as seconds (\"60\" = \"60s\")."
 msgstr ""
 "Der Standardwert 60s (angezeigt als 1m0s) entspricht dem tatsächlichen "
-"gleitenden Zeitfenster von Zoho: In jedem Fenster dieser Länge sind "
+"gleitenden Zeitfenster von Zoho. In jedem Fenster dieser Länge sind "
 "höchstens --zoho-list-folder-limit Auflistungen eines Ordners erlaubt. Eine "
 "bloße Zahl gilt als Sekunden (\"60\" = \"60s\")."
 
@@ -7203,7 +7202,7 @@ msgid ""
 "The flag leave_parts_on_error must be true to resume and optimize to skip "
 "parts that were already uploaded successfully."
 msgstr ""
-"Zum Fortsetzen muss leave_parts_on_error true sein; bereits erfolgreich "
+"Zum Fortsetzen muss leave_parts_on_error true sein. Bereits erfolgreich "
 "hochgeladene Teile werden dann übersprungen."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1119
@@ -7213,7 +7212,7 @@ msgid ""
 "provides a JSON dump of this format."
 msgstr ""
 "Das Format der Labels ist in der Drive-API-Dokumentation unter https://"
-"developers.google.com/drive/api/reference/rest/v3/Label beschrieben – rclone "
+"developers.google.com/drive/api/reference/rest/v3/Label beschrieben. rclone "
 "gibt es einfach als JSON aus."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1120
@@ -7321,8 +7320,7 @@ msgstr "Passwort für die Authentifizierung bei Files.com."
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1138
 msgid "The plex token for authentication - auto set normally."
 msgstr ""
-"Plex-Token für die Authentifizierung – wird normalerweise automatisch "
-"gesetzt."
+"Plex-Token für die Authentifizierung. Wird normalerweise automatisch gesetzt."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1139
 msgid "The remote name is used as the DB file name."
@@ -7433,7 +7431,7 @@ msgstr ""
 "Es gibt zwei Platzhalter: den Basisnamen der Datei (*) und die Blocknummer "
 "(#...). Es muss genau ein Sternchen und mindestens ein Rautezeichen geben, "
 "mehrere stehen direkt hintereinander. Hat die Blocknummer weniger Stellen "
-"als Rautezeichen, wird sie links mit Nullen aufgefüllt; hat sie mehr, bleibt "
+"als Rautezeichen, wird sie links mit Nullen aufgefüllt. Hat sie mehr, bleibt "
 "sie unverändert. Mögliche Blockdateien, deren Name nicht zum Format passt, "
 "werden ignoriert."
 
@@ -7616,7 +7614,7 @@ msgid ""
 "This adds extra API calls per object, so only enable if your provider "
 "requires it."
 msgstr ""
-"Dies verursacht zusätzliche API-Aufrufe pro Objekt; aktivieren Sie es nur, "
+"Dies verursacht zusätzliche API-Aufrufe pro Objekt. Aktivieren Sie es nur, "
 "wenn Ihr Anbieter es erfordert."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1188
@@ -7760,7 +7758,7 @@ msgstr ""
 "begrenzt sie auf 32768 Bytes (32k), den Standardwert. Viele Server "
 "unterstützen aber größere Werte, meist bis zu einer Gesamtpaketgröße von "
 "256k, und ein höherer Wert beschleunigt Übertragungen bei hoher Latenz "
-"erheblich. Dazu gehört OpenSSH; dort funktioniert zum Beispiel 255k gut und "
+"erheblich. Dazu gehört OpenSSH. Dort funktioniert zum Beispiel 255k gut und "
 "lässt genug Platz für den Overhead innerhalb der Gesamtpaketgröße von 256k."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1205
@@ -7921,7 +7919,7 @@ msgid ""
 "folders, or a folder listed fewer than --zoho-list-folder-burst times, never "
 "are."
 msgstr ""
-"Dies ist eine echte Obergrenze pro Zeitfenster für jedes Zugriffsmuster: Zu "
+"Dies ist eine echte Obergrenze pro Zeitfenster für jedes Zugriffsmuster. Zu "
 "Beginn jedes Fensters laufen --zoho-list-folder-burst Auflistungen direkt "
 "nacheinander durch (der Burst steht an jeder Fenstergrenze wieder bereit), "
 "die übrigen liegen --zoho-list-folder-window/(limit - burst) auseinander "
@@ -7938,7 +7936,7 @@ msgid ""
 "modification time after the upload Onedrive creates a new version."
 msgstr ""
 "Dies ist standardmäßig deaktiviert, weil einteiliges Hochladen bei OneDrive "
-"Business doppelten Speicherplatz belegt: Wenn rclone nach dem Hochladen die "
+"Business doppelten Speicherplatz belegt. Wenn rclone nach dem Hochladen die "
 "Änderungszeit setzt, erstellt OneDrive eine neue Version."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1222
@@ -7969,8 +7967,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1225
 msgid "This is not normally used - use oauth instead."
-msgstr ""
-"Dies wird normalerweise nicht verwendet – nutzen Sie stattdessen OAuth."
+msgstr "Dies wird normalerweise nicht verwendet. Nutzen Sie stattdessen OAuth."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1226
 msgid ""
@@ -8076,7 +8073,7 @@ msgid ""
 "several calls fire at once after an idle gap, which can trigger synchronized "
 "clusters of 429 errors."
 msgstr ""
-"Dies ist die Kapazität des Token-Buckets. Lassen Sie sie bei Zoho auf 1: Ein "
+"Dies ist die Kapazität des Token-Buckets. Lassen Sie sie bei Zoho auf 1. Ein "
 "Burst > 1 erlaubt nach einer Pause mehrere Aufrufe auf einmal, was gehäufte "
 "429-Fehler auslösen kann."
 
@@ -8173,7 +8170,7 @@ msgid ""
 "password. See the Configuration section in the docs for how to make an app "
 "password."
 msgstr ""
-"Dies muss ein App-Passwort sein – rclone funktioniert nicht mit Ihrem "
+"Dies muss ein App-Passwort sein. rclone funktioniert nicht mit Ihrem "
 "normalen Passwort. Wie Sie ein App-Passwort erstellen, steht in der "
 "Dokumentation im Abschnitt „Configuration“."
 
@@ -8205,7 +8202,7 @@ msgid ""
 "a directory must be enforced server side (for example with a chroot jail or "
 "restricted permissions)."
 msgstr ""
-"Dies betrifft nur das Auflisten: Symbolische Links und andere nicht reguläre "
+"Dies betrifft nur das Auflisten. Symbolische Links und andere nicht reguläre "
 "Dateien erscheinen nicht in Verzeichnislisten. Es ist keine "
 "Sicherheitsmaßnahme und verhindert nicht, dass Schreibvorgänge symbolischen "
 "Links auf dem Server folgen. Ein SFTP-Konto muss serverseitig auf ein "
@@ -8343,7 +8340,7 @@ msgid ""
 "about - please make a bug report if not."
 msgstr ""
 "Dies sollte für alle rclone bekannten Anbieter automatisch richtig gesetzt "
-"werden – andernfalls melden Sie bitte einen Fehler."
+"werden. Falls nicht, melden Sie bitte einen Fehler."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1271
 msgid ""
@@ -8662,7 +8659,7 @@ msgid ""
 "inconsistent, some return `AlreadyOwnedByYou`, some return "
 "`BucketAlreadyExists` and some return no error at all."
 msgstr ""
-"Leider setzen S3-Klone dies nicht einheitlich um: Manche geben "
+"Leider setzen S3-Klone dies nicht einheitlich um. Manche geben "
 "`AlreadyOwnedByYou` zurück, manche `BucketAlreadyExists` und manche gar "
 "keinen Fehler."
 
@@ -8836,12 +8833,12 @@ msgid ""
 "User ID to log in - optional - most swift systems use user and leave this "
 "blank (v3 auth) (OS_USER_ID)."
 msgstr ""
-"Benutzer-ID für die Anmeldung - optional - die meisten Swift-Systeme "
-"verwenden user, dann leer lassen (v3-Authentifizierung) (OS_USER_ID)."
+"Benutzer-ID für die Anmeldung, optional. Die meisten Swift-Systeme verwenden "
+"user, dann leer lassen (v3-Authentifizierung) (OS_USER_ID)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1348
 msgid "User domain - optional (v3 auth) (OS_USER_DOMAIN_NAME)"
-msgstr "Benutzerdomäne - optional (v3-Authentifizierung) (OS_USER_DOMAIN_NAME)"
+msgstr "Benutzerdomäne, optional (v3-Authentifizierung) (OS_USER_DOMAIN_NAME)"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1349
 msgid "User name (usually an email address)"
@@ -8910,7 +8907,7 @@ msgid ""
 "shouldn't be necessary except in exceptional circumstances or for testing."
 msgstr ""
 "rclone-Versionen < 1.59 laden einteilige Objekte mit vorsignierten Anfragen "
-"hoch; true aktiviert dieses Verhalten wieder. Das sollte nur in "
+"hoch. true aktiviert dieses Verhalten wieder. Das sollte nur in "
 "Ausnahmefällen oder zum Testen nötig sein."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1363
@@ -8972,7 +8969,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1370
 msgid "Web API login token - set automatically."
-msgstr "Anmeldetoken der Web-API – wird automatisch gesetzt."
+msgstr "Anmeldetoken der Web-API. Wird automatisch gesetzt."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1371
 msgid "What should copy do if file checksum is mismatched or invalid."
@@ -9136,7 +9133,7 @@ msgid ""
 "different accounts you will have to create the labels in advance and use the "
 "metadata mapper to translate the IDs between the two accounts."
 msgstr ""
-"Beim Setzen von Labels müssen Label und Felder bereits existieren – rclone "
+"Beim Setzen von Labels müssen Label und Felder bereits existieren. rclone "
 "erstellt sie nicht. Wenn Sie Labels zwischen zwei Konten übertragen, müssen "
 "Sie sie also vorher anlegen und die IDs mit dem Metadata Mapper umsetzen."
 
@@ -9330,8 +9327,8 @@ msgid ""
 "Widen it (or lower the limit) for a bigger safety margin; the sustained "
 "spacing between same-folder listings is window/(limit - burst)."
 msgstr ""
-"Vergrößern Sie das Fenster (oder senken Sie das Limit) für mehr Spielraum; "
-"der dauerhafte Abstand zwischen Auflistungen desselben Ordners beträgt "
+"Vergrößern Sie das Fenster (oder senken Sie das Limit) für mehr Spielraum. "
+"Der dauerhafte Abstand zwischen Auflistungen desselben Ordners beträgt "
 "window/(limit - burst)."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1413
@@ -9381,7 +9378,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1418
 msgid "Yandex support recommend a value of 1.5s - 3s."
-msgstr "Der Yandex-Support empfiehlt einen Wert von 1.5s - 3s."
+msgstr "Der Yandex-Support empfiehlt einen Wert von 1.5s bis 3s."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1419
 msgid ""
@@ -9600,12 +9597,12 @@ msgid ""
 "window and the 20th fails, which the defaults (19 per 60s) model exactly."
 msgstr ""
 "Zoho WorkDrive begrenzt die Rate seiner Auflistungs-API (GET files/{id}/"
-"files) PRO Ordner, unabhängig von --zoho-tpslimit: Wird ein Ordner in kurzer "
+"files) PRO Ordner, unabhängig von --zoho-tpslimit. Wird ein Ordner in kurzer "
 "Zeit zu oft aufgelistet, folgt HTTP 429 (Fehler F7008) mit einer Retry-After-"
 "Sperre von mehreren Minuten. Eine enge Abfrageschleife kann das auch bei "
 "niedriger Gesamtrate auslösen. Messungen im Betrieb zeigen, dass Zoho ~19 "
 "Auflistungen eines Ordners in jedem gleitenden Fenster von ~60s zulässt und "
-"die 20. fehlschlägt; genau das bilden die Standardwerte (19 pro 60s) ab."
+"die 20. fehlschlägt. Genau das bilden die Standardwerte (19 pro 60s) ab."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1447
 msgid "Zoho region to connect to."
@@ -9662,7 +9659,7 @@ msgstr ""
 msgid ""
 "region - the location where your bucket will be created and your data stored."
 msgstr ""
-"Region – der Ort, an dem Ihr Bucket erstellt wird und Ihre Daten gespeichert "
+"Region. Der Ort, an dem Ihr Bucket erstellt wird und Ihre Daten gespeichert "
 "werden."
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1455
@@ -9746,8 +9743,8 @@ msgid ""
 "Open a browser window to sign in and grant rclone access to this storage "
 "provider via OAuth"
 msgstr ""
-"Ein Browserfenster öffnen, um sich anzumelden und rclone über OAuth Zugriff "
-"auf diesen Speicheranbieter zu gewähren"
+"Öffnet ein Browserfenster, in dem Sie sich anmelden und rclone über OAuth "
+"Zugriff auf diesen Speicheranbieter geben."
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:271
 msgid "Options"
@@ -9769,7 +9766,7 @@ msgstr "Speichern"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:293
 msgid "Save the remote configuration and return to the remotes list"
-msgstr "Remote-Konfiguration speichern und zur Remote-Liste zurückkehren"
+msgstr "Speichert das Remote und kehrt zur Remote-Liste zurück."
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:297
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
@@ -9787,7 +9784,7 @@ msgstr "Abbrechen"
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:298
 msgid "Discard all unsaved changes and return to the remotes list"
 msgstr ""
-"Alle ungespeicherten Änderungen verwerfen und zur Remote-Liste zurückkehren"
+"Verwirft alle ungespeicherten Änderungen und kehrt zur Remote-Liste zurück."
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:360
 msgid "Authorize"
@@ -9799,7 +9796,7 @@ msgstr "Warten…"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:470
 msgid "Browser opened — complete sign-in to continue..."
-msgstr "Browser geöffnet — Anmeldung abschließen, um fortzufahren…"
+msgstr "Browser geöffnet. Schließen Sie die Anmeldung ab, um fortzufahren…"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:483
 msgid "Authorized"
@@ -9847,7 +9844,7 @@ msgstr "Konfigurierte Remotes"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:132
 msgid "Add a new remote storage location such as Google Drive, S3, or SFTP"
-msgstr "Neuen entfernten Speicherort wie Google Drive, S3 oder SFTP hinzufügen"
+msgstr "Fügt einen neuen Speicherort wie Google Drive, S3 oder SFTP hinzu."
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:139
 msgid "No Remotes Configured"
@@ -9864,14 +9861,12 @@ msgstr "Remotes"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:226
 msgid "Edit the connection settings for this remote storage location"
-msgstr "Verbindungseinstellungen für diesen entfernten Speicherort bearbeiten"
+msgstr "Bearbeitet die Verbindungseinstellungen dieses Speicherorts."
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:239
 msgid ""
 "Permanently remove this remote storage location from rclone's configuration"
-msgstr ""
-"Diesen entfernten Speicherort dauerhaft aus der rclone-Konfiguration "
-"entfernen"
+msgstr "Entfernt diesen Speicherort endgültig aus der rclone-Konfiguration."
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:291
 msgid "New Remote"
@@ -9895,8 +9890,8 @@ msgid ""
 "Copy files from the source pane to the destination pane, creating a new "
 "rclone Copy job"
 msgstr ""
-"Dateien vom Quellbereich in den Zielbereich kopieren und einen neuen rclone-"
-"Kopierauftrag erstellen"
+"Kopiert Dateien vom Quellbereich in den Zielbereich. Dafür wird ein neuer "
+"Kopierauftrag erstellt."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:85
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:253
@@ -9913,8 +9908,8 @@ msgid ""
 "Move files from the source pane to the destination and delete them from the "
 "source, creating a new rclone Move job"
 msgstr ""
-"Dateien vom Quellbereich zum Ziel verschieben und aus der Quelle löschen, "
-"wodurch ein neuer rclone-Verschiebeauftrag erstellt wird"
+"Verschiebt Dateien vom Quellbereich in den Zielbereich und löscht sie aus "
+"der Quelle. Dafür wird ein neuer Verschiebeauftrag erstellt."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:93
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:184
@@ -9929,9 +9924,8 @@ msgid ""
 "Synchronise the source directory with the destination, making it an exact "
 "mirror; files deleted from the source are also removed from the destination"
 msgstr ""
-"Das Quellverzeichnis mit dem Ziel synchronisieren, sodass ein exaktes "
-"Spiegelbild entsteht; aus der Quelle gelöschte Dateien werden auch aus dem "
-"Ziel entfernt"
+"Gleicht das Ziel exakt an die Quelle an. Dateien, die in der Quelle fehlen, "
+"werden im Ziel gelöscht."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:101
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:187
@@ -9946,7 +9940,8 @@ msgid ""
 "Mount the source remote as a local filesystem at the destination path using "
 "rclone mount"
 msgstr ""
-"Das Quell-Remote mit rclone mount als lokales Dateisystem am Zielpfad mounten"
+"Mountet das Quell-Remote mit rclone mount als lokales Dateisystem am "
+"Zielpfad."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:109
 msgid "Swap ↔"
@@ -9955,9 +9950,7 @@ msgstr "Tauschen ↔"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:110
 msgid ""
 "Swap the left (source) and right (destination) panes so they exchange roles"
-msgstr ""
-"Linken (Quelle) und rechten (Ziel) Bereich tauschen, sodass sie die Rollen "
-"wechseln"
+msgstr "Vertauscht Quelle (links) und Ziel (rechts)."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:131
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:398
@@ -9972,8 +9965,8 @@ msgid ""
 "Permanently delete the selected files or folders in the active pane — this "
 "action cannot be undone"
 msgstr ""
-"Die ausgewählten Dateien oder Ordner im aktiven Bereich dauerhaft löschen — "
-"diese Aktion kann nicht rückgängig gemacht werden"
+"Löscht die ausgewählten Dateien oder Ordner im aktiven Bereich endgültig. "
+"Das lässt sich nicht rückgängig machen."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:141
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:142
@@ -9986,9 +9979,9 @@ msgid ""
 "highlighting files that are unique to one side, identical, or differ in "
 "content"
 msgstr ""
-"Eine Seite-an-Seite-Vergleich der Quell- und Zielverzeichnisse öffnen, die "
-"Dateien hervorhebt, die nur auf einer Seite vorhanden, identisch oder "
-"inhaltlich unterschiedlich sind"
+"Vergleicht Quell- und Zielverzeichnis nebeneinander. Hervorgehoben wird, "
+"welche Dateien nur auf einer Seite vorhanden, gleich oder inhaltlich "
+"verschieden sind."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:150
 msgid "Create"
@@ -10000,8 +9993,7 @@ msgstr "Neuer Ordner"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:160
 msgid "Create a new folder at the current location in the active pane"
-msgstr ""
-"Am aktuellen Speicherort im aktiven Bereich einen neuen Ordner erstellen"
+msgstr "Erstellt im aktiven Bereich einen neuen Ordner."
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:163
 msgid "Folder name"
@@ -10092,8 +10084,8 @@ msgid ""
 "Permanently delete the selected files from the source directory — this "
 "cannot be undone"
 msgstr ""
-"Die ausgewählten Dateien aus dem Quellverzeichnis dauerhaft löschen — dies "
-"kann nicht rückgängig gemacht werden"
+"Löscht die ausgewählten Dateien endgültig aus dem Quellverzeichnis. Das "
+"lässt sich nicht rückgängig machen."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:215
 msgid "Copy →"
@@ -10102,46 +10094,42 @@ msgstr "Kopieren →"
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:217
 msgid "Copy the selected source-only files into the destination directory"
 msgstr ""
-"Die ausgewählten nur in der Quelle vorhandenen Dateien in das "
-"Zielverzeichnis kopieren"
+"Kopiert die ausgewählten Dateien, die nur in der Quelle vorhanden sind, in "
+"das Zielverzeichnis."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:234
 msgid ""
 "Toggle visibility of files that exist only in the source (left pane) and are "
 "absent from the destination"
 msgstr ""
-"Sichtbarkeit der Dateien umschalten, die nur in der Quelle (linker Bereich) "
-"vorhanden und im Ziel nicht enthalten sind"
+"Blendet Dateien ein oder aus, die nur in der Quelle (links) vorhanden sind."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:240
 msgid ""
 "Toggle visibility of files that exist only in the destination (right pane) "
 "and are absent from the source"
-msgstr ""
-"Sichtbarkeit der Dateien umschalten, die nur im Ziel (rechter Bereich) "
-"vorhanden und in der Quelle nicht enthalten sind"
+msgstr "Blendet Dateien ein oder aus, die nur im Ziel (rechts) vorhanden sind."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:246
 msgid ""
 "Toggle visibility of files that are identical in both source and destination"
-msgstr ""
-"Sichtbarkeit der Dateien umschalten, die in Quelle und Ziel identisch sind"
+msgstr "Blendet Dateien ein oder aus, die in Quelle und Ziel gleich sind."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:252
 msgid ""
 "Toggle visibility of files present in both directories whose content or size "
 "differs"
 msgstr ""
-"Sichtbarkeit der Dateien umschalten, die in beiden Verzeichnissen vorhanden "
-"sind, deren Inhalt oder Größe sich jedoch unterscheidet"
+"Blendet Dateien ein oder aus, die in beiden Verzeichnissen vorhanden sind, "
+"sich aber in Inhalt oder Größe unterscheiden."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:258
 msgid ""
 "Toggle visibility of files that could not be compared due to a read or "
 "permission error"
 msgstr ""
-"Sichtbarkeit der Dateien umschalten, die wegen eines Lese- oder "
-"Berechtigungsfehlers nicht verglichen werden konnten"
+"Blendet Dateien ein oder aus, die wegen eines Lese- oder "
+"Berechtigungsfehlers nicht verglichen werden konnten."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:275
 msgid "← Copy"
@@ -10150,16 +10138,16 @@ msgstr "← Kopieren"
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:277
 msgid "Copy the selected destination-only files back into the source directory"
 msgstr ""
-"Die ausgewählten nur im Ziel vorhandenen Dateien zurück in das "
-"Quellverzeichnis kopieren"
+"Kopiert die ausgewählten Dateien, die nur im Ziel vorhanden sind, zurück in "
+"das Quellverzeichnis."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:284
 msgid ""
 "Permanently delete the selected files from the destination directory — this "
 "cannot be undone"
 msgstr ""
-"Die ausgewählten Dateien aus dem Zielverzeichnis dauerhaft löschen — dies "
-"kann nicht rückgängig gemacht werden"
+"Löscht die ausgewählten Dateien endgültig aus dem Zielverzeichnis. Das lässt "
+"sich nicht rückgängig machen."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:313
 msgid "Running dry run…"
@@ -10175,19 +10163,19 @@ msgstr "Große Scans können lange dauern"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:326
 msgid "Cancel the dry run and close this dialog"
-msgstr "Den Probelauf abbrechen und diesen Dialog schließen"
+msgstr "Bricht den Probelauf ab und schließt diesen Dialog."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:327
 msgid "Cancel the comparison scan and close this dialog"
-msgstr "Den Vergleichs-Scan abbrechen und diesen Dialog schließen"
+msgstr "Bricht den Vergleich ab und schließt diesen Dialog."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:363
 msgid "Show the previous page of comparison results"
-msgstr "Vorherige Seite der Vergleichsergebnisse anzeigen"
+msgstr "Zeigt die vorherige Seite der Vergleichsergebnisse."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:375
 msgid "Show the next page of comparison results"
-msgstr "Nächste Seite der Vergleichsergebnisse anzeigen"
+msgstr "Zeigt die nächste Seite der Vergleichsergebnisse."
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:400
 msgid "Nothing to Do"
@@ -10384,8 +10372,7 @@ msgid ""
 "Simulate the transfer without moving or modifying any files — useful for "
 "previewing what would change before committing"
 msgstr ""
-"Den Transfer simulieren, ohne Dateien zu verschieben oder zu verändern — "
-"nützlich, um vorab zu sehen, was sich ändern würde"
+"Zeigt, was sich ändern würde, ohne Dateien zu verschieben oder zu verändern."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:245
 msgid "Bi-directional sync"
@@ -10396,8 +10383,8 @@ msgid ""
 "Synchronise changes in both directions so that new or modified files on "
 "either side are propagated to the other; uses rclone bisync"
 msgstr ""
-"Änderungen in beide Richtungen synchronisieren, sodass neue oder geänderte "
-"Dateien auf beiden Seiten übertragen werden; verwendet rclone bisync"
+"Überträgt neue und geänderte Dateien in beide Richtungen. Dafür wird rclone "
+"bisync verwendet."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:253
 msgid "Force Deletes"
@@ -10411,12 +10398,12 @@ msgid ""
 "intervene manually. Enabling this removes that protection entirely, "
 "including for large accidental deletions."
 msgstr ""
-"Erlauben, dass die bidirektionale Synchronisierung Löschungen überträgt. Die "
-"Löschsicherheitsprüfung von rclone ist in diesem Modus unzuverlässig; ohne "
-"diese Option blockiert JEDE Löschung auf einer Seite — selbst eine einzelne "
-"Datei — die Synchronisierung, bis Sie manuell eingreifen. Wenn diese Option "
-"aktiviert ist, entfällt dieser Schutz vollständig, auch bei großen "
-"versehentlichen Löschungen."
+"Überträgt bei der bidirektionalen Synchronisierung auch Löschungen. Die "
+"Löschprüfung von rclone ist in diesem Modus unzuverlässig. Ohne diese Option "
+"blockiert daher JEDE Löschung auf einer Seite die Synchronisierung, bis Sie "
+"manuell eingreifen, selbst wenn es nur eine einzelne Datei ist. Mit dieser "
+"Option entfällt der Schutz vollständig, auch wenn versehentlich viele "
+"Dateien gelöscht werden."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:262
 msgid "Enable Checksum"
@@ -10427,8 +10414,8 @@ msgid ""
 "Verify each transferred file's checksum against the source — slower but "
 "guarantees bit-perfect copies"
 msgstr ""
-"Die Prüfsumme jeder übertragenen Datei mit der Quelle abgleichen — "
-"langsamer, garantiert aber bitgenaue Kopien"
+"Vergleicht die Prüfsumme jeder übertragenen Datei mit der Quelle. Das dauert "
+"länger, garantiert aber bitgenaue Kopien."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:270
 msgid "Mount at Start-up"
@@ -10439,8 +10426,8 @@ msgid ""
 "Automatically mount this remote when the Mt. Sync daemon starts, so the "
 "mount point is available on every login without manual intervention"
 msgstr ""
-"Dieses Remote automatisch mounten, wenn der Mt. Sync-Daemon startet, sodass "
-"der Mountpunkt bei jeder Anmeldung ohne manuellen Eingriff verfügbar ist"
+"Mountet dieses Remote automatisch, wenn der Mt. Sync-Daemon startet. So ist "
+"es nach jeder Anmeldung sofort verfügbar."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:283
 msgid "Cache Mode"
@@ -10461,8 +10448,8 @@ msgid ""
 "Run this job automatically on the cron schedule defined below instead of "
 "only when started manually"
 msgstr ""
-"Diesen Auftrag automatisch nach dem unten definierten Cron-Zeitplan "
-"ausführen, anstatt nur manuell zu starten"
+"Führt diesen Auftrag automatisch nach dem Cron-Zeitplan unten aus und nicht "
+"nur, wenn Sie ihn von Hand starten."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:332
 msgid "Watch for Changes"
@@ -10475,9 +10462,9 @@ msgid ""
 "directory, in addition to (or instead of) the schedule above. Requires a "
 "local source directory."
 msgstr ""
-"Diesen Auftrag kurz nach Dateiänderungen im Quellverzeichnis automatisch "
-"ausführen, zusätzlich zum Zeitplan oben oder statt diesem. Erfordert ein "
-"lokales Quellverzeichnis."
+"Führt diesen Auftrag automatisch aus, kurz nachdem sich Dateien im "
+"Quellverzeichnis geändert haben. Das geht zusätzlich zum Zeitplan oben oder "
+"stattdessen. Erfordert ein lokales Quellverzeichnis."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:366
 msgid "Preset"
@@ -10488,8 +10475,8 @@ msgid ""
 "Reset this cron field to wildcard (*), which matches every minute, hour, or "
 "day"
 msgstr ""
-"Dieses Cron-Feld auf Platzhalter (*) zurücksetzen, der jede Minute, Stunde "
-"oder jeden Tag entspricht"
+"Setzt dieses Cron-Feld auf den Platzhalter (*) zurück. Er steht je nach Feld "
+"für jede Minute, jede Stunde oder jeden Tag."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:387
 msgid "Minutes / Hours"
@@ -10651,21 +10638,20 @@ msgstr "Jetzt ausführen"
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:620
 msgid "Run or schedule this job immediately with the current settings"
 msgstr ""
-"Diesen Auftrag sofort mit den aktuellen Einstellungen ausführen oder planen"
+"Führt diesen Auftrag sofort mit den aktuellen Einstellungen aus oder plant "
+"ihn."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:626
 msgid "Save this job's configuration without running or scheduling it now"
-msgstr ""
-"Konfiguration dieses Auftrags speichern, ohne ihn jetzt auszuführen oder zu "
-"planen"
+msgstr "Speichert diesen Auftrag, ohne ihn jetzt auszuführen oder zu planen."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:631
 msgid "Discard any unsaved changes and close this dialog"
-msgstr "Alle ungespeicherten Änderungen verwerfen und diesen Dialog schließen"
+msgstr "Verwirft alle ungespeicherten Änderungen und schließt diesen Dialog."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:673
 msgid "Watch mode requires a local source directory"
-msgstr "Der Überwachungsmodus erfordert ein lokales Quellverzeichnis"
+msgstr "Zum Überwachen ist ein lokales Quellverzeichnis erforderlich."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:755
 msgid "Example: onedrive:Documents"
@@ -10694,17 +10680,16 @@ msgstr "Ziel wählen"
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:804
 msgid "Dry run preview isn't available for bi-directional sync"
 msgstr ""
-"Die Probelauf-Vorschau ist für die bidirektionale Synchronisierung nicht "
-"verfügbar"
+"Für die bidirektionale Synchronisierung gibt es keine Probelauf-Vorschau."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:805
 msgid ""
 "Simulate this job now with the current settings and preview what would "
 "change. Nothing is modified, regardless of the Dry Run toggle."
 msgstr ""
-"Diesen Auftrag jetzt mit den aktuellen Einstellungen simulieren und eine "
-"Vorschau der Änderungen anzeigen. Unabhängig vom Probelauf-Schalter wird "
-"nichts verändert."
+"Simuliert diesen Auftrag mit den aktuellen Einstellungen und zeigt, was sich "
+"ändern würde. Dabei wird nichts verändert, egal wie der Probelauf-Schalter "
+"steht."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:66
 msgid "success"
@@ -10729,7 +10714,7 @@ msgstr "Aufträge"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:115
 msgid "Add a new sync, copy, move, or mount job"
-msgstr "Neuen Sync-, Kopier-, Verschiebe- oder Mount-Auftrag hinzufügen"
+msgstr "Fügt einen neuen Sync-, Kopier-, Verschiebe- oder Mount-Auftrag hinzu."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:124
 msgid "Import Jobs…"
@@ -10741,7 +10726,7 @@ msgstr "Aufträge exportieren…"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:131
 msgid "Import jobs from a file, or export jobs to one"
-msgstr "Aufträge aus einer Datei importieren oder in eine Datei exportieren"
+msgstr "Importiert Aufträge aus einer Datei oder exportiert sie in eine Datei."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:172
 msgid "Activity log (Double click for details)"
@@ -10750,7 +10735,7 @@ msgstr "Aktivitätsprotokoll (Doppelklick für Details)"
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:185
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:923
 msgid "Delete the selected activity log entries"
-msgstr "Ausgewählte Aktivitätsprotokolleinträge löschen"
+msgstr "Löscht die ausgewählten Einträge im Aktivitätsprotokoll."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:214
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:59
@@ -10771,8 +10756,7 @@ msgstr "Auftrags-ID"
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:126
 msgid "Open the activity log file for this job in the default application"
 msgstr ""
-"Aktivitätsprotokolldatei für diesen Auftrag in der Standard-App öffnenDie "
-"Aktivitätsprotokolldatei für diesen Auftrag in der Standardanwendung öffnen"
+"Öffnet das Aktivitätsprotokoll dieses Auftrags in der Standardanwendung."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:320
 msgid "Activity"
@@ -10789,33 +10773,31 @@ msgstr "Einstellungen"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:382
 msgid "Open the activity log setting"
-msgstr "Einstellung für das Aktivitätsprotokoll öffnen"
+msgstr "Öffnet die Einstellung für das Aktivitätsprotokoll."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:544
 msgid "Run this job immediately"
-msgstr "Diesen Auftrag sofort ausführen"
+msgstr "Führt diesen Auftrag sofort aus."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:553
 msgid "Stop this job while it is running"
-msgstr "Diesen Auftrag während der Ausführung stoppen"
+msgstr "Stoppt diesen laufenden Auftrag."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:560
 msgid "Edit this job's configuration, schedule, and advanced settings"
 msgstr ""
-"Konfiguration, Zeitplan und erweiterte Einstellungen dieses Auftrags "
-"bearbeiten"
+"Bearbeitet Konfiguration, Zeitplan und erweiterte Einstellungen dieses "
+"Auftrags."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:568
 msgid "Permanently delete this job from the list"
-msgstr "Diesen Auftrag dauerhaft aus der Liste löschen"
+msgstr "Löscht diesen Auftrag endgültig aus der Liste."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:576
 msgid ""
 "Show or hide this job's details, including source path, destination path, "
 "and UUID"
-msgstr ""
-"Details dieses Auftrags ein- oder ausblenden, einschließlich Quellpfad, "
-"Zielpfad und UUID"
+msgstr "Blendet Details wie Quellpfad, Zielpfad und UUID ein oder aus."
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:631
 msgid "Last run: "
@@ -11116,8 +11098,8 @@ msgid ""
 "Show a desktop notification whenever a sync, copy, move, or mount job begins "
 "running"
 msgstr ""
-"Desktop-Benachrichtigung anzeigen, sobald ein Sync-, Kopier-, Verschiebe- "
-"oder Mount-Auftrag zu laufen beginnt"
+"Zeigt eine Desktop-Benachrichtigung, wenn ein Sync-, Kopier-, Verschiebe- "
+"oder Mount-Auftrag startet."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:273
 msgid "On Completion"
@@ -11126,8 +11108,8 @@ msgstr "Bei Abschluss"
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:274
 msgid "Show a desktop notification when a job finishes successfully"
 msgstr ""
-"Desktop-Benachrichtigung anzeigen, wenn ein Auftrag erfolgreich "
-"abgeschlossen wird"
+"Zeigt eine Desktop-Benachrichtigung, wenn ein Auftrag erfolgreich "
+"abgeschlossen wurde."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:279
 msgid "On Completion with Errors/Warnings"
@@ -11138,8 +11120,8 @@ msgid ""
 "Show a desktop notification when a job finishes but encountered errors or "
 "warnings during the transfer"
 msgstr ""
-"Desktop-Benachrichtigung anzeigen, wenn ein Auftrag abgeschlossen wird, aber "
-"während der Übertragung Fehler oder Warnungen auftraten"
+"Zeigt eine Desktop-Benachrichtigung, wenn bei einem abgeschlossenen Auftrag "
+"Fehler oder Warnungen aufgetreten sind."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:286
 msgid "Start Up & Shut Down"
@@ -11154,8 +11136,8 @@ msgid ""
 "Automatically start the Mt. Sync background daemon when you log in, so "
 "scheduled jobs run even when the app window is closed"
 msgstr ""
-"Den Mt. Sync-Hintergrund-Daemon automatisch bei der Anmeldung starten, damit "
-"geplante Aufträge auch bei geschlossenem App-Fenster laufen"
+"Startet den Hintergrund-Daemon von Mt. Sync bei der Anmeldung. So laufen "
+"geplante Aufträge auch, wenn das Fenster geschlossen ist."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:296
 msgid "Start minimized to tray"
@@ -11166,8 +11148,7 @@ msgid ""
 "Launch Mt. Sync with the window hidden; the app appears only as a system "
 "tray icon until you open it"
 msgstr ""
-"Mt. Sync mit verstecktem Fenster starten; die App erscheint nur als Symbol "
-"im System-Tray, bis Sie sie öffnen"
+"Startet Mt. Sync ohne Fenster. Sie öffnen es über das Symbol im System-Tray."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:302
 msgid "Shutdown daemon when closing application"
@@ -11179,9 +11160,9 @@ msgid ""
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
 "the background"
 msgstr ""
-"Den Hintergrund-Daemon und alle laufenden Aufträge stoppen, wenn das App-"
-"Fenster geschlossen wird; ist dies deaktiviert, läuft der Daemon weiter und "
-"geplante Aufträge werden im Hintergrund fortgesetzt"
+"Stoppt den Hintergrund-Daemon und alle laufenden Aufträge, wenn Sie das "
+"Fenster schließen. Ist die Option aus, laufen Daemon und geplante Aufträge "
+"im Hintergrund weiter."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:309
 msgid "Appearance"
@@ -11194,8 +11175,8 @@ msgstr "Design"
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:314
 msgid "Choose a light or dark appearance, or follow your desktop's setting"
 msgstr ""
-"Wählen Sie ein helles oder dunkles Erscheinungsbild, oder folgen Sie der "
-"Einstellung Ihres Desktops"
+"Wählen Sie ein helles oder dunkles Erscheinungsbild oder übernehmen Sie die "
+"Einstellung Ihres Desktops."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:316
 msgctxt "theme"
@@ -11219,8 +11200,8 @@ msgstr "Tooltips anzeigen"
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:326
 msgid "Show a short description when the pointer rests on a button or setting"
 msgstr ""
-"Eine kurze Beschreibung anzeigen, wenn der Mauszeiger auf einer Schaltfläche "
-"oder Einstellung verweilt"
+"Zeigt eine kurze Beschreibung, wenn der Mauszeiger auf einer Schaltfläche "
+"oder Einstellung ruht."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:332
 msgid "Transfers"
@@ -11239,8 +11220,8 @@ msgid ""
 "Verify file integrity using checksums during transfers — slower but "
 "guarantees bit-perfect copies"
 msgstr ""
-"Dateiintegrität während Übertragungen mit Prüfsummen überprüfen — langsamer, "
-"garantiert aber bitgenaue Kopien"
+"Prüft übertragene Dateien anhand von Prüfsummen. Das dauert länger, "
+"garantiert aber bitgenaue Kopien."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:348
 msgid "Parallel transfers"
@@ -11259,9 +11240,9 @@ msgid ""
 "How long to wait after the last detected file change before syncing a job "
 "with \"Watch for Changes\" enabled — default per job unless overridden"
 msgstr ""
-"Wartezeit nach der letzten erkannten Dateiänderung, bevor ein Auftrag mit "
-"aktiviertem „Auf Änderungen überwachen“ synchronisiert wird – Vorgabe für "
-"alle Aufträge ohne eigenen Wert"
+"So lange wartet ein Auftrag mit „Auf Änderungen überwachen“ nach der letzten "
+"Dateiänderung, bevor er synchronisiert. Gilt für alle Aufträge ohne eigenen "
+"Wert."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:367
 msgid "Watch mode max wait (ms)"
@@ -11273,9 +11254,9 @@ msgid ""
 "triggered sync — guarantees a sync still runs periodically during a "
 "sustained storm of changes"
 msgstr ""
-"Obergrenze dafür, wie lange viele aufeinanderfolgende Dateiänderungen eine "
-"durch die Überwachung ausgelöste Synchronisierung aufschieben können – so "
-"wird auch bei anhaltenden Änderungen regelmäßig synchronisiert"
+"So lange können ständige Dateiänderungen eine Synchronisierung durch die "
+"Überwachung höchstens aufschieben. Danach wird auch bei anhaltenden "
+"Änderungen synchronisiert."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:375
 msgid "Activity Log"
@@ -11291,10 +11272,9 @@ msgid ""
 "than this many days. Enter 0 to keep everything, or -1 to keep no activity "
 "log."
 msgstr ""
-"Löscht Aktivitätsprotokolleinträge und die zugehörigen "
-"Fehlerprotokolldateien automatisch, wenn sie älter als diese Anzahl von "
-"Tagen sind. Geben Sie 0 ein, um alles zu behalten, oder -1, um kein "
-"Aktivitätsprotokoll zu führen."
+"Löscht Einträge im Aktivitätsprotokoll und ihre Fehlerprotokolldateien, wenn "
+"sie älter als diese Anzahl von Tagen sind. Mit 0 bleibt alles erhalten, mit "
+"-1 wird kein Aktivitätsprotokoll geführt."
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:386
 msgid ""
@@ -11302,7 +11282,7 @@ msgid ""
 "failed isn't saved either. Old entries and error log files are removed daily "
 "and when this value changes."
 msgstr ""
-"0 behält alle Einträge. -1 schaltet das Aktivitätsprotokoll aus; dann wird "
+"0 behält alle Einträge. -1 schaltet das Aktivitätsprotokoll aus. Dann wird "
 "auch nicht gespeichert, warum ein Auftrag fehlgeschlagen ist. Alte Einträge "
 "und Fehlerprotokolldateien werden täglich und beim Ändern dieses Werts "
 "entfernt."
@@ -11399,8 +11379,8 @@ msgid ""
 "In the Browse tab, pick a source in the left pane and a destination in the "
 "right — swap them anytime with the swap button."
 msgstr ""
-"Wählen Sie im Reiter Durchsuchen eine Quelle im linken Bereich und ein Ziel "
-"im rechten — tauschen Sie sie jederzeit mit der Tausch-Schaltfläche."
+"Wählen Sie im Reiter Durchsuchen links eine Quelle und rechts ein Ziel. Mit "
+"der Tausch-Schaltfläche können Sie beide jederzeit vertauschen."
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:134
 msgid "Pick a Job Type"
@@ -11411,9 +11391,9 @@ msgid ""
 "Sync, Copy, Move, or Mount — choose what kind of job to run from the Browse "
 "tab's action buttons or the job editor's Type field."
 msgstr ""
-"Synchronisieren, Kopieren, Verschieben oder Mounten — wählen Sie die Art des "
-"Auftrags über die Aktionsschaltflächen im Reiter Durchsuchen oder das Feld "
-"Typ im Auftragseditor."
+"Wählen Sie, ob der Auftrag synchronisieren, kopieren, verschieben oder "
+"mounten soll. Das geht über die Aktionsschaltflächen im Reiter Durchsuchen "
+"oder das Feld Typ im Auftragseditor."
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:138
 msgid "Set Job Options"
@@ -11424,8 +11404,9 @@ msgid ""
 "Fine-tune the job — dry run, bi-directional sync, checksums, cache mode — in "
 "the job editor's Job tab."
 msgstr ""
-"Optimieren Sie den Auftrag — Probelauf, bidirektionale Synchronisierung, "
-"Prüfsummen, Cache-Modus — im Reiter Auftrag des Editors."
+"Im Reiter Auftrag des Editors passen Sie den Auftrag genauer an, zum "
+"Beispiel mit Probelauf, bidirektionaler Synchronisierung, Prüfsummen und "
+"Cache-Modus."
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:141
 msgid "Run It"
@@ -11495,15 +11476,15 @@ msgstr "Lokal"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:306
 msgid "Navigate back to the previous directory in history"
-msgstr "Zurück zum vorherigen Verzeichnis im Verlauf"
+msgstr "Wechselt zurück zum vorherigen Verzeichnis."
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:313
 msgid "Navigate up to the parent directory"
-msgstr "Zum übergeordneten Verzeichnis wechseln"
+msgstr "Wechselt zum übergeordneten Verzeichnis."
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:329
 msgid "Reload the current directory listing from the remote"
-msgstr "Die aktuelle Verzeichnisliste vom Remote neu laden"
+msgstr "Lädt das aktuelle Verzeichnis neu."
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:527
 #, c++-format

@@ -52,6 +52,13 @@ Also add `Name[<lang>]=…` / `Comment[<lang>]=…` keys for the app's desktop
 file in `data/com.mtsync.MtSync.desktop`, and register the file in
 `TRANSLATION_FILES` in `CMakeLists.txt`.
 
+### Style
+
+Keep tooltips short and natural, as you would say them in your language. Don't
+copy the English punctuation: two short sentences usually read better than one
+joined with a dash, semicolon or colon. Keep every warning, such as what gets
+deleted or can't be undone.
+
 ### rclone's option help
 
 The help for a remote's options comes from rclone at run time. To make it

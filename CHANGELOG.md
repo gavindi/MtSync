@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.52 — Clearer Tooltips in Every Language
+
+- **Translated tooltips are shorter and more natural** ([#35](https://github.com/gavindi/MtSync/issues/35)): in German, French, Spanish, Japanese and Simplified Chinese, the descriptions shown when the pointer rests on a button or setting now use short, plain sentences. Dashes and semicolons that only joined sentences are also gone from the help for remote options and from a few hints in the app
+- **Fixed: repeated text in German and French**: the tooltip on the button that opens a job's log file showed its text twice
+
 ## 0.9.51 — Tidier Forms
 
 - **More room while editing a remote** ([#31](https://github.com/gavindi/MtSync/issues/31)): when you click a text field, its description is now hidden until you finish editing, so only the heading stays above what you type

@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.52" date="2027-01-01">
+      <description>
+        <p>Tooltips in German, French, Spanish, Japanese and Simplified Chinese are shorter and easier to read. In German and French, the tooltip on the button that opens a job's log file no longer repeats its text.</p>
+      </description>
+    </release>
     <release version="0.9.51" date="2026-12-31">
       <description>
         <p>When you edit a remote, a text field's description is hidden while you type, and fields under Advanced Options are highlighted. The hint in a job's file filter no longer overlaps the heading.</p>

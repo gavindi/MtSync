@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.51\n"
+"Project-Id-Version: MtSync 0.9.52\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-31 09:13+1000\n"
 "PO-Revision-Date: 2026-12-27 14:47+1000\n"
@@ -403,7 +403,7 @@ msgid ""
 "above 19 trips F7008. Lower it for a wider margin at the cost of listing "
 "responsiveness."
 msgstr ""
-"值越大，每个窗口内的列表请求越多，而不是越安全：超过 19 会触发 F7008。调低此"
+"值越大，每个窗口内的列表请求越多，而不是越安全。超过 19 会触发 F7008。调低此"
 "值可留出更大余量，但列表的响应速度会降低。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:41
@@ -412,7 +412,7 @@ msgid ""
 "Fabric, on the users Dashboard under Security, there is an entry you'll see "
 "called \"My Authentication Tokens\". Click the Manage button to create one."
 msgstr ""
-"您可以在 Enterprise File Fabric 中创建永久身份验证令牌：在用户仪表板"
+"您可以在 Enterprise File Fabric 中创建永久身份验证令牌。在用户仪表板"
 "的“Security”下有一个名为“My Authentication Tokens”的条目，点击“Manage”按钮即"
 "可创建。"
 
@@ -851,7 +851,7 @@ msgstr "在撰写本文时，仅适用于 OneDrive 个人版付费账户。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:119
 msgid "Auth Token from alternate authentication - optional (OS_AUTH_TOKEN)."
-msgstr "来自其他身份验证方式的令牌 - 可选 (OS_AUTH_TOKEN)。"
+msgstr "来自其他身份验证方式的令牌，可选 (OS_AUTH_TOKEN)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:120
 msgid "Auth server URL."
@@ -862,7 +862,7 @@ msgid ""
 "AuthVersion - optional - set to (1,2,3) if your auth URL has no version "
 "(ST_AUTH_VERSION)."
 msgstr ""
-"AuthVersion - 可选 - 如果您的身份验证 URL 不含版本，请设为 (1,2,3) 之一 "
+"AuthVersion，可选。如果您的身份验证 URL 不含版本，请设为 (1,2,3) 之一 "
 "(ST_AUTH_VERSION)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:122
@@ -1382,7 +1382,7 @@ msgid ""
 "for sharepoint-ntlm or identity otherwise."
 msgstr ""
 "对于 sharepoint-ntlm，默认编码为 "
-"Slash,LtGt,DoubleQuote,Colon,Question,Asterisk,Pipe,Hash,Percent,BackSlash,Del,Ctl,LeftSpace,LeftTilde,RightSpace,RightPeriod,InvalidUtf8；"
+"Slash,LtGt,DoubleQuote,Colon,Question,Asterisk,Pipe,Hash,Percent,BackSlash,Del,Ctl,LeftSpace,LeftTilde,RightSpace,RightPeriod,InvalidUtf8。"
 "其他情况为 identity。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:222
@@ -2142,19 +2142,19 @@ msgstr ""
 msgid ""
 "Get AWS credentials from runtime (environment variables or EC2/ECS meta data "
 "if no env vars)."
-msgstr "从运行环境获取 AWS 凭据（环境变量；如果没有，则使用 EC2/ECS 元数据）。"
+msgstr "从运行环境获取 AWS 凭据（环境变量，如果没有，则使用 EC2/ECS 元数据）。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:378
 msgid ""
 "Get GCP IAM credentials from runtime (environment variables or instance meta "
 "data if no env vars)."
-msgstr "从运行环境获取 GCP IAM 凭据（环境变量；如果没有，则使用实例元数据）。"
+msgstr "从运行环境获取 GCP IAM 凭据（环境变量，如果没有，则使用实例元数据）。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:379
 msgid ""
 "Get IAM credentials from runtime (environment variables or instance meta "
 "data if no env vars)."
-msgstr "从运行环境获取 IAM 凭据（环境变量；如果没有，则使用实例元数据）。"
+msgstr "从运行环境获取 IAM 凭据（环境变量，如果没有，则使用实例元数据）。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:380
 msgid "Get QingStor credentials from runtime."
@@ -2468,7 +2468,7 @@ msgid ""
 "If empty it will default to the environment variable \"AWS_PROFILE\" or "
 "\"default\" if that environment variable is also not set."
 msgstr ""
-"如果为空，则默认使用环境变量 \"AWS_PROFILE\"；如果该变量也未设置，则使用 "
+"如果为空，则默认使用环境变量 \"AWS_PROFILE\"。如果该变量也未设置，则使用 "
 "\"default\"。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:438
@@ -2728,7 +2728,7 @@ msgid ""
 "performance during streaming but it can also be disabled if RAM is not "
 "available on the local machine."
 msgstr ""
-"如果硬件允许，使用此功能可在流式传输期间提供更好的整体性能；如果本地计算机内"
+"如果硬件允许，使用此功能可在流式传输期间提供更好的整体性能。如果本地计算机内"
 "存不足，也可以禁用它。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:479
@@ -2771,7 +2771,7 @@ msgid ""
 "operations from remote will not be allowed. User should first restore by "
 "tiering blob to \"Hot\", \"Cool\" or \"Cold\"."
 msgstr ""
-"如果未指定访问层，rclone 不会应用任何层。rclone 在上传 Blob 时设置访问层；如"
+"如果未指定访问层，rclone 不会应用任何层。rclone 在上传 Blob 时设置访问层。如"
 "果对象没有修改，指定新的访问层将不起作用。如果远程存储中的 Blob 位于存档层，"
 "则不允许从远程存储传输数据。请先将 Blob 的层改为“Hot”、“Cool”或“Cold”以将其恢"
 "复。"
@@ -2893,7 +2893,7 @@ msgid ""
 "docs.aws.amazon.com/AmazonS3/latest/dev/UsingBucket.html#access-bucket-"
 "intro) for more info."
 msgstr ""
-"如果为 true（默认），rclone 将使用路径样式访问；如果为 false，将使用虚拟路径"
+"如果为 true（默认），rclone 将使用路径样式访问。如果为 false，将使用虚拟路径"
 "样式。更多信息请参阅 [AWS S3 文档](https://docs.aws.amazon.com/AmazonS3/"
 "latest/dev/UsingBucket.html#access-bucket-intro)。"
 
@@ -2904,7 +2904,7 @@ msgid ""
 "docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html) for more "
 "info."
 msgstr ""
-"如果为 true（默认），rclone 将使用路径样式访问；如果为 false，将使用虚拟路径"
+"如果为 true（默认），rclone 将使用路径样式访问。如果为 false，将使用虚拟路径"
 "样式。更多信息请参阅 [AWS S3 文档](https://docs.aws.amazon.com/AmazonS3/"
 "latest/userguide/VirtualHosting.html)。"
 
@@ -3000,7 +3000,7 @@ msgstr "如果为 true，则使用 AWS S3 双栈端点（支持 IPv6）。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:512
 msgid "If true use path style access if false use virtual hosted style."
-msgstr "如果为 true，则使用路径样式访问；如果为 false，则使用虚拟托管样式。"
+msgstr "如果为 true，则使用路径样式访问。如果为 false，则使用虚拟托管样式。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:513
 msgid "If true use the AWS S3 accelerated endpoint."
@@ -3675,7 +3675,7 @@ msgid ""
 "Leave blank to use rclone's shared client_id, or if you are using a service "
 "account. If you created your own client_id then enter its client secret here."
 msgstr ""
-"留空则使用 rclone 共享的 client_id；如果使用服务账户，也请留空。如果您创建了"
+"留空则使用 rclone 共享的 client_id。如果使用服务账户，也请留空。如果您创建了"
 "自己的 client_id，请在此输入其客户端密钥。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:627
@@ -3685,7 +3685,7 @@ msgid ""
 "2026, so creating your own is now strongly recommended. See https://"
 "rclone.org/drive/#making-your-own-client-id for how to create your own."
 msgstr ""
-"留空则使用 rclone 共享的 client_id；如果使用服务账户，也请留空。共享的 "
+"留空则使用 rclone 共享的 client_id。如果使用服务账户，也请留空。共享的 "
 "client_id 即将停用，并将在 2026 年内停止工作，因此现在强烈建议创建您自己的 "
 "ID。创建方法请参阅 https://rclone.org/drive/#making-your-own-client-id。"
 
@@ -3806,7 +3806,7 @@ msgstr ""
 "过足够广泛的测试后才使用。如果复制较大的文件时出现“failed to send packet "
 "payload: EOF”、大量“connection lost”或“corrupted on transfer”等错误，请尝试降"
 "低此值。[rclone serve sftp](/commands/rclone_serve_sftp) 运行的服务器以标准"
-"的 32k 最大有效负载发送数据包，因此下载文件时不得设置不同的 chunk_size；但它"
+"的 32k 最大有效负载发送数据包，因此下载文件时不得设置不同的 chunk_size。但它"
 "接受总大小不超过 256k 的数据包，因此上传时可以按照上面 OpenSSH 的示例设置 "
 "chunk_size。"
 
@@ -4475,8 +4475,8 @@ msgid ""
 "ownership will generate an email to the new owner (this can't be disabled), "
 "and you can't transfer ownership to someone outside your organization."
 msgstr ""
-"请注意，您不能在共享云端硬盘上设置所有者；设置所有权会向新所有者发送电子邮件"
-"（无法禁用）；并且您不能将所有权转让给组织外部的人员。"
+"请注意，您不能在共享云端硬盘上设置所有者。设置所有权会向新所有者发送电子邮件"
+"（无法禁用）。此外，您也不能将所有权转让给组织外部的人员。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:754
 msgid ""
@@ -4524,7 +4524,7 @@ msgid ""
 "- Negative gzip levels: -2 = Huffman-only, -1 = default (≈ level 5)."
 msgstr ""
 "说明：\n"
-"- 选择 GZIP 可获得广泛的兼容性；选择 ZSTD 可获得更好的速度与压缩率平衡。\n"
+"- 选择 GZIP 可获得广泛的兼容性。选择 ZSTD 可获得更好的速度与压缩率平衡。\n"
 "- 负的 gzip 级别：-2 = 仅霍夫曼编码，-1 = 默认（≈ 级别 5）。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:760
@@ -5057,7 +5057,7 @@ msgstr "减小此值会减少内存占用，但会降低性能。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:863
 msgid "Region name - optional (OS_REGION_NAME)."
-msgstr "区域名称 - 可选 (OS_REGION_NAME)。"
+msgstr "区域名称，可选 (OS_REGION_NAME)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:864
 msgid "Region to connect to."
@@ -5601,7 +5601,7 @@ msgid ""
 "Set to 0 to disable the cap, matching the global --tpslimit; pacing still "
 "can't be turned off entirely because backoff and Retry-After always apply."
 msgstr ""
-"设为 0 可禁用上限，与全局的 --tpslimit 一致；但由于退避和 Retry-After 始终适"
+"设为 0 可禁用上限，与全局的 --tpslimit 一致。但由于退避和 Retry-After 始终适"
 "用，无法完全关闭节奏控制。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:968
@@ -5937,7 +5937,7 @@ msgid ""
 "is set to unset (the default) then rclone will choose according to the "
 "provider setting what to apply, but you can override rclone's choice here."
 msgstr ""
-"某些服务商支持对列表进行 URL 编码；在可用时，如果文件名中含有控制字符，这种方"
+"某些服务商支持对列表进行 URL 编码。在可用时，如果文件名中含有控制字符，这种方"
 "式更可靠。如果设为 unset（默认），rclone 会根据服务商设置选择应用的值，但您可"
 "以在此覆盖 rclone 的选择。"
 
@@ -6056,7 +6056,7 @@ msgstr "存储连接字符串。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1050
 msgid "Storage URL - optional (OS_STORAGE_URL)."
-msgstr "存储 URL - 可选 (OS_STORAGE_URL)。"
+msgstr "存储 URL，可选 (OS_STORAGE_URL)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1051
 msgid "String format of chunk file names."
@@ -6168,18 +6168,18 @@ msgstr "以团队管理员身份执行操作时使用的团队管理员 ID。"
 msgid ""
 "Tenant ID - optional for v1 auth, this or tenant required otherwise "
 "(OS_TENANT_ID)."
-msgstr "租户 ID - 使用 v1 身份验证时可选，否则需要此项或租户 (OS_TENANT_ID)。"
+msgstr "租户 ID。使用 v1 身份验证时可选，否则需要此项或租户 (OS_TENANT_ID)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1071
 msgid "Tenant domain - optional (v3 auth) (OS_PROJECT_DOMAIN_NAME)."
-msgstr "租户域 - 可选（v3 身份验证）(OS_PROJECT_DOMAIN_NAME)。"
+msgstr "租户域，可选（v3 身份验证）(OS_PROJECT_DOMAIN_NAME)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1072
 msgid ""
 "Tenant name - optional for v1 auth, this or tenant_id required otherwise "
 "(OS_TENANT_NAME or OS_PROJECT_NAME)."
 msgstr ""
-"租户名称 - 使用 v1 身份验证时可选，否则需要此项或 tenant_id（OS_TENANT_NAME "
+"租户名称。使用 v1 身份验证时可选，否则需要此项或 tenant_id（OS_TENANT_NAME "
 "或 OS_PROJECT_NAME）。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1073
@@ -6191,7 +6191,7 @@ msgid ""
 "these bits are not restored by default."
 msgstr ""
 "“mode”来自源远程存储，而源可能不可信。在刚写入且由源控制的内容上恢复 setuid "
-"或 setgid 位，可能会植入 setuid 可执行文件；以 root 身份从不可信的源恢复时尤"
+"或 setgid 位，可能会植入 setuid 可执行文件。以 root 身份从不可信的源恢复时尤"
 "其危险。因此，默认情况下不会恢复这些位。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1074
@@ -6350,7 +6350,7 @@ msgid ""
 "sync re-listing one directory a few times then moving on) never waits."
 msgstr ""
 "突发次数从 --zoho-list-folder-limit 中划出，因此提高它不会增加每个窗口的总"
-"数：这么多次列表可以立即执行，其余 limit - burst 次的间隔为 window/(limit - "
+"数。这么多次列表可以立即执行，其余 limit - burst 次的间隔为 window/(limit - "
 "burst)。突发次数会在每个窗口边界重新可用，因此持续重复列出时每个窗口都会获得"
 "新的突发次数，而近期列表的滑动日志仍会执行每窗口上限。只列出几次的文件夹（常"
 "见情况：同步时重复列出一个目录几次后继续）永远不会等待。"
@@ -6415,10 +6415,10 @@ msgid ""
 "are clamped to limit - 1."
 msgstr ""
 "默认值 6 是在默认的每 60s 19 次上限下经过实际验证的最大突发次数（4、5 和 6 次"
-"突发均运行正常；一次超过上限的测试恰好在窗口内第 20 次列表时触发了 F7008）。"
-"请将其保持在远低于 ~15 的水平，因为无论窗口如何，Zoho 对连续请求还有 15-16 次"
-"左右的瞬时上限。设为 1 可从第二次列表开始控制节奏。大于或等于上限的值会被限制"
-"为 limit - 1。"
+"突发均运行正常，而一次超过上限的测试恰好在窗口内第 20 次列表时触发了 "
+"F7008）。请将其保持在远低于 ~15 的水平，因为无论窗口如何，Zoho 对连续请求还"
+"有 15-16 次左右的瞬时上限。设为 1 可从第二次列表开始控制节奏。大于或等于上限"
+"的值会被限制为 limit - 1。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1111
 msgid ""
@@ -6693,7 +6693,7 @@ msgid ""
 "format."
 msgstr ""
 "有两个占位符：基本文件名 (*) 和分块编号 (#...)。必须有且只有一个星号，以及一"
-"个或多个连续的井号。如果分块编号的位数少于井号的数量，则在左侧用零填充；如果"
+"个或多个连续的井号。如果分块编号的位数少于井号的数量，则在左侧用零填充。如果"
 "位数更多，则保持不变。名称与给定格式不匹配的可能的分块文件会被忽略。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1160
@@ -6851,7 +6851,7 @@ msgstr ""
 msgid ""
 "This ACL is used for creating objects and if bucket_acl isn't set, for "
 "creating buckets too."
-msgstr "此 ACL 用于创建对象；如果未设置 bucket_acl，也用于创建存储桶。"
+msgstr "此 ACL 用于创建对象。如果未设置 bucket_acl，也用于创建存储桶。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1187
 msgid ""
@@ -7125,11 +7125,11 @@ msgid ""
 "folders, or a folder listed fewer than --zoho-list-folder-burst times, never "
 "are."
 msgstr ""
-"对于任何流量模式，这都是真正的每窗口上限：每个窗口开始时允许连续执行 --zoho-"
+"对于任何流量模式，这都是真正的每窗口上限。每个窗口开始时允许连续执行 --zoho-"
 "list-folder-burst 次列表（突发次数在每个窗口边界重新可用），其余的间隔为 --"
 "zoho-list-folder-window/(limit - burst)（默认值下为 ~4.6s），而近期列表的滑动"
 "日志会跨窗口边界执行上限。0 表示禁用此限制。只有对同一文件夹的重复列表才会延"
-"迟；不同的文件夹，或列出次数少于 --zoho-list-folder-burst 的文件夹，永远不会"
+"迟。不同的文件夹，或列出次数少于 --zoho-list-folder-burst 的文件夹，永远不会"
 "延迟。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1221
@@ -7139,7 +7139,7 @@ msgid ""
 "modification time after the upload Onedrive creates a new version."
 msgstr ""
 "默认禁用此项，因为使用单段上传会导致 rclone 在 OneDrive for Business 上占用两"
-"倍的存储空间：rclone 在上传后设置修改时间时，OneDrive 会创建一个新版本。"
+"倍的存储空间。rclone 在上传后设置修改时间时，OneDrive 会创建一个新版本。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1222
 msgid ""
@@ -7259,7 +7259,7 @@ msgid ""
 "several calls fire at once after an idle gap, which can trigger synchronized "
 "clusters of 429 errors."
 msgstr ""
-"这是令牌桶的容量。对于 Zoho 请保持为 1：突发次数 > 1 会使多个调用在空闲一段时"
+"这是令牌桶的容量。对于 Zoho 请保持为 1。突发次数 > 1 会使多个调用在空闲一段时"
 "间后同时发出，可能触发成批的 429 错误。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1240
@@ -7371,7 +7371,7 @@ msgid ""
 "a directory must be enforced server side (for example with a chroot jail or "
 "restricted permissions)."
 msgstr ""
-"仅影响列表：符号链接和其他非常规文件会从目录列表中省略。这不是安全控制措施，"
+"仅影响列表。符号链接和其他非常规文件会从目录列表中省略。这不是安全控制措施，"
 "无法防止写入操作跟随服务器上的符号链接。将 SFTP 账户限制在某个目录中必须在服"
 "务器端实施（例如使用 chroot jail 或限制权限）。"
 
@@ -7489,7 +7489,7 @@ msgid ""
 "This should be automatically set correctly for all providers rclone knows "
 "about - please make a bug report if not."
 msgstr ""
-"对于 rclone 已知的所有服务商，此项应会自动正确设置；如果没有，请提交错误报"
+"对于 rclone 已知的所有服务商，此项应会自动正确设置。如果没有，请提交错误报"
 "告。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1271
@@ -7776,7 +7776,7 @@ msgid ""
 "inconsistent, some return `AlreadyOwnedByYou`, some return "
 "`BucketAlreadyExists` and some return no error at all."
 msgstr ""
-"遗憾的是，各 S3 兼容服务的实现并不一致：有些返回 `AlreadyOwnedByYou`，有些返"
+"遗憾的是，各 S3 兼容服务的实现并不一致。有些返回 `AlreadyOwnedByYou`，有些返"
 "回 `BucketAlreadyExists`，还有些根本不返回错误。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1316
@@ -7932,12 +7932,12 @@ msgid ""
 "User ID to log in - optional - most swift systems use user and leave this "
 "blank (v3 auth) (OS_USER_ID)."
 msgstr ""
-"用于登录的用户 ID - 可选 - 大多数 Swift 系统使用 user 并将此项留空（v3 身份验"
+"用于登录的用户 ID，可选。大多数 Swift 系统使用 user 并将此项留空（v3 身份验"
 "证）(OS_USER_ID)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1348
 msgid "User domain - optional (v3 auth) (OS_USER_DOMAIN_NAME)"
-msgstr "用户域 - 可选（v3 身份验证）(OS_USER_DOMAIN_NAME)"
+msgstr "用户域，可选（v3 身份验证）(OS_USER_DOMAIN_NAME)"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1349
 msgid "User name (usually an email address)"
@@ -8372,7 +8372,7 @@ msgid ""
 "Widen it (or lower the limit) for a bigger safety margin; the sustained "
 "spacing between same-folder listings is window/(limit - burst)."
 msgstr ""
-"要获得更大的安全余量，请延长窗口（或降低上限）；持续列出同一文件夹时的间隔为 "
+"要获得更大的安全余量，请延长窗口（或降低上限）。持续列出同一文件夹时的间隔为 "
 "window/(limit - burst)。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1413
@@ -8384,7 +8384,7 @@ msgid ""
 "may be chargable."
 msgstr ""
 "设置此选项后，rclone 在覆盖存档层的 Blob 之前，会先删除现有 Blob，再上传替换"
-"内容。如果上传失败，可能会丢失数据（与更新普通 Blob 不同）；此外，提前删除存"
+"内容。如果上传失败，可能会丢失数据（与更新普通 Blob 不同）。此外，提前删除存"
 "档层的 Blob 可能会收费，因此成本也可能更高。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1414
@@ -8415,7 +8415,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1418
 msgid "Yandex support recommend a value of 1.5s - 3s."
-msgstr "Yandex 支持团队推荐的值为 1.5s - 3s。"
+msgstr "Yandex 支持团队推荐的值为 1.5s 至 3s。"
 
 #: /home/ggraham/Projects/MtSync/src/rclone/option_help_strings.cpp:1419
 msgid ""
@@ -8612,8 +8612,8 @@ msgid ""
 "window and the 20th fails, which the defaults (19 per 60s) model exactly."
 msgstr ""
 "Zoho WorkDrive 会按文件夹分别限制其列表 API (GET files/{id}/files) 的速率，"
-"与 --zoho-tpslimit 无关：短时间内过于频繁地列出同一文件夹会返回 HTTP 429（错"
-"误 F7008），并附带长达数分钟的 Retry-After 惩罚；即使总体速率很低，紧密的轮询"
+"与 --zoho-tpslimit 无关。短时间内过于频繁地列出同一文件夹会返回 HTTP 429（错"
+"误 F7008），并附带长达数分钟的 Retry-After 惩罚。即使总体速率很低，紧密的轮询"
 "循环也可能触发。根据实测，Zoho 允许在任意 ~60s 的滚动窗口内对一个文件夹进行 "
 "~19 次列表，第 20 次会失败，默认值（每 60s 19 次）正是据此设定。"
 
@@ -8749,7 +8749,7 @@ msgstr "点击“授权”以通过浏览器登录"
 msgid ""
 "Open a browser window to sign in and grant rclone access to this storage "
 "provider via OAuth"
-msgstr "打开浏览器窗口登录，并通过 OAuth 授予 rclone 访问此存储提供商的权限"
+msgstr "打开浏览器窗口登录，并通过 OAuth 允许 rclone 访问此存储提供商"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:271
 msgid "Options"
@@ -8771,7 +8771,7 @@ msgstr "保存"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:293
 msgid "Save the remote configuration and return to the remotes list"
-msgstr "保存远程存储配置并返回远程存储列表"
+msgstr "保存远程存储并返回列表"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:297
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
@@ -8788,7 +8788,7 @@ msgstr "取消"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:298
 msgid "Discard all unsaved changes and return to the remotes list"
-msgstr "放弃所有未保存的更改并返回远程存储列表"
+msgstr "放弃所有未保存的更改并返回列表"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:360
 msgid "Authorize"
@@ -8848,7 +8848,7 @@ msgstr "已配置的远程存储"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:132
 msgid "Add a new remote storage location such as Google Drive, S3, or SFTP"
-msgstr "添加新的远程存储位置，例如 Google Drive、S3 或 SFTP"
+msgstr "添加新的存储位置，例如 Google Drive、S3 或 SFTP"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:139
 msgid "No Remotes Configured"
@@ -8864,12 +8864,12 @@ msgstr "后端"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:226
 msgid "Edit the connection settings for this remote storage location"
-msgstr "编辑此远程存储位置的连接设置"
+msgstr "编辑此存储位置的连接设置"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:239
 msgid ""
 "Permanently remove this remote storage location from rclone's configuration"
-msgstr "从 rclone 的配置中永久移除此远程存储位置"
+msgstr "从 rclone 的配置中永久移除此存储位置"
 
 #: /home/ggraham/Projects/MtSync/src/views/backends_view.cpp:291
 msgid "New Remote"
@@ -8892,7 +8892,7 @@ msgstr "复制"
 msgid ""
 "Copy files from the source pane to the destination pane, creating a new "
 "rclone Copy job"
-msgstr "将文件从源窗格复制到目标窗格，并创建新的 rclone 复制任务"
+msgstr "将文件从源窗格复制到目标窗格，并为此创建新的复制任务"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:85
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:253
@@ -8908,7 +8908,7 @@ msgstr "移动"
 msgid ""
 "Move files from the source pane to the destination and delete them from the "
 "source, creating a new rclone Move job"
-msgstr "将文件从源窗格移动到目标位置并从源中删除，同时创建新的 rclone 移动任务"
+msgstr "将文件从源窗格移动到目标窗格，并从源中删除。系统会为此创建新的移动任务"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:93
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:184
@@ -8922,9 +8922,7 @@ msgstr "同步"
 msgid ""
 "Synchronise the source directory with the destination, making it an exact "
 "mirror; files deleted from the source are also removed from the destination"
-msgstr ""
-"将源目录同步到目标目录，使目标成为源的精确镜像；从源中删除的文件也会从目标中"
-"移除"
+msgstr "使目标与源完全一致。源中没有的文件会从目标中删除"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:101
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:187
@@ -8938,7 +8936,7 @@ msgstr "挂载"
 msgid ""
 "Mount the source remote as a local filesystem at the destination path using "
 "rclone mount"
-msgstr "使用 rclone mount 将源远程存储挂载为目标路径上的本地文件系统"
+msgstr "使用 rclone mount 将源远程存储挂载到目标路径，作为本地文件系统使用"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:109
 msgid "Swap ↔"
@@ -8947,7 +8945,7 @@ msgstr "交换 ↔"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:110
 msgid ""
 "Swap the left (source) and right (destination) panes so they exchange roles"
-msgstr "交换左（源）右（目标）窗格，使二者角色互换"
+msgstr "交换源（左）和目标（右）"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:131
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:398
@@ -8961,7 +8959,7 @@ msgstr "删除"
 msgid ""
 "Permanently delete the selected files or folders in the active pane — this "
 "action cannot be undone"
-msgstr "永久删除活动窗格中选中的文件或文件夹，此操作无法撤销"
+msgstr "永久删除活动窗格中选中的文件或文件夹。此操作无法撤销"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:141
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:142
@@ -8974,7 +8972,7 @@ msgid ""
 "highlighting files that are unique to one side, identical, or differ in "
 "content"
 msgstr ""
-"并排比较源目录和目标目录，突出显示仅存在于一侧、完全相同或内容不同的文件"
+"并排比较源目录和目标目录，突出显示仅在一侧存在、完全相同或内容不同的文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:150
 msgid "Create"
@@ -8986,7 +8984,7 @@ msgstr "新建文件夹"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:160
 msgid "Create a new folder at the current location in the active pane"
-msgstr "在活动窗格的当前位置新建文件夹"
+msgstr "在活动窗格中新建文件夹"
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:163
 msgid "Folder name"
@@ -9069,7 +9067,7 @@ msgstr "试运行预览"
 msgid ""
 "Permanently delete the selected files from the source directory — this "
 "cannot be undone"
-msgstr "从源目录中永久删除选中的文件，此操作无法撤销"
+msgstr "从源目录中永久删除选中的文件。此操作无法撤销"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:215
 msgid "Copy →"
@@ -9077,36 +9075,36 @@ msgstr "复制 →"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:217
 msgid "Copy the selected source-only files into the destination directory"
-msgstr "将选中的仅存在于源中的文件复制到目标目录"
+msgstr "将选中的仅在源中存在的文件复制到目标目录"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:234
 msgid ""
 "Toggle visibility of files that exist only in the source (left pane) and are "
 "absent from the destination"
-msgstr "显示或隐藏仅存在于源（左窗格）而目标中没有的文件"
+msgstr "显示或隐藏仅在源（左）中存在的文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:240
 msgid ""
 "Toggle visibility of files that exist only in the destination (right pane) "
 "and are absent from the source"
-msgstr "显示或隐藏仅存在于目标（右窗格）而源中没有的文件"
+msgstr "显示或隐藏仅在目标（右）中存在的文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:246
 msgid ""
 "Toggle visibility of files that are identical in both source and destination"
-msgstr "显示或隐藏源和目标中完全相同的文件"
+msgstr "显示或隐藏两侧完全相同的文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:252
 msgid ""
 "Toggle visibility of files present in both directories whose content or size "
 "differs"
-msgstr "显示或隐藏两个目录中都存在但内容或大小不同的文件"
+msgstr "显示或隐藏两侧都有但内容或大小不同的文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:258
 msgid ""
 "Toggle visibility of files that could not be compared due to a read or "
 "permission error"
-msgstr "显示或隐藏因读取错误或权限错误而无法比较的文件"
+msgstr "显示或隐藏因读取或权限错误而无法比较的文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:275
 msgid "← Copy"
@@ -9114,13 +9112,13 @@ msgstr "← 复制"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:277
 msgid "Copy the selected destination-only files back into the source directory"
-msgstr "将选中的仅存在于目标中的文件复制回源目录"
+msgstr "将选中的仅在目标中存在的文件复制回源目录"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:284
 msgid ""
 "Permanently delete the selected files from the destination directory — this "
 "cannot be undone"
-msgstr "从目标目录中永久删除选中的文件，此操作无法撤销"
+msgstr "从目标目录中永久删除选中的文件。此操作无法撤销"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:313
 msgid "Running dry run…"
@@ -9140,7 +9138,7 @@ msgstr "取消试运行并关闭此对话框"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:327
 msgid "Cancel the comparison scan and close this dialog"
-msgstr "取消比较扫描并关闭此对话框"
+msgstr "取消比较并关闭此对话框"
 
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:363
 msgid "Show the previous page of comparison results"
@@ -9333,7 +9331,7 @@ msgstr "试运行"
 msgid ""
 "Simulate the transfer without moving or modifying any files — useful for "
 "previewing what would change before committing"
-msgstr "模拟传输，不移动或修改任何文件；可用于在正式执行前预览将发生的更改"
+msgstr "查看将发生的更改，不移动或修改任何文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:245
 msgid "Bi-directional sync"
@@ -9343,7 +9341,7 @@ msgstr "双向同步"
 msgid ""
 "Synchronise changes in both directions so that new or modified files on "
 "either side are propagated to the other; uses rclone bisync"
-msgstr "双向同步更改，使任一侧新增或修改的文件传播到另一侧；使用 rclone bisync"
+msgstr "双向同步新增或修改的文件。使用 rclone bisync"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:253
 msgid "Force Deletes"
@@ -9357,9 +9355,9 @@ msgid ""
 "intervene manually. Enabling this removes that protection entirely, "
 "including for large accidental deletions."
 msgstr ""
-"允许双向同步传播删除操作。以这种方式运行时，rclone 的删除安全检查并不可靠，因"
-"此如果不启用此选项，任一侧的任何删除（即使只有一个文件）都会阻止同步，直到您"
-"手动处理。启用此选项会完全取消该保护，包括对大量意外删除的保护。"
+"在双向同步中同时传播删除操作。在此模式下，rclone 的删除安全检查并不可靠。因"
+"此，如果不启用此选项，任一侧的任何删除（即使只有一个文件）都会阻止同步，直到"
+"您手动处理。启用此选项会完全取消该保护，即使意外删除了大量文件也不例外。"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:262
 msgid "Enable Checksum"
@@ -9369,7 +9367,7 @@ msgstr "启用校验和"
 msgid ""
 "Verify each transferred file's checksum against the source — slower but "
 "guarantees bit-perfect copies"
-msgstr "对照源验证每个已传输文件的校验和；速度较慢，但可确保副本逐位一致"
+msgstr "将每个已传输文件的校验和与源进行比对。速度较慢，但可确保副本逐位一致"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:270
 msgid "Mount at Start-up"
@@ -9379,9 +9377,7 @@ msgstr "启动时挂载"
 msgid ""
 "Automatically mount this remote when the Mt. Sync daemon starts, so the "
 "mount point is available on every login without manual intervention"
-msgstr ""
-"Mt. Sync 守护进程启动时自动挂载此远程存储，使挂载点在每次登录后即可使用，无需"
-"手动操作"
+msgstr "Mt. Sync 守护进程启动时自动挂载此远程存储，登录后即可使用"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:283
 msgid "Cache Mode"
@@ -9401,7 +9397,7 @@ msgstr "启用计划"
 msgid ""
 "Run this job automatically on the cron schedule defined below instead of "
 "only when started manually"
-msgstr "按照下方定义的 cron 计划自动运行此任务，而不仅限于手动启动"
+msgstr "除手动启动外，还按照下方的 cron 计划自动运行此任务"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:332
 msgid "Watch for Changes"
@@ -9414,7 +9410,7 @@ msgid ""
 "directory, in addition to (or instead of) the schedule above. Requires a "
 "local source directory."
 msgstr ""
-"源目录中的文件更改后不久自动运行此任务，可与上述计划同时使用，也可替代该计"
+"源目录中的文件更改后不久自动运行此任务。可与上方的计划同时使用，也可替代该计"
 "划。需要本地源目录。"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:366
@@ -9425,7 +9421,8 @@ msgstr "预设"
 msgid ""
 "Reset this cron field to wildcard (*), which matches every minute, hour, or "
 "day"
-msgstr "将此 cron 字段重置为通配符 (*)，即匹配每分钟、每小时或每天"
+msgstr ""
+"将此 cron 字段重置为通配符 (*)。根据字段不同，它表示每分钟、每小时或每天"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:387
 msgid "Minutes / Hours"
@@ -9583,11 +9580,11 @@ msgstr "立即运行"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:620
 msgid "Run or schedule this job immediately with the current settings"
-msgstr "使用当前设置立即运行此任务或为其安排计划"
+msgstr "使用当前设置立即运行此任务或安排计划"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:626
 msgid "Save this job's configuration without running or scheduling it now"
-msgstr "保存此任务的配置，但暂不运行或安排计划"
+msgstr "保存此任务，暂不运行或安排计划"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:631
 msgid "Discard any unsaved changes and close this dialog"
@@ -9595,7 +9592,7 @@ msgstr "放弃所有未保存的更改并关闭此对话框"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:673
 msgid "Watch mode requires a local source directory"
-msgstr "监视模式需要本地源目录"
+msgstr "监视功能需要本地源目录"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_dialog.cpp:755
 msgid "Example: onedrive:Documents"
@@ -9630,8 +9627,8 @@ msgid ""
 "Simulate this job now with the current settings and preview what would "
 "change. Nothing is modified, regardless of the Dry Run toggle."
 msgstr ""
-"使用当前设置立即模拟此任务，并预览将发生的更改。无论“试运行”开关是否打开，都"
-"不会修改任何内容。"
+"使用当前设置模拟此任务，查看将发生的更改。无论“试运行”开关是否打开，都不会修"
+"改任何内容。"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:66
 msgid "success"
@@ -9697,7 +9694,7 @@ msgstr "任务 ID"
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:297
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:126
 msgid "Open the activity log file for this job in the default application"
-msgstr "在默认应用程序中打开此任务的活动日志文件"
+msgstr "在默认应用程序中打开此任务的活动日志"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:320
 msgid "Activity"
@@ -9736,7 +9733,7 @@ msgstr "从列表中永久删除此任务"
 msgid ""
 "Show or hide this job's details, including source path, destination path, "
 "and UUID"
-msgstr "显示或隐藏此任务的详细信息，包括源路径、目标路径和 UUID"
+msgstr "显示或隐藏此任务的详细信息，例如源路径、目标路径和 UUID"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:631
 msgid "Last run: "
@@ -10009,7 +10006,7 @@ msgstr "任务开始时"
 msgid ""
 "Show a desktop notification whenever a sync, copy, move, or mount job begins "
 "running"
-msgstr "同步、复制、移动或挂载任务开始运行时显示桌面通知"
+msgstr "同步、复制、移动或挂载任务开始时显示桌面通知"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:273
 msgid "On Completion"
@@ -10027,7 +10024,7 @@ msgstr "完成但有错误或警告时"
 msgid ""
 "Show a desktop notification when a job finishes but encountered errors or "
 "warnings during the transfer"
-msgstr "任务已完成但传输过程中出现错误或警告时显示桌面通知"
+msgstr "任务完成但出现错误或警告时显示桌面通知"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:286
 msgid "Start Up & Shut Down"
@@ -10041,9 +10038,7 @@ msgstr "登录时启动守护进程"
 msgid ""
 "Automatically start the Mt. Sync background daemon when you log in, so "
 "scheduled jobs run even when the app window is closed"
-msgstr ""
-"登录时自动启动 Mt. Sync 后台守护进程，这样即使应用程序窗口已关闭，计划任务也"
-"会运行"
+msgstr "登录时启动 Mt. Sync 后台守护进程。这样即使窗口已关闭，计划任务也会运行"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:296
 msgid "Start minimized to tray"
@@ -10053,8 +10048,7 @@ msgstr "启动时最小化到托盘"
 msgid ""
 "Launch Mt. Sync with the window hidden; the app appears only as a system "
 "tray icon until you open it"
-msgstr ""
-"启动 Mt. Sync 时隐藏窗口；在您打开窗口之前，应用程序仅显示为系统托盘图标"
+msgstr "启动 Mt. Sync 时不显示窗口。您可以通过系统托盘图标打开窗口"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:302
 msgid "Shutdown daemon when closing application"
@@ -10066,8 +10060,8 @@ msgid ""
 "closed; when off, the daemon keeps running and scheduled jobs continue in "
 "the background"
 msgstr ""
-"关闭应用程序窗口时停止后台守护进程和所有正在运行的任务；关闭此选项后，守护进"
-"程会继续运行，计划任务也会在后台继续执行"
+"关闭窗口时停止后台守护进程和所有正在运行的任务。如果关闭此选项，守护进程和计"
+"划任务会在后台继续运行"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:309
 msgid "Appearance"
@@ -10120,7 +10114,7 @@ msgstr "验证校验和"
 msgid ""
 "Verify file integrity using checksums during transfers — slower but "
 "guarantees bit-perfect copies"
-msgstr "传输时使用校验和验证文件完整性；速度较慢，但可确保副本逐位一致"
+msgstr "使用校验和验证已传输的文件。速度较慢，但可确保副本逐位一致"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:348
 msgid "Parallel transfers"
@@ -10139,8 +10133,8 @@ msgid ""
 "How long to wait after the last detected file change before syncing a job "
 "with \"Watch for Changes\" enabled — default per job unless overridden"
 msgstr ""
-"对于启用了“监视更改”的任务，检测到最后一次文件更改后等待多久再同步；除非单独"
-"设置，否则每个任务均使用此默认值"
+"对于启用了“监视更改”的任务，最后一次文件更改后等待多久再同步。适用于所有未单"
+"独设置的任务"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:367
 msgid "Watch mode max wait (ms)"
@@ -10152,8 +10146,8 @@ msgid ""
 "triggered sync — guarantees a sync still runs periodically during a "
 "sustained storm of changes"
 msgstr ""
-"连续的文件更改最多可将监视触发的同步推迟多久；确保在文件持续大量更改期间仍会"
-"定期同步"
+"文件持续更改时，监视触发的同步最多可推迟多久。超过此时间后，即使更改仍在继续"
+"也会同步"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:375
 msgid "Activity Log"
@@ -10178,7 +10172,7 @@ msgid ""
 "failed isn't saved either. Old entries and error log files are removed daily "
 "and when this value changes."
 msgstr ""
-"0 表示保留所有条目。-1 表示关闭活动日志，此时也不会保存任务失败的原因。旧条目"
+"0 表示保留所有条目。-1 表示关闭活动日志。此时也不会保存任务失败的原因。旧条目"
 "和错误日志文件会在每天以及此值更改时移除。"
 
 #: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:400
@@ -10263,7 +10257,7 @@ msgid ""
 "In the Browse tab, pick a source in the left pane and a destination in the "
 "right — swap them anytime with the swap button."
 msgstr ""
-"在“浏览”标签页的左窗格中选择源，在右窗格中选择目标；可随时使用交换按钮互换。"
+"在“浏览”标签页的左侧选择源，在右侧选择目标。您可以随时使用交换按钮互换两者。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:134
 msgid "Pick a Job Type"
@@ -10274,8 +10268,8 @@ msgid ""
 "Sync, Copy, Move, or Mount — choose what kind of job to run from the Browse "
 "tab's action buttons or the job editor's Type field."
 msgstr ""
-"同步、复制、移动或挂载：通过“浏览”标签页的操作按钮或任务编辑器的“类型”字段选"
-"择要运行的任务类型。"
+"选择任务是同步、复制、移动还是挂载。您可以使用“浏览”标签页的操作按钮，或任务"
+"编辑器的“类型”字段。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:138
 msgid "Set Job Options"
@@ -10286,7 +10280,8 @@ msgid ""
 "Fine-tune the job — dry run, bi-directional sync, checksums, cache mode — in "
 "the job editor's Job tab."
 msgstr ""
-"在任务编辑器的“任务”标签页中微调任务：试运行、双向同步、校验和、缓存模式。"
+"在任务编辑器的“任务”标签页中微调任务，例如试运行、双向同步、校验和与缓存模"
+"式。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:141
 msgid "Run It"
@@ -10352,7 +10347,7 @@ msgstr "本地"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:306
 msgid "Navigate back to the previous directory in history"
-msgstr "返回历史记录中的上一个目录"
+msgstr "返回上一个目录"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:313
 msgid "Navigate up to the parent directory"
@@ -10360,7 +10355,7 @@ msgstr "转到上级目录"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:329
 msgid "Reload the current directory listing from the remote"
-msgstr "从远程存储重新加载当前目录列表"
+msgstr "重新加载当前目录"
 
 #: /home/ggraham/Projects/MtSync/src/widgets/browser_pane.cpp:527
 #, c++-format
