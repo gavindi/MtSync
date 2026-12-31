@@ -43,7 +43,8 @@ std::string translated_help(const std::string& help) {
 
 // AdwEntryRow has no subtitle, so put a label under its contents. The label
 // can't be a row of its own: GtkListBox can't step over an unfocusable row, so
-// Tab would skip the rest of the form.
+// Tab would skip the rest of the form. While the row is being edited the label
+// is hidden and the entry is centred in its place.
 void add_entry_row_description(Gtk::Widget* row, const std::string& text) {
     auto* list_row = GTK_LIST_BOX_ROW(row->gobj());
     auto* content = gtk_list_box_row_get_child(list_row);
@@ -63,12 +64,35 @@ void add_entry_row_description(Gtk::Widget* row, const std::string& text) {
     // Adwaita's side margins only apply to a direct child of the row
     gtk_widget_set_margin_start(content, 12);
     gtk_widget_set_margin_end(content, 12);
+    gtk_widget_set_vexpand(content, true);
+    box->set_vexpand(false);  // keep the content's expand flag inside the row
     g_object_ref(content);
     gtk_list_box_row_set_child(list_row, nullptr);
     gtk_box_append(box->gobj(), content);
     g_object_unref(content);
     box->append(*label);
     gtk_list_box_row_set_child(list_row, GTK_WIDGET(box->gobj()));
+
+    // Keep the row's height: clicking a button ends editing on press, and if the
+    // form moved then, the release would miss the button. The handlers are tied
+    // to the label because destroying a focused entry also emits "leave".
+    auto* focus = gtk_event_controller_focus_new();
+    g_signal_connect_object(focus, "enter",
+        G_CALLBACK(+[](GtkEventControllerFocus*, gpointer data) {
+            auto* label = GTK_WIDGET(data);
+            auto* box = gtk_widget_get_parent(label);
+            if (!box) return;
+            gtk_widget_set_size_request(box, -1, gtk_widget_get_height(box));
+            gtk_widget_set_visible(label, false);
+        }), label->gobj(), G_CONNECT_DEFAULT);
+    g_signal_connect_object(focus, "leave",
+        G_CALLBACK(+[](GtkEventControllerFocus*, gpointer data) {
+            auto* label = GTK_WIDGET(data);
+            gtk_widget_set_visible(label, true);
+            if (auto* box = gtk_widget_get_parent(label))
+                gtk_widget_set_size_request(box, -1, -1);
+        }), label->gobj(), G_CONNECT_DEFAULT);
+    gtk_widget_add_controller(row->gobj(), focus);
 
     // Keyboard focus lands on the inner GtkText, so describe that one
     gtk_accessible_update_relation(

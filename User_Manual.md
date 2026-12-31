@@ -30,7 +30,7 @@ A *remote* is a named connection to a storage service — Google Drive, an SFTP 
    - **Network protocols:** SFTP, FTP, SMB (Windows shares)
 4. Fill in the fields that appear for your chosen provider (server address, API keys, bucket name, etc.)
 5. **OAuth providers** (Google Drive, Dropbox, OneDrive, etc.) show an **Authorize** button — click it and complete the sign-in in your browser
-6. Expand **Advanced Options** if you need to configure less common settings. Each option has a short description below it, supplied by rclone. Rest the pointer on an option to read the full help, if there is more
+6. Expand **Advanced Options** if you need to configure less common settings. Each option has a short description below it, supplied by rclone. It is hidden while you type in a text field. Rest the pointer on an option to read the full help, if there is more
 7. Click **Save** — the remote appears in the list with its storage usage shown below the name
 
 Press **Enter** or click outside a text field to finish editing it. Nothing is saved until you click **Save** (or **Update** for an existing remote).

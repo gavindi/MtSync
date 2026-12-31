@@ -45,6 +45,11 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     // CSS for view switcher tab styling. The background is fixed, so the text
     // colour must be too: the light theme's dark text is unreadable on it (#3).
     auto css = Gtk::CssProvider::create();
+    // The colour libadwaita uses for its own focus outlines. Since 1.6 that is a
+    // CSS variable, which can be a different shade from @accent_color.
+    const std::string focus_color = adw_get_minor_version() >= 6
+        ? "color-mix(in srgb, var(--accent-color) 50%, transparent)"
+        : "alpha(@accent_color, 0.5)";
     css->load_from_data(
         "viewswitcher button:checked {\n"
         "    background-color: #1a5276;\n"
@@ -52,6 +57,18 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
         "}\n"
         "viewswitcher button:checked:hover {\n"
         "    background-color: #216694;\n"
+        "}\n"
+        // libadwaita's rule for rows nested in an expander overrides the focus
+        // outline of entry rows, so restore it (#31).
+        "row.expander list.nested > row.entry.focused {\n"
+        "    outline: 2px solid " + focus_color + ";\n"
+        "    outline-offset: -1px;\n"
+        "}\n"
+        // GTK centres a placeholder in the whole entry row, over the title. Move
+        // it down to the text line, by half the height of the title and the gap
+        // below it. A margin would make the row taller (#31).
+        "row.entry text > placeholder {\n"
+        "    transform: translateY(calc(0.57em + 1.5px));\n"
         "}\n"
     );
     Gtk::StyleContext::add_provider_for_display(

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.51 — Tidier Forms
+
+- **More room while editing a remote** ([#31](https://github.com/gavindi/MtSync/issues/31)): when you click a text field, its description is now hidden until you finish editing, so only the heading stays above what you type
+- **Fixed: overlapping text in a job's file filter** ([#31](https://github.com/gavindi/MtSync/issues/31)): clicking the empty **File Include Filters** field showed **All files** on top of the heading
+- **Fixed: no highlight under Advanced Options** ([#31](https://github.com/gavindi/MtSync/issues/31)): when you add or edit a remote, the text field you are editing under **Advanced Options** now has a coloured outline, like the other fields
+
 ## 0.9.50 — More Room for Jobs
 
 - **No empty log panel** ([#34](https://github.com/gavindi/MtSync/issues/34)): with the activity log turned off, the **Jobs** tab now shows a single line saying so instead of an empty log, which leaves more room for your jobs. Its **Settings** button takes you to the setting that turns the log back on
