@@ -17,6 +17,7 @@
  */
 
 #include "views/location_picker_dialog.hpp"
+#include "widgets/adw_wrapper.hpp"
 #include "widgets/browser_pane.hpp"
 #include <format>
 #include <glibmm/i18n.h>
@@ -43,7 +44,7 @@ LocationPickerDialog::LocationPickerDialog(rclone::RcloneManager& manager,
     set_destroy_with_parent(true);
 
     auto* outer = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
-    set_child(*outer);
+    adw::window_set_content(*this, adw::header_bar(), outer);
 
     m_pane = Gtk::make_managed<BrowserPane>(manager);
     m_pane->set_start_location(options.start_path);

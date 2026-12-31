@@ -17,6 +17,7 @@
  */
 
 #include "views/log_view_dialog.hpp"
+#include "widgets/adw_wrapper.hpp"
 #include <glibmm/i18n.h>
 #include <fstream>
 #include <sstream>
@@ -40,7 +41,7 @@ LogViewDialog::LogViewDialog(const Glib::RefPtr<LogEntry>& entry) {
 
 void LogViewDialog::setup_ui(const Glib::RefPtr<LogEntry>& entry) {
     auto* root = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
-    set_child(*root);
+    adw::window_set_content(*this, adw::header_bar(), root);
 
     // Entry summary (Time / State / Job ID / Type)
     auto* info_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 2);

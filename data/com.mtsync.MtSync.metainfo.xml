@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.53" date="2027-01-01">
+      <description>
+        <p>The title bar now blends into the content in every window, as in the main window. When you add or edit a job, the Job, Schedule and Advanced tabs are in the title bar.</p>
+      </description>
+    </release>
     <release version="0.9.52" date="2027-01-01">
       <description>
         <p>Tooltips in German, French, Spanish, Japanese and Simplified Chinese are shorter and easier to read. In German and French, the tooltip on the button that opens a job's log file no longer repeats its text.</p>

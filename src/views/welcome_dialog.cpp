@@ -34,7 +34,7 @@ WelcomeDialog::WelcomeDialog(Settings& settings)
 void WelcomeDialog::setup_ui() {
     m_top_stack = Gtk::make_managed<Gtk::Stack>();
     m_top_stack->set_transition_type(Gtk::StackTransitionType::CROSSFADE);
-    set_child(*m_top_stack);
+    adw::window_set_content(*this, adw::header_bar(), m_top_stack);
 
     // ── "welcome" page ──────────────────────────────────────────────────
     auto* welcome_status = adw::status_page();

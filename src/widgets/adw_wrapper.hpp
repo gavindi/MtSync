@@ -95,6 +95,23 @@ inline void toolbar_view_set_content(Gtk::Widget* toolbar, Gtk::Widget* content)
         content->gobj());
 }
 
+// Makes `header` the window's only title bar, blended into `content`. The
+// header bar carries the window buttons. An invisible titlebar widget stops GTK
+// drawing its default one above it (the same thing AdwApplicationWindow does
+// internally). Call before the window is shown. Returns the toolbar view.
+inline Gtk::Widget* window_set_content(
+    Gtk::Window& window, Gtk::Widget* header, Gtk::Widget* content) {
+    auto* no_titlebar = Gtk::make_managed<Gtk::Box>();
+    no_titlebar->set_visible(false);
+    window.set_titlebar(*no_titlebar);
+
+    auto* toolbar = toolbar_view();
+    toolbar_view_add_top_bar(toolbar, header);
+    toolbar_view_set_content(toolbar, content);
+    window.set_child(*toolbar);
+    return toolbar;
+}
+
 // --- Toast Overlay ---
 
 inline Gtk::Widget* toast_overlay() {

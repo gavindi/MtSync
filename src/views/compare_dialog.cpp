@@ -174,9 +174,9 @@ void CompareDialog::cancel_load() {
 
 void CompareDialog::setup_ui() {
     auto* root = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
-    set_child(*root);
+    adw::window_set_content(*this, adw::header_bar(), root);
 
-    // Path label below the window's built-in title bar
+    // Path label below the title bar
     std::string path_text = m_src + "  →  " + m_dst;
     if (m_dry_run_job) {
         const char* type_name = "";

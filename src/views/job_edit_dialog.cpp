@@ -107,16 +107,15 @@ void JobEditDialog::setup_ui(rclone::JobType initial_type,
 
     // ── Outer container ───────────────────────────────────────────────────
     auto* outer = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
-    set_child(*outer);
-    end_editing_on_click_away(GTK_WIDGET(outer->gobj()));
-
     auto* stack = m_stack = adw::view_stack_new();
-    auto* switcher = adw::view_switcher(stack);
-    switcher->set_margin_top(6);
-    switcher->set_margin_start(4);
-    switcher->set_margin_end(4);
-    outer->append(*switcher);
     outer->append(*adw::view_stack_widget(stack));
+
+    // The tabs sit in the title bar, as in the main window
+    auto* header = adw::header_bar();
+    adw::header_bar_set_title_widget(header, adw::view_switcher(stack));
+    auto* toolbar = adw::window_set_content(*this, header, outer);
+    // On the toolbar view, so that clicking a tab ends editing too (#31)
+    end_editing_on_click_away(GTK_WIDGET(toolbar->gobj()));
 
     // ── "Job" tab ─────────────────────────────────────────────────────────
     auto* job_clamp = Glib::wrap(GTK_WIDGET(adw_clamp_new()));

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.53 — Matching Title Bars
+
+- **Every window has the main window's title bar** ([#32](https://github.com/gavindi/MtSync/issues/32)): the title bar and its buttons now blend into the content when you add or edit a job, compare folders, preview a dry run, choose a location, open a log entry or see the welcome screen
+- **Job tabs in the title bar**: when you add or edit a job, the **Job**, **Schedule** and **Advanced** tabs are now in the title bar, like the tabs in the main window
+
 ## 0.9.52 — Clearer Tooltips in Every Language
 
 - **Translated tooltips are shorter and more natural** ([#35](https://github.com/gavindi/MtSync/issues/35)): in German, French, Spanish, Japanese and Simplified Chinese, the descriptions shown when the pointer rests on a button or setting now use short, plain sentences. Dashes and semicolons that only joined sentences are also gone from the help for remote options and from a few hints in the app
