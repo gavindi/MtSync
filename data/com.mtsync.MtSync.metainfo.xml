@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.56" date="2027-01-02">
+      <description>
+        <p>The empty file filter field in a job no longer shows extra text when you click it.</p>
+      </description>
+    </release>
     <release version="0.9.55" date="2027-01-02">
       <description>
         <p>Each job now has a filter button that limits the activity log to that job's entries. A button above the log shows all jobs again.</p>

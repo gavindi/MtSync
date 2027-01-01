@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.55\n"
+"Project-Id-Version: MtSync 0.9.56\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2027-01-02 07:06+1000\n"
 "PO-Revision-Date: 2026-12-27 14:47+1000\n"

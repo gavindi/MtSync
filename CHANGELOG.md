@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.56 — Cleaner File Filter Field
+
+- **No extra text in a job's file filter** ([#31](https://github.com/gavindi/MtSync/issues/31)): clicking the empty **File Include Filters** field no longer shows **All files** where you type. Leaving the field blank still includes all files
+
 ## 0.9.55 — Filter the Activity Log by Job
 
 - **See one job's activity**: each job in the **Jobs** tab now has a funnel button that limits the activity log to that job's most recent 100 entries. Click it again, or click the new button to the left of the trash button above the log, to show all jobs again

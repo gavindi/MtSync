@@ -235,9 +235,6 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
     // File filters
     m_includes_entry = adw::entry_row();
     adw::preferences_row_set_title(m_includes_entry, _("File Include Filters (space-separated patterns)"));
-    gtk_text_set_placeholder_text(
-        GTK_TEXT(gtk_editable_get_delegate(GTK_EDITABLE(m_includes_entry->gobj()))),
-        _("All files"));
     if (!m_includes.empty()) {
         std::string joined;
         for (size_t i = 0; i < m_includes.size(); ++i) {

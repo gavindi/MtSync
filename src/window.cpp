@@ -64,12 +64,6 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
         "    outline: 2px solid " + focus_color + ";\n"
         "    outline-offset: -1px;\n"
         "}\n"
-        // GTK centres a placeholder in the whole entry row, over the title. Move
-        // it down to the text line, by half the height of the title and the gap
-        // below it. A margin would make the row taller (#31).
-        "row.entry text > placeholder {\n"
-        "    transform: translateY(calc(0.57em + 1.5px));\n"
-        "}\n"
     );
     Gtk::StyleContext::add_provider_for_display(
         Gdk::Display::get_default(), css, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
