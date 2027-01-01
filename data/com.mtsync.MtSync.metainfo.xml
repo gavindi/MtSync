@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.55" date="2027-01-02">
+      <description>
+        <p>Each job now has a filter button that limits the activity log to that job's entries. A button above the log shows all jobs again.</p>
+      </description>
+    </release>
     <release version="0.9.54" date="2027-01-01">
       <description>
         <p>Adding or editing a job now slides in over the main window, as it does for a remote, instead of opening a separate window.</p>

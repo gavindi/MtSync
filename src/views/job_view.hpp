@@ -62,6 +62,8 @@ private:
     Glib::RefPtr<Gio::ListStore<LogEntry>>     m_log_store;
     Glib::RefPtr<Gtk::MultiSelection>          m_log_selection;
     Gtk::Button*                               m_log_delete_btn = nullptr;
+    Gtk::Button*                               m_log_clear_filter_btn = nullptr;
+    std::string                                m_log_filter_id;  // job whose entries are shown; empty = all
 
     std::vector<rclone::Job> m_jobs;
     std::string              m_config_path;
@@ -71,6 +73,7 @@ private:
         Gtk::Widget*                      group        = nullptr;
         std::unique_ptr<Gtk::Button>      run_btn;
         std::unique_ptr<Gtk::Button>      stop_btn;
+        std::unique_ptr<Gtk::ToggleButton> filter_btn;
         std::unique_ptr<Gtk::Button>      edit_btn;
         std::unique_ptr<Gtk::Button>      del_btn;
         std::unique_ptr<Gtk::ProgressBar> progress;
@@ -98,6 +101,7 @@ private:
     void on_delete_job(size_t index);
     void refresh_log();
     void update_log_visibility();
+    void set_log_filter(const std::string& job_id);
     void on_log_row_activated(guint position);
     void on_delete_log_entries();
     void delete_selected_log_entries();

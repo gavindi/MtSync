@@ -80,6 +80,23 @@ const char* type_icon(rclone::JobType t) {
     return "dialog-question-symbolic";
 }
 
+// Whether a log line starts an entry ("[YYYY-MM-DD HH:MM:SS] STATE   ID [TYPE] …")
+// rather than continuing the text of the one before it.
+bool is_log_entry_start(std::string_view line) {
+    return line.size() > 21 && line[0] == '[' && line[20] == ']';
+}
+
+// Cheaper than the full regex, as a filtered refresh checks the whole log file.
+bool log_entry_is_for_job(std::string_view line, std::string_view job_id) {
+    auto pos = line.find_first_not_of(' ', 21);           // state
+    if (pos == std::string_view::npos) return false;
+    pos = line.find(' ', pos);
+    if (pos == std::string_view::npos) return false;
+    pos = line.find_first_not_of(' ', pos);               // job id
+    if (pos == std::string_view::npos) return false;
+    return line.substr(pos, line.find(' ', pos) - pos) == job_id;
+}
+
 } // namespace
 
 JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
@@ -175,6 +192,15 @@ JobView::JobView(rclone::RcloneManager& manager, DaemonProxy* daemon_proxy)
     log_header->add_css_class("caption");
     log_header->add_css_class("dim-label");
     log_header_row->append(*log_header);
+
+    m_log_clear_filter_btn = Gtk::make_managed<Gtk::Button>();
+    m_log_clear_filter_btn->set_icon_name("edit-clear-symbolic");
+    m_log_clear_filter_btn->set_valign(Gtk::Align::CENTER);
+    m_log_clear_filter_btn->add_css_class("flat");
+    m_log_clear_filter_btn->set_sensitive(false);
+    m_log_clear_filter_btn->set_tooltip_text(_("Show activity log entries for all jobs"));
+    m_log_clear_filter_btn->signal_clicked().connect([this]() { set_log_filter(""); });
+    log_header_row->append(*m_log_clear_filter_btn);
 
     m_log_delete_btn = Gtk::make_managed<Gtk::Button>();
     m_log_delete_btn->set_icon_name("user-trash-symbolic");
@@ -489,6 +515,11 @@ void JobView::rebuild_ui() {
     for (size_t i = 0; i < m_jobs.size(); ++i)
         append_job_row(i);
     update_group_visibility();
+
+    // Don't keep filtering by a job that has been deleted
+    if (!m_log_filter_id.empty() &&
+        std::ranges::find(m_jobs, m_log_filter_id, &rclone::Job::id) == m_jobs.end())
+        set_log_filter("");
 }
 
 void JobView::remove_job_row(size_t index) {
@@ -553,6 +584,20 @@ void JobView::append_job_row(size_t index) {
     ui.stop_btn->set_tooltip_text(_("Stop this job while it is running"));
     ui.stop_btn->signal_clicked().connect([this, i]() { on_stop_job(i); });
 
+    ui.filter_btn = std::make_unique<Gtk::ToggleButton>();
+    ui.filter_btn->set_icon_name("mtsync-filter-symbolic");
+    ui.filter_btn->set_valign(Gtk::Align::CENTER);
+    ui.filter_btn->add_css_class("flat");
+    ui.filter_btn->set_tooltip_text(_("Show only this job's entries in the activity log"));
+    ui.filter_btn->set_visible(m_log_box->get_visible());
+    ui.filter_btn->set_active(job.id == m_log_filter_id);
+    ui.filter_btn->signal_toggled().connect([this, btn = ui.filter_btn.get(), id = job.id]() {
+        if (btn->get_active())
+            set_log_filter(id);
+        else if (m_log_filter_id == id)  // not when another job's filter replaced this one
+            set_log_filter("");
+    });
+
     ui.edit_btn = std::make_unique<Gtk::Button>();
     ui.edit_btn->set_icon_name("document-edit-symbolic");
     ui.edit_btn->set_valign(Gtk::Align::CENTER);
@@ -577,6 +622,7 @@ void JobView::append_job_row(size_t index) {
 
     btn_box->append(*ui.run_btn);
     btn_box->append(*ui.stop_btn);
+    btn_box->append(*ui.filter_btn);
     btn_box->append(*ui.edit_btn);
     btn_box->append(*ui.del_btn);
     btn_box->append(*expand_btn);
@@ -846,6 +892,18 @@ void JobView::update_log_visibility() {
     const bool on = activity_log::enabled();
     m_log_box->set_visible(on);
     m_log_off_bar->set_visible(!on);
+    for (auto& ui : m_ui_rows)
+        if (ui.filter_btn) ui.filter_btn->set_visible(on);
+}
+
+void JobView::set_log_filter(const std::string& job_id) {
+    if (job_id == m_log_filter_id) return;
+    m_log_filter_id = job_id;
+    m_log_clear_filter_btn->set_sensitive(!m_log_filter_id.empty());
+    for (size_t i = 0; i < m_ui_rows.size() && i < m_jobs.size(); ++i)
+        if (m_ui_rows[i].filter_btn)
+            m_ui_rows[i].filter_btn->set_active(m_jobs[i].id == m_log_filter_id);
+    refresh_log();
 }
 
 void JobView::refresh_log() {
@@ -856,11 +914,16 @@ void JobView::refresh_log() {
     m_log_store->remove_all();
     if (!f) return;
 
-    // Only keep the last 100 lines to avoid blocking the UI thread on large logs
+    // Only keep the last 100 lines to avoid blocking the UI thread on large logs.
+    // With a filter, that is the last 100 lines of the chosen job.
     constexpr size_t MAX_LINES = 100;
     std::deque<std::string> lines;
     std::string line;
+    bool wanted = m_log_filter_id.empty();
     while (std::getline(f, line)) {
+        if (!m_log_filter_id.empty() && is_log_entry_start(line))
+            wanted = log_entry_is_for_job(line, m_log_filter_id);
+        if (!wanted) continue;
         lines.push_back(std::move(line));
         if (lines.size() > MAX_LINES) lines.pop_front();
     }

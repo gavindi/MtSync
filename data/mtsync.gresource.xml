@@ -145,6 +145,7 @@
     <file preprocess="xml-stripblanks">list-add-symbolic.svg</file>
     <file preprocess="xml-stripblanks">media-playback-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">media-playback-stop-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">mtsync-filter-symbolic.svg</file>
     <file preprocess="xml-stripblanks">network-error-symbolic.svg</file>
     <file preprocess="xml-stripblanks">network-server-symbolic.svg</file>
     <file preprocess="xml-stripblanks">object-select-symbolic.svg</file>

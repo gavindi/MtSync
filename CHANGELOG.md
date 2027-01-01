@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.55 — Filter the Activity Log by Job
+
+- **See one job's activity**: each job in the **Jobs** tab now has a funnel button that limits the activity log to that job's most recent 100 entries. Click it again, or click the new button to the left of the trash button above the log, to show all jobs again
+
 ## 0.9.54 — Job Form in the Main Window
 
 - **Jobs open in the main window**: adding or editing a job now slides in over the main window, as it does for a remote, instead of opening a separate window. This also applies to **Copy**, **Move**, **Sync** and **Mount** in the **Browse** tab. While the form is open, its **Job**, **Schedule** and **Advanced** tabs replace the main tabs in the title bar. **Cancel**, the back button and **Esc** return to where you were without saving

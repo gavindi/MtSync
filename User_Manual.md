@@ -277,6 +277,7 @@ The Jobs tab lists all your saved jobs. Each row shows:
 - **Control buttons:**
   - Green **Run** button — start the job immediately
   - Red **Stop** button — halt a running job or unmount a mounted drive
+  - Funnel **Filter** button — show only this job's entries in the [Activity Log](#activity-log) (hidden while the log is turned off)
   - Pencil **Edit** button — modify the job configuration
   - Trash **Delete** button — remove the job (does not delete any files)
 - **Progress bar** — visible while a transfer is running, showing percentage complete
@@ -290,6 +291,8 @@ Click the **chevron** button on any row to expand it and see the full source/des
 Below the job list, the Activity Log records every job execution with a timestamp, result (STARTED, COMPLETED, SKIPPED, RETRYING), job type, and a details message. The most recent 100 entries are shown. A run started by [Watch Mode](#6-watch-mode-react-to-file-changes) is marked `(triggered by file watch)` in its STARTED entry.
 
 Click a row to select it, and use Ctrl-click or Shift-click to select several rows. The trash button at the right end of the "Activity log (Double click for details)" line deletes the selected entries. Mt. Sync asks for confirmation first, and any error log file linked to a deleted entry is deleted too. Double-clicking a row still opens its details.
+
+To see the entries of one job only, click the **Filter** button (funnel icon) on its row. The log then shows that job's most recent 100 entries, and the button stays highlighted. To show all jobs again, click the button once more, or click the clear button to the left of the trash button above the log. Deleting the job also removes the filter.
 
 Older entries can also be removed automatically, or the log turned off — see **Settings → Activity Log** below.
 
