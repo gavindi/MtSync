@@ -34,16 +34,17 @@ namespace mtsync {
 
 namespace {
 
+// Labels are untranslated: this table is built before the language is set up
 struct Preset { const char* label; const char* minute; const char* hour;
                 const char* dom;   const char* month;  const char* dow; };
 
 const Preset k_presets[] = {
-    {_("Every minute"), "*", "*", "*", "*", "*"},
-    {_("Hourly"),       "0", "*", "*", "*", "*"},
-    {_("Daily"),        "0", "0", "*", "*", "*"},
-    {_("Weekly"),       "0", "0", "*", "*", "0"},
-    {_("Monthly"),      "0", "0", "1", "*", "*"},
-    {_("Custom"),       nullptr, nullptr, nullptr, nullptr, nullptr},
+    {N_("Every minute"), "*", "*", "*", "*", "*"},
+    {N_("Hourly"),       "0", "*", "*", "*", "*"},
+    {N_("Daily"),        "0", "0", "*", "*", "*"},
+    {N_("Weekly"),       "0", "0", "*", "*", "0"},
+    {N_("Monthly"),      "0", "0", "1", "*", "*"},
+    {N_("Custom"),       nullptr, nullptr, nullptr, nullptr, nullptr},
 };
 
 constexpr guint job_type_to_index(rclone::JobType t) {
@@ -114,40 +115,38 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
 
     // ── Outer container ───────────────────────────────────────────────────
     auto* outer = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
-    auto* stack = m_stack = adw::view_stack_new();
-    outer->append(*adw::view_stack_widget(stack));
+    outer->set_vexpand(true);
+    append(*outer);
+    end_editing_on_click_away(GTK_WIDGET(outer->gobj()));
 
-    // The tabs take the place of the main ones in the title bar
-    auto* header = adw::header_bar();
-    adw::header_bar_set_title_widget(header, adw::view_switcher(stack));
-    auto* toolbar = adw::toolbar_view_with(header, outer);
-    toolbar->set_vexpand(true);
-    append(*toolbar);
-    // On the toolbar view, so that clicking a tab ends editing too (#31)
-    end_editing_on_click_away(GTK_WIDGET(toolbar->gobj()));
+    // Two columns of equal width. Each scrolls by itself when the window is too
+    // low for it.
+    auto* columns = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 0);
+    columns->set_homogeneous(true);
+    columns->set_vexpand(true);
+    outer->append(*columns);
 
-    // Tabs scroll when the window is too low for them
-    auto scrolled = [](Gtk::Widget* child) {
+    auto add_column = [columns]() {
+        auto* clamp = Glib::wrap(GTK_WIDGET(adw_clamp_new()));
+        adw_clamp_set_maximum_size(ADW_CLAMP(clamp->gobj()), 520);
+        clamp->set_margin_top(24);
+        clamp->set_margin_bottom(12);
+        clamp->set_margin_start(12);
+        clamp->set_margin_end(12);
+
+        auto* content = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 18);
+        adw_clamp_set_child(ADW_CLAMP(clamp->gobj()), GTK_WIDGET(content->gobj()));
+
         auto* scroll = Gtk::make_managed<Gtk::ScrolledWindow>();
         scroll->set_policy(Gtk::PolicyType::NEVER, Gtk::PolicyType::AUTOMATIC);
-        scroll->set_vexpand(true);
-        scroll->set_child(*child);
-        return scroll;
+        scroll->set_hexpand(true);
+        scroll->set_child(*clamp);
+        columns->append(*scroll);
+        return content;
     };
 
-    // ── "Job" tab ─────────────────────────────────────────────────────────
-    auto* job_clamp = Glib::wrap(GTK_WIDGET(adw_clamp_new()));
-    adw_clamp_set_maximum_size(ADW_CLAMP(job_clamp->gobj()), 520);
-    job_clamp->set_margin_top(24);
-    job_clamp->set_margin_bottom(12);
-    job_clamp->set_margin_start(12);
-    job_clamp->set_margin_end(12);
-    adw_view_stack_page_set_icon_name(
-        adw::view_stack_add_titled(stack, scrolled(job_clamp), "job", _("Job")),
-        "document-edit-symbolic");
-
-    auto* vbox = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 18);
-    adw_clamp_set_child(ADW_CLAMP(job_clamp->gobj()), GTK_WIDGET(vbox->gobj()));
+    // ── Left column: job and advanced settings ────────────────────────────
+    auto* vbox = add_column();
 
     // Job Configuration group
     auto* group = adw::preferences_group();
@@ -310,72 +309,83 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
     }
     adw::preferences_group_add(group, m_cache_mode_row);
 
-    // ── "Schedule" tab ────────────────────────────────────────────────────
-    auto* sched_outer = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 0);
-    adw_view_stack_page_set_icon_name(
-        adw::view_stack_add_titled(stack, sched_outer, "schedule", _("Schedule")),
-        "alarm-symbolic");
+    // Advanced group, collapsed at first
+    auto* adv_group = adw::preferences_group();
+    vbox->append(*adv_group);
+    m_advanced_expander = adw::expander_row();
+    adw::preferences_row_set_title(m_advanced_expander, _("Advanced"));
+    adw::preferences_group_add(adv_group, m_advanced_expander);
 
-    // Enable Schedule switch (full-width, above two-column area)
-    auto* sched_enable_group = adw::preferences_group();
-    sched_enable_group->set_margin_top(16);
-    sched_enable_group->set_margin_bottom(8);
-    sched_enable_group->set_margin_start(16);
-    sched_enable_group->set_margin_end(16);
-    sched_outer->append(*sched_enable_group);
+    m_bandwidth_entry = adw::entry_row();
+    adw::preferences_row_set_title(m_bandwidth_entry, _("Bandwidth Limit (e.g. 10M)"));
+    if (m_editing && !m_editing->bandwidth.empty())
+        adw::entry_row_set_text(m_bandwidth_entry, m_editing->bandwidth.c_str());
+    adw::expander_row_add_row(m_advanced_expander, m_bandwidth_entry);
+
+    {
+        auto settings = load_settings();
+        int pt_val = (m_editing && m_editing->parallel_transfers > 0)
+                     ? m_editing->parallel_transfers
+                     : settings.parallel_transfers;
+        m_parallel_transfers_entry = adw::entry_row();
+        adw::preferences_row_set_title(m_parallel_transfers_entry, _("Parallel Transfers"));
+        adw::entry_row_set_text(m_parallel_transfers_entry,
+            std::format("{}", pt_val).c_str());
+        adw::expander_row_add_row(m_advanced_expander, m_parallel_transfers_entry);
+
+        int r_val = (m_editing && m_editing->retries >= 0)
+                    ? m_editing->retries
+                    : settings.retries;
+        m_retries_entry = adw::entry_row();
+        adw::preferences_row_set_title(m_retries_entry, _("Retries on Failure"));
+        adw::entry_row_set_text(m_retries_entry, std::format("{}", r_val).c_str());
+        adw::expander_row_add_row(m_advanced_expander, m_retries_entry);
+    }
+
+    m_extra_flags_entry = adw::entry_row();
+    adw::preferences_row_set_title(m_extra_flags_entry, _("Extra rclone Flags"));
+    adw_entry_row_set_input_hints(ADW_ENTRY_ROW(m_extra_flags_entry->gobj()), GTK_INPUT_HINT_NO_SPELLCHECK);
+    if (m_editing && !m_editing->extra_flags.empty())
+        adw::entry_row_set_text(m_extra_flags_entry, m_editing->extra_flags.c_str());
+    adw::expander_row_add_row(m_advanced_expander, m_extra_flags_entry);
+
+    add_number_field(m_parallel_transfers_entry, 1,
+        N_("Parallel transfers must be a whole number, 1 or more."));
+    add_number_field(m_retries_entry, 0,
+        N_("Retries on failure must be a whole number, 0 or more."));
+
+    // ── Right column: schedule and its preview ────────────────────────────
+    auto* sched_vbox = add_column();
+
+    auto* triggers_group = adw::preferences_group();
+    adw::preferences_group_set_title(triggers_group, _("Schedule"));
+    sched_vbox->append(*triggers_group);
 
     m_schedule_switch = adw::switch_row();
     adw::preferences_row_set_title(m_schedule_switch, _("Enable Schedule"));
     m_schedule_switch->set_tooltip_text(_("Run this job automatically on the cron schedule defined below instead of only when started manually"));
     bool sched_on = m_editing && m_editing->schedule_enabled;
     adw::switch_row_set_active(m_schedule_switch, sched_on);
-    adw::preferences_group_add(sched_enable_group, m_schedule_switch);
+    adw::preferences_group_add(triggers_group, m_schedule_switch);
 
     // Watch for Changes switch — an independent trigger alongside the cron
     // schedule above; both can be enabled at once (watch mode reacts quickly
     // to local edits, the schedule remains useful as a periodic catch-all,
     // e.g. for bisync's remote side which can't be watched locally).
-    auto* watch_group = adw::preferences_group();
-    watch_group->set_margin_top(8);
-    watch_group->set_margin_bottom(8);
-    watch_group->set_margin_start(16);
-    watch_group->set_margin_end(16);
-    sched_outer->append(*watch_group);
-
     m_watch_switch = adw::switch_row();
     adw::preferences_row_set_title(m_watch_switch, _("Watch for Changes"));
     m_watch_switch->set_tooltip_text(_("Automatically run this job shortly after files change in the source directory, in addition to (or instead of) the schedule above. Requires a local source directory."));
     if (m_editing) adw::switch_row_set_active(m_watch_switch, m_editing->watch_enabled);
     m_watch_switch->set_visible(initial_type != rclone::JobType::Mount);
     m_watch_switch->set_sensitive(watch::is_local_path(adw::entry_row_get_text(m_source_entry)));
-    adw::preferences_group_add(watch_group, m_watch_switch);
-
-    // Two-column layout
-    auto* sched_columns = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 0);
-    sched_columns->set_hexpand(true);
-    sched_columns->set_vexpand(true);
-    sched_outer->append(*sched_columns);
-
-    // ── LEFT: editor panel ────────────────────────────────────────────────
-    auto* left_scroll = Gtk::make_managed<Gtk::ScrolledWindow>();
-    left_scroll->set_hexpand(true);
-    left_scroll->set_vexpand(true);
-    left_scroll->set_policy(Gtk::PolicyType::NEVER, Gtk::PolicyType::AUTOMATIC);
-    sched_columns->append(*left_scroll);
-
-    auto* left_vbox = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 16);
-    left_vbox->set_margin_top(8);
-    left_vbox->set_margin_bottom(16);
-    left_vbox->set_margin_start(16);
-    left_vbox->set_margin_end(16);
-    left_scroll->set_child(*left_vbox);
+    adw::preferences_group_add(triggers_group, m_watch_switch);
 
     // Presets group
     auto* preset_group = adw::preferences_group();
-    left_vbox->append(*preset_group);
+    sched_vbox->append(*preset_group);
 
     auto* preset_list = gtk_string_list_new(nullptr);
-    for (auto& p : k_presets) gtk_string_list_append(preset_list, p.label);
+    for (auto& p : k_presets) gtk_string_list_append(preset_list, _(p.label));
     m_preset_combo = adw::combo_row();
     adw::preferences_row_set_title(m_preset_combo, _("Preset"));
     adw::combo_row_set_string_list_model(m_preset_combo, preset_list);
@@ -402,7 +412,7 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
     adw_preferences_group_set_description(
         ADW_PREFERENCES_GROUP(time_group->gobj()),
         _("Use * for every value, a number, a range (1-5), a list (1,3), or a step (*/2)."));
-    left_vbox->append(*time_group);
+    sched_vbox->append(*time_group);
 
     m_minute_entry = make_cron_entry(_("Minute"), m_editing ? m_editing->cron_minute.c_str() : "0");
     m_hour_entry   = make_cron_entry(_("Hour"),   m_editing ? m_editing->cron_hour.c_str()   : "*");
@@ -412,10 +422,19 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
     // Days group
     auto* days_group = adw::preferences_group();
     adw::preferences_group_set_title(days_group, _("Days"));
-    left_vbox->append(*days_group);
+    sched_vbox->append(*days_group);
 
     m_dom_entry = make_cron_entry(_("Day of Month"), m_editing ? m_editing->cron_day.c_str() : "*");
     adw::preferences_group_add(days_group, m_dom_entry);
+
+    // Checkboxes go four to a row, so that a column isn't too wide for the window
+    auto make_check_grid = []() {
+        auto* grid = Gtk::make_managed<Gtk::Grid>();
+        grid->set_column_homogeneous(true);
+        grid->set_column_spacing(8);
+        grid->set_row_spacing(4);
+        return grid;
+    };
 
     // Day-of-week checkboxes as a plain row inside the preferences group
     auto* dow_row = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 4);
@@ -428,40 +447,36 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
     dow_label->add_css_class("caption");
     dow_label->add_css_class("dim-label");
     dow_row->append(*dow_label);
-    auto* dow_checks_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 8);
+    auto* dow_grid = make_check_grid();
     const char* dow_names[] = {_("Sun"),_("Mon"),_("Tue"),_("Wed"),_("Thu"),_("Fri"),_("Sat")};
     for (int i = 0; i < 7; ++i) {
         m_dow_checks[i] = Gtk::make_managed<Gtk::CheckButton>(dow_names[i]);
         m_dow_checks[i]->set_active(true);
-        dow_checks_box->append(*m_dow_checks[i]);
+        dow_grid->attach(*m_dow_checks[i], i % 4, i / 4);
     }
-    dow_row->append(*dow_checks_box);
+    dow_row->append(*dow_grid);
     adw::preferences_group_add(days_group, dow_row);
 
     // Months group
     auto* months_group = adw::preferences_group();
     adw::preferences_group_set_title(months_group, _("Months"));
-    left_vbox->append(*months_group);
+    sched_vbox->append(*months_group);
 
-    auto* months_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 4);
-    months_box->set_margin_top(8);
-    months_box->set_margin_bottom(8);
-    months_box->set_margin_start(12);
-    months_box->set_margin_end(12);
+    auto* months_grid = make_check_grid();
+    months_grid->set_margin_top(8);
+    months_grid->set_margin_bottom(8);
+    months_grid->set_margin_start(12);
+    months_grid->set_margin_end(12);
     const char* month_names[] = {
         _("Jan"),_("Feb"),_("Mar"),_("Apr"),_("May"),_("Jun"),
         _("Jul"),_("Aug"),_("Sep"),_("Oct"),_("Nov"),_("Dec")
     };
-    auto* months_row1 = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 8);
-    auto* months_row2 = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::HORIZONTAL, 8);
     for (int i = 0; i < 12; ++i) {
         m_month_checks[i] = Gtk::make_managed<Gtk::CheckButton>(month_names[i]);
         m_month_checks[i]->set_active(true);
-        (i < 6 ? months_row1 : months_row2)->append(*m_month_checks[i]);
+        months_grid->attach(*m_month_checks[i], i % 4, i / 4);
     }
-    months_box->append(*months_row1);
-    months_box->append(*months_row2);
-    adw::preferences_group_add(months_group, months_box);
+    adw::preferences_group_add(months_group, months_grid);
 
     // Load existing cron values into checkboxes (if editing)
     if (m_editing) {
@@ -492,39 +507,31 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
         m_preset_updating = false;
     }
 
-    // ── RIGHT: preview panel ──────────────────────────────────────────────
-    auto* sep = Gtk::make_managed<Gtk::Separator>(Gtk::Orientation::VERTICAL);
-    sched_columns->append(*sep);
-
-    auto* right_vbox = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 8);
-    right_vbox->set_size_request(270, -1);
-    right_vbox->set_margin_top(8);
-    right_vbox->set_margin_bottom(16);
-    right_vbox->set_margin_start(16);
-    right_vbox->set_margin_end(16);
-    sched_columns->append(*scrolled(right_vbox));
+    // Preview
+    auto* preview_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 8);
+    sched_vbox->append(*preview_box);
 
     auto* preview_title = Gtk::make_managed<Gtk::Label>(_("Schedule Preview"));
     preview_title->add_css_class("heading");
     preview_title->set_xalign(0.0f);
-    right_vbox->append(*preview_title);
+    preview_box->append(*preview_title);
 
     m_preview_cron_label = Gtk::make_managed<Gtk::Label>("");
     m_preview_cron_label->add_css_class("monospace");
     m_preview_cron_label->set_xalign(0.0f);
-    right_vbox->append(*m_preview_cron_label);
+    preview_box->append(*m_preview_cron_label);
 
     m_preview_desc_label = Gtk::make_managed<Gtk::Label>("");
     m_preview_desc_label->add_css_class("dim-label");
     m_preview_desc_label->set_xalign(0.0f);
     m_preview_desc_label->set_wrap(true);
-    right_vbox->append(*m_preview_desc_label);
+    preview_box->append(*m_preview_desc_label);
 
-    right_vbox->append(*Gtk::make_managed<Gtk::Separator>());
+    preview_box->append(*Gtk::make_managed<Gtk::Separator>());
 
     m_preview_calendar = Gtk::make_managed<Gtk::Calendar>();
     m_preview_calendar->set_hexpand(true);
-    right_vbox->append(*m_preview_calendar);
+    preview_box->append(*m_preview_calendar);
 
     {
         GDateTime* now = g_date_time_new_now_local();
@@ -537,7 +544,7 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
         tz_lbl->add_css_class("caption");
         tz_lbl->set_xalign(0.0f);
         tz_lbl->set_wrap(true);
-        right_vbox->append(*tz_lbl);
+        preview_box->append(*tz_lbl);
         g_date_time_unref(now);
     }
 
@@ -545,7 +552,7 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
     upcoming_scroll->set_size_request(-1, 150);
     upcoming_scroll->set_vexpand(false);
     upcoming_scroll->set_policy(Gtk::PolicyType::NEVER, Gtk::PolicyType::AUTOMATIC);
-    right_vbox->append(*upcoming_scroll);
+    preview_box->append(*upcoming_scroll);
 
     m_upcoming_box = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 2);
     upcoming_scroll->set_child(*m_upcoming_box);
@@ -556,68 +563,13 @@ void JobEditView::setup_ui(rclone::JobType initial_type,
     m_preview_calendar->property_month().signal_changed().connect(
         sigc::mem_fun(*this, &JobEditView::refresh_calendar_marks));
 
-    // ── "Advanced" tab ────────────────────────────────────────────────────
-    auto* adv_clamp = Glib::wrap(GTK_WIDGET(adw_clamp_new()));
-    adw_clamp_set_maximum_size(ADW_CLAMP(adv_clamp->gobj()), 520);
-    adv_clamp->set_margin_top(24);
-    adv_clamp->set_margin_bottom(12);
-    adv_clamp->set_margin_start(12);
-    adv_clamp->set_margin_end(12);
-    adw_view_stack_page_set_icon_name(
-        adw::view_stack_add_titled(stack, scrolled(adv_clamp), "advanced", _("Advanced")),
-        "preferences-other-symbolic");
-
-    auto* adv_vbox = Gtk::make_managed<Gtk::Box>(Gtk::Orientation::VERTICAL, 18);
-    adw_clamp_set_child(ADW_CLAMP(adv_clamp->gobj()), GTK_WIDGET(adv_vbox->gobj()));
-
-    auto* adv_group = adw::preferences_group();
-    adv_vbox->append(*adv_group);
-
-    m_bandwidth_entry = adw::entry_row();
-    adw::preferences_row_set_title(m_bandwidth_entry, _("Bandwidth Limit (e.g. 10M)"));
-    if (m_editing && !m_editing->bandwidth.empty())
-        adw::entry_row_set_text(m_bandwidth_entry, m_editing->bandwidth.c_str());
-    adw::preferences_group_add(adv_group, m_bandwidth_entry);
-
-    {
-        auto settings = load_settings();
-        int pt_val = (m_editing && m_editing->parallel_transfers > 0)
-                     ? m_editing->parallel_transfers
-                     : settings.parallel_transfers;
-        m_parallel_transfers_entry = adw::entry_row();
-        adw::preferences_row_set_title(m_parallel_transfers_entry, _("Parallel Transfers"));
-        adw::entry_row_set_text(m_parallel_transfers_entry,
-            std::format("{}", pt_val).c_str());
-        adw::preferences_group_add(adv_group, m_parallel_transfers_entry);
-
-        int r_val = (m_editing && m_editing->retries >= 0)
-                    ? m_editing->retries
-                    : settings.retries;
-        m_retries_entry = adw::entry_row();
-        adw::preferences_row_set_title(m_retries_entry, _("Retries on Failure"));
-        adw::entry_row_set_text(m_retries_entry, std::format("{}", r_val).c_str());
-        adw::preferences_group_add(adv_group, m_retries_entry);
-    }
-
-    m_extra_flags_entry = adw::entry_row();
-    adw::preferences_row_set_title(m_extra_flags_entry, _("Extra rclone Flags"));
-    adw_entry_row_set_input_hints(ADW_ENTRY_ROW(m_extra_flags_entry->gobj()), GTK_INPUT_HINT_NO_SPELLCHECK);
-    if (m_editing && !m_editing->extra_flags.empty())
-        adw::entry_row_set_text(m_extra_flags_entry, m_editing->extra_flags.c_str());
-    adw::preferences_group_add(adv_group, m_extra_flags_entry);
-
-    add_number_field(m_parallel_transfers_entry, 1,
-        N_("Parallel transfers must be a whole number, 1 or more."));
-    add_number_field(m_retries_entry, 0,
-        N_("Retries on failure must be a whole number, 0 or more."));
-
     for (auto* row : {m_source_entry, m_dest_entry, m_includes_entry,
                       m_minute_entry, m_hour_entry, m_dom_entry,
                       m_bandwidth_entry, m_parallel_transfers_entry,
                       m_retries_entry, m_extra_flags_entry})
         end_editing_on_enter(row);
 
-    // ── Buttons (outside tab stack) ───────────────────────────────────────
+    // ── Buttons (below both columns) ──────────────────────────────────────
     m_error_label = Gtk::make_managed<Gtk::Label>();
     m_error_label->set_wrap(true);
     m_error_label->set_margin_start(12);
@@ -988,8 +940,25 @@ bool JobEditView::validate() {
     update_error_label();
     if (!invalid) return true;
 
-    adw_view_stack_set_visible_child_name(m_stack, "advanced");
+    adw_expander_row_set_expanded(ADW_EXPANDER_ROW(m_advanced_expander->gobj()), TRUE);
     gtk_widget_grab_focus(invalid->row->gobj());
+    // Focusing scrolls to the row, but the section may still be expanding, and
+    // the error label makes the column lower and can cover the row. So scroll
+    // again after that. Ticks run before a frame's layout, so wait one more.
+    gtk_widget_add_tick_callback(invalid->row->gobj(),
+        +[](GtkWidget* row, GdkFrameClock*, gpointer data) -> gboolean {
+            auto* revealer = gtk_widget_get_ancestor(row, GTK_TYPE_REVEALER);
+            if (revealer && !gtk_revealer_get_child_revealed(GTK_REVEALER(revealer)))
+                return G_SOURCE_CONTINUE;
+            auto* laid_out = static_cast<gboolean*>(data);
+            if (!*laid_out) {
+                *laid_out = TRUE;
+                return G_SOURCE_CONTINUE;
+            }
+            if (auto* viewport = gtk_widget_get_ancestor(row, GTK_TYPE_VIEWPORT))
+                gtk_viewport_scroll_to(GTK_VIEWPORT(viewport), row, nullptr);
+            return G_SOURCE_REMOVE;
+        }, g_new0(gboolean, 1), g_free);
     return false;
 }
 

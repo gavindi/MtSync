@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 07:06+1000\n"
+"POT-Creation-Date: 2027-01-02 09:18+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7721,7 +7721,7 @@ msgid "Update"
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:315
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:640
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:589
 msgid "Save"
 msgstr ""
 
@@ -7733,7 +7733,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:395
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:322
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:646
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:595
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1011
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1283
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1471
@@ -7838,7 +7838,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:77
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:185
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:815
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:160
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:159
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:161
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1224
 msgid "Copy"
@@ -7854,7 +7854,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:253
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:186
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:820
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:161
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:160
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:163
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1225
 msgid "Move"
@@ -7868,7 +7868,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:93
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:184
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:159
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:158
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:159
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1223
 msgid "Sync"
@@ -7882,7 +7882,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:101
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:187
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:162
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:161
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:165
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1226
 msgid "Mount"
@@ -8219,95 +8219,86 @@ msgstr[1] ""
 msgid "Page {} of {}  ({})"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:41
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:42
 msgid "Every minute"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:42
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:43
 msgid "Hourly"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:43
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:44
 msgid "Daily"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:44
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:45
 msgid "Weekly"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:45
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:46
 msgid "Monthly"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:46
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:47
 msgid "Custom"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:146
-msgid "Job"
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:154
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:153
 msgid "Job Configuration"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:164
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:163
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:302
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:63
 msgid "Type"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:208
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:207
 msgid "Source"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:214
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:213
 msgid "Browse for the source"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:221
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:220
 msgid "Destination"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:227
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:226
 msgid "Browse for the destination"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:237
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:236
 msgid "File Include Filters (space-separated patterns)"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:240
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1237
-msgid "All files"
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:254
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:632
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:250
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:581
 msgid "Dry Run"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:255
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:251
 msgid ""
 "Simulate the transfer without moving or modifying any files — useful for "
 "previewing what would change before committing"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:262
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:258
 msgid "Bi-directional sync"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:263
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:259
 msgid ""
 "Synchronise changes in both directions so that new or modified files on "
 "either side are propagated to the other; uses rclone bisync"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:270
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:266
 msgid "Force Deletes"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:271
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:267
 msgid ""
 "Allow bi-directional sync to propagate deletions. rclone's delete-safety "
 "check is unreliable when run this way, so without this enabled ANY deletion "
@@ -8316,277 +8307,277 @@ msgid ""
 "including for large accidental deletions."
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:279
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:275
 msgid "Enable Checksum"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:280
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:276
 msgid ""
 "Verify each transferred file's checksum against the source — slower but "
 "guarantees bit-perfect copies"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:287
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:283
 msgid "Mount at Start-up"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:284
 msgid ""
 "Automatically mount this remote when the Mt. Sync daemon starts, so the "
 "mount point is available on every login without manual intervention"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:300
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:296
 msgid "Cache Mode"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:319
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:635
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:713
-msgid "Schedule"
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:316
+msgid "Advanced"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:320
+msgid "Bandwidth Limit (e.g. 10M)"
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:331
+msgid "Parallel Transfers"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:340
+msgid "Retries on Failure"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:346
+msgid "Extra rclone Flags"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:353
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:544
+msgid "Parallel transfers must be a whole number, 1 or more."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:355
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:548
+msgid "Retries on failure must be a whole number, 0 or more."
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:361
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:584
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:662
+msgid "Schedule"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:365
 msgid "Enable Schedule"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:332
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:366
 msgid ""
 "Run this job automatically on the cron schedule defined below instead of "
 "only when started manually"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:349
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:376
 msgid "Watch for Changes"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:350
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:688
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:377
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:637
 msgid ""
 "Automatically run this job shortly after files change in the source "
 "directory, in addition to (or instead of) the schedule above. Requires a "
 "local source directory."
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:383
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:390
 msgid "Preset"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:396
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:403
 msgid ""
 "Reset this cron field to wildcard (*), which matches every minute, hour, or "
 "day"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:404
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:411
 msgid "Minutes / Hours"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:407
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:414
 msgid ""
 "Use * for every value, a number, a range (1-5), a list (1,3), or a step (*/"
 "2)."
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:417
 msgid "Minute"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:411
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:418
 msgid "Hour"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:417
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:424
 msgid "Days"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:420
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:427
 msgid "Day of Month"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:429
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:445
 msgid "Day of Week"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Sun"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Mon"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Tue"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Wed"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Thu"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Fri"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Sat"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:446
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:462
 msgid "Months"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Jan"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Feb"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Mar"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Apr"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "May"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Jun"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Jul"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Aug"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Sep"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Oct"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Nov"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Dec"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:510
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:514
 msgid "Schedule Preview"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:537
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:541
 #, c++-format
 msgid "System Time Zone: {}"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:570
-msgid "Advanced"
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:580
-msgid "Bandwidth Limit (e.g. 10M)"
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:591
-msgid "Parallel Transfers"
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:600
-msgid "Retries on Failure"
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:606
-msgid "Extra rclone Flags"
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:613
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:544
-msgid "Parallel transfers must be a whole number, 1 or more."
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:615
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:548
-msgid "Retries on failure must be a whole number, 0 or more."
-msgstr ""
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:635
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:713
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:584
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:662
 msgid "Run Now"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:637
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:586
 msgid "Run or schedule this job immediately with the current settings"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:643
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:592
 msgid "Save this job's configuration without running or scheduling it now"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:648
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:597
 msgid "Discard any unsaved changes and go back"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:689
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:638
 msgid "Watch mode requires a local source directory"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:771
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:720
 msgid "Example: onedrive:Documents"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:772
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:721
 msgid "Example: /home/username/Documents or onedrive:Documents"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:774
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:723
 msgid "Example: /home/username/OneDrive"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:775
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:724
 msgid "Example: onedrive:Documents or /home/username/Documents"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:784
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:733
 msgid "Choose Source"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:784
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:733
 msgid "Choose Destination"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:821
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:770
 msgid "Dry run preview isn't available for bi-directional sync"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:822
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:771
 msgid ""
 "Simulate this job now with the current settings and preview what would "
 "change. Nothing is modified, regardless of the Dry Run toggle."
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1051
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1017
 msgid "Edit Job"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1051
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1017
 msgid "New Job"
 msgstr ""
 
@@ -8607,7 +8598,7 @@ msgid "running"
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:127
-#: /home/ggraham/Projects/MtSync/src/window.cpp:84
+#: /home/ggraham/Projects/MtSync/src/window.cpp:92
 msgid "Jobs"
 msgstr ""
 
@@ -8669,7 +8660,7 @@ msgid "Activity log is off"
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:406
-#: /home/ggraham/Projects/MtSync/src/window.cpp:92
+#: /home/ggraham/Projects/MtSync/src/window.cpp:100
 msgid "Settings"
 msgstr ""
 
@@ -8799,6 +8790,10 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1233
 msgid "Mt. Sync jobs (JSON)"
+msgstr ""
+
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1237
+msgid "All files"
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1267
@@ -9238,7 +9233,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:139
 msgid ""
 "Fine-tune the job — dry run, bi-directional sync, checksums, cache mode — in "
-"the job editor's Job tab."
+"the job editor."
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:141
@@ -9255,8 +9250,8 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:144
 msgid ""
-"Want it to run automatically? Enable a schedule in the job editor's Schedule "
-"tab and set a cron-style time."
+"Want it to run automatically? Enable a schedule in the job editor and set a "
+"cron-style time."
 msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:221
@@ -9346,14 +9341,14 @@ msgstr[1] ""
 msgid "Remote"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:80
+#: /home/ggraham/Projects/MtSync/src/window.cpp:88
 msgid "Browse"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:88
+#: /home/ggraham/Projects/MtSync/src/window.cpp:96
 msgid "Remotes"
 msgstr ""
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:96
+#: /home/ggraham/Projects/MtSync/src/window.cpp:104
 msgid "About"
 msgstr ""

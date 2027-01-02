@@ -37,18 +37,18 @@ desktop application backed by a persistent daemon.
 - **Jobs system** — Define Sync, Copy, Move, and Mount jobs; run them on demand, on a cron
   schedule, or reactively via watch mode; real-time progress with transfer stats (files, speed, ETA); jobs persist across GUI
   restarts; each job row shows a type icon, a `SourceDir → DestDir` display name, and a footer
-  with the job UUID and last status; the add/edit form slides in over the main window and is split into three tabs — **Job**
+  with the job UUID and last status; the add/edit form slides in over the current tab, with the main tabs still visible, and shows everything on one page — **Job Configuration**
   (type, source, destination, filters, dry run, bi-directional sync, checksum, mount options),
-  **Schedule** (enable toggle; preset dropdown — Every minute, Hourly, Daily, Weekly, Monthly,
+  **Schedule** on the right (enable toggle; preset dropdown — Every minute, Hourly, Daily, Weekly, Monthly,
   Custom; text entries for Minute, Hour, and Day of Month each with a clear-to-`*` button;
-  Day of Week checkbox row Sun–Sat; Month checkbox grid Jan–Dec; live preview panel showing the
+  Day of Week checkboxes Sun–Sat; Month checkbox grid Jan–Dec; live preview below the editor showing the
   raw cron expression, a human-readable description, a calendar with run days marked for the
   current month, and a scrollable list of the next 15 upcoming execution times; a separate
   **Watch for Changes** toggle triggers the job shortly after files change under a local
   `source` — hidden for Mount jobs and disabled when `source` is an rclone remote, coexists
   with the cron schedule, and is debounced against event storms with a configurable quiet
   period and maximum wait, both overridable per job with `-1` falling back to the Settings
-  defaults), and **Advanced**
+  defaults), and a collapsed **Advanced** section below the job configuration
   (bandwidth limit, parallel transfers, retries on failure, extra rclone flags appended to the RC
   call at run time — supports `--flag value`, `--flag=value`, boolean `--flag` and one-letter `-c`
   forms, mapped to rclone's own option names via its `options/info` table, with flags that can't be

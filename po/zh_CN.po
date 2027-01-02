@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.56\n"
+"Project-Id-Version: MtSync 0.9.57\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 07:06+1000\n"
+"POT-Creation-Date: 2027-01-02 09:18+1000\n"
 "PO-Revision-Date: 2026-12-27 14:47+1000\n"
 "Last-Translator: Mt. Sync contributors <noreply@github.com>\n"
 "Language-Team: Chinese (Simplified) <https://github.com/gavindi/MtSync>\n"
@@ -8765,7 +8765,7 @@ msgid "Update"
 msgstr "更新"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:315
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:640
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:589
 msgid "Save"
 msgstr "保存"
 
@@ -8777,7 +8777,7 @@ msgstr "保存远程存储并返回列表"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:395
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:322
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:646
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:595
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1011
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1283
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1471
@@ -8882,7 +8882,7 @@ msgstr "编辑远程存储"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:77
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:185
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:815
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:160
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:159
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:161
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1224
 msgid "Copy"
@@ -8898,7 +8898,7 @@ msgstr "将文件从源窗格复制到目标窗格，并为此创建新的复制
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:253
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:186
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:820
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:161
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:160
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:163
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1225
 msgid "Move"
@@ -8912,7 +8912,7 @@ msgstr "将文件从源窗格移动到目标窗格，并从源中删除。系统
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:93
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:184
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:159
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:158
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:159
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1223
 msgid "Sync"
@@ -8926,7 +8926,7 @@ msgstr "使目标与源完全一致。源中没有的文件会从目标中删除
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:101
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:187
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:162
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:161
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:165
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1226
 msgid "Mount"
@@ -9251,95 +9251,86 @@ msgstr[0] "{} 个文件"
 msgid "Page {} of {}  ({})"
 msgstr "第 {} 页，共 {} 页  ({})"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:41
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:42
 msgid "Every minute"
 msgstr "每分钟"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:42
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:43
 msgid "Hourly"
 msgstr "每小时"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:43
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:44
 msgid "Daily"
 msgstr "每天"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:44
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:45
 msgid "Weekly"
 msgstr "每周"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:45
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:46
 msgid "Monthly"
 msgstr "每月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:46
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:47
 msgid "Custom"
 msgstr "自定义"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:146
-msgid "Job"
-msgstr "任务"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:154
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:153
 msgid "Job Configuration"
 msgstr "任务配置"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:164
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:163
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:302
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:63
 msgid "Type"
 msgstr "类型"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:208
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:207
 msgid "Source"
 msgstr "源"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:214
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:213
 msgid "Browse for the source"
 msgstr "浏览源位置"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:221
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:220
 msgid "Destination"
 msgstr "目标"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:227
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:226
 msgid "Browse for the destination"
 msgstr "浏览目标位置"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:237
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:236
 msgid "File Include Filters (space-separated patterns)"
 msgstr "文件包含过滤器（以空格分隔的模式）"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:240
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1237
-msgid "All files"
-msgstr "所有文件"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:254
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:632
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:250
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:581
 msgid "Dry Run"
 msgstr "试运行"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:255
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:251
 msgid ""
 "Simulate the transfer without moving or modifying any files — useful for "
 "previewing what would change before committing"
 msgstr "查看将发生的更改，不移动或修改任何文件"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:262
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:258
 msgid "Bi-directional sync"
 msgstr "双向同步"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:263
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:259
 msgid ""
 "Synchronise changes in both directions so that new or modified files on "
 "either side are propagated to the other; uses rclone bisync"
 msgstr "双向同步新增或修改的文件。使用 rclone bisync"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:270
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:266
 msgid "Force Deletes"
 msgstr "强制删除"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:271
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:267
 msgid ""
 "Allow bi-directional sync to propagate deletions. rclone's delete-safety "
 "check is unreliable when run this way, so without this enabled ANY deletion "
@@ -9351,52 +9342,82 @@ msgstr ""
 "此，如果不启用此选项，任一侧的任何删除（即使只有一个文件）都会阻止同步，直到"
 "您手动处理。启用此选项会完全取消该保护，即使意外删除了大量文件也不例外。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:279
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:275
 msgid "Enable Checksum"
 msgstr "启用校验和"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:280
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:276
 msgid ""
 "Verify each transferred file's checksum against the source — slower but "
 "guarantees bit-perfect copies"
 msgstr "将每个已传输文件的校验和与源进行比对。速度较慢，但可确保副本逐位一致"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:287
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:283
 msgid "Mount at Start-up"
 msgstr "启动时挂载"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:284
 msgid ""
 "Automatically mount this remote when the Mt. Sync daemon starts, so the "
 "mount point is available on every login without manual intervention"
 msgstr "Mt. Sync 守护进程启动时自动挂载此远程存储，登录后即可使用"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:300
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:296
 msgid "Cache Mode"
 msgstr "缓存模式"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:319
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:635
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:713
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:316
+msgid "Advanced"
+msgstr "高级"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:320
+msgid "Bandwidth Limit (e.g. 10M)"
+msgstr "带宽限制（例如 10M）"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:331
+msgid "Parallel Transfers"
+msgstr "并行传输数"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:340
+msgid "Retries on Failure"
+msgstr "失败重试次数"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:346
+msgid "Extra rclone Flags"
+msgstr "额外的 rclone 参数"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:353
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:544
+msgid "Parallel transfers must be a whole number, 1 or more."
+msgstr "并行传输数必须是大于或等于 1 的整数。"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:355
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:548
+msgid "Retries on failure must be a whole number, 0 or more."
+msgstr "失败重试次数必须是大于或等于 0 的整数。"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:361
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:584
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:662
 msgid "Schedule"
 msgstr "计划"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:331
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:365
 msgid "Enable Schedule"
 msgstr "启用计划"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:332
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:366
 msgid ""
 "Run this job automatically on the cron schedule defined below instead of "
 "only when started manually"
 msgstr "除手动启动外，还按照下方的 cron 计划自动运行此任务"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:349
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:376
 msgid "Watch for Changes"
 msgstr "监视更改"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:350
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:688
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:377
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:637
 msgid ""
 "Automatically run this job shortly after files change in the source "
 "directory, in addition to (or instead of) the schedule above. Requires a "
@@ -9405,216 +9426,186 @@ msgstr ""
 "源目录中的文件更改后不久自动运行此任务。可与上方的计划同时使用，也可替代该计"
 "划。需要本地源目录。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:383
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:390
 msgid "Preset"
 msgstr "预设"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:396
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:403
 msgid ""
 "Reset this cron field to wildcard (*), which matches every minute, hour, or "
 "day"
 msgstr ""
 "将此 cron 字段重置为通配符 (*)。根据字段不同，它表示每分钟、每小时或每天"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:404
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:411
 msgid "Minutes / Hours"
 msgstr "分钟 / 小时"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:407
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:414
 msgid ""
 "Use * for every value, a number, a range (1-5), a list (1,3), or a step (*/"
 "2)."
 msgstr "使用 * 表示所有值，也可使用数字、范围 (1-5)、列表 (1,3) 或步长 (*/2)。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:417
 msgid "Minute"
 msgstr "分钟"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:411
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:418
 msgid "Hour"
 msgstr "小时"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:417
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:424
 msgid "Days"
 msgstr "日期"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:420
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:427
 msgid "Day of Month"
 msgstr "每月日期"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:429
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:445
 msgid "Day of Week"
 msgstr "星期"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Sun"
 msgstr "周日"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Mon"
 msgstr "周一"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Tue"
 msgstr "周二"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Wed"
 msgstr "周三"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Thu"
 msgstr "周四"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Fri"
 msgstr "周五"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Sat"
 msgstr "周六"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:446
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:462
 msgid "Months"
 msgstr "月份"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Jan"
 msgstr "1月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Feb"
 msgstr "2月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Mar"
 msgstr "3月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Apr"
 msgstr "4月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "May"
 msgstr "5月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Jun"
 msgstr "6月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Jul"
 msgstr "7月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Aug"
 msgstr "8月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Sep"
 msgstr "9月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Oct"
 msgstr "10月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Nov"
 msgstr "11月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Dec"
 msgstr "12月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:510
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:514
 msgid "Schedule Preview"
 msgstr "计划预览"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:537
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:541
 #, c++-format
 msgid "System Time Zone: {}"
 msgstr "系统时区：{}"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:570
-msgid "Advanced"
-msgstr "高级"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:580
-msgid "Bandwidth Limit (e.g. 10M)"
-msgstr "带宽限制（例如 10M）"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:591
-msgid "Parallel Transfers"
-msgstr "并行传输数"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:600
-msgid "Retries on Failure"
-msgstr "失败重试次数"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:606
-msgid "Extra rclone Flags"
-msgstr "额外的 rclone 参数"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:613
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:544
-msgid "Parallel transfers must be a whole number, 1 or more."
-msgstr "并行传输数必须是大于或等于 1 的整数。"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:615
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:548
-msgid "Retries on failure must be a whole number, 0 or more."
-msgstr "失败重试次数必须是大于或等于 0 的整数。"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:635
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:713
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:584
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:662
 msgid "Run Now"
 msgstr "立即运行"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:637
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:586
 msgid "Run or schedule this job immediately with the current settings"
 msgstr "使用当前设置立即运行此任务或安排计划"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:643
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:592
 msgid "Save this job's configuration without running or scheduling it now"
 msgstr "保存此任务，暂不运行或安排计划"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:648
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:597
 msgid "Discard any unsaved changes and go back"
 msgstr "放弃所有未保存的更改并返回"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:689
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:638
 msgid "Watch mode requires a local source directory"
 msgstr "监视功能需要本地源目录"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:771
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:720
 msgid "Example: onedrive:Documents"
 msgstr "示例：onedrive:Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:772
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:721
 msgid "Example: /home/username/Documents or onedrive:Documents"
 msgstr "示例：/home/username/Documents 或 onedrive:Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:774
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:723
 msgid "Example: /home/username/OneDrive"
 msgstr "示例：/home/username/OneDrive"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:775
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:724
 msgid "Example: onedrive:Documents or /home/username/Documents"
 msgstr "示例：onedrive:Documents 或 /home/username/Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:784
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:733
 msgid "Choose Source"
 msgstr "选择源"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:784
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:733
 msgid "Choose Destination"
 msgstr "选择目标"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:821
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:770
 msgid "Dry run preview isn't available for bi-directional sync"
 msgstr "双向同步不支持试运行预览"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:822
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:771
 msgid ""
 "Simulate this job now with the current settings and preview what would "
 "change. Nothing is modified, regardless of the Dry Run toggle."
@@ -9622,11 +9613,11 @@ msgstr ""
 "使用当前设置模拟此任务，查看将发生的更改。无论“试运行”开关是否打开，都不会修"
 "改任何内容。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1051
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1017
 msgid "Edit Job"
 msgstr "编辑任务"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1051
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1017
 msgid "New Job"
 msgstr "新建任务"
 
@@ -9647,7 +9638,7 @@ msgid "running"
 msgstr "正在运行"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:127
-#: /home/ggraham/Projects/MtSync/src/window.cpp:84
+#: /home/ggraham/Projects/MtSync/src/window.cpp:92
 msgid "Jobs"
 msgstr "任务"
 
@@ -9709,7 +9700,7 @@ msgid "Activity log is off"
 msgstr "活动日志已关闭"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:406
-#: /home/ggraham/Projects/MtSync/src/window.cpp:92
+#: /home/ggraham/Projects/MtSync/src/window.cpp:100
 msgid "Settings"
 msgstr "设置"
 
@@ -9838,6 +9829,10 @@ msgstr "已卸载"
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1233
 msgid "Mt. Sync jobs (JSON)"
 msgstr "Mt. Sync 任务 (JSON)"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1237
+msgid "All files"
+msgstr "所有文件"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1267
 msgid "There are no jobs to export"
@@ -10290,10 +10285,8 @@ msgstr "设置任务选项"
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:139
 msgid ""
 "Fine-tune the job — dry run, bi-directional sync, checksums, cache mode — in "
-"the job editor's Job tab."
-msgstr ""
-"在任务编辑器的“任务”标签页中微调任务，例如试运行、双向同步、校验和与缓存模"
-"式。"
+"the job editor."
+msgstr "在任务编辑器中微调任务，例如试运行、双向同步、校验和与缓存模式。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:141
 msgid "Run It"
@@ -10309,11 +10302,9 @@ msgstr "高级：计划（可选）"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:144
 msgid ""
-"Want it to run automatically? Enable a schedule in the job editor's Schedule "
-"tab and set a cron-style time."
-msgstr ""
-"想让任务自动运行？在任务编辑器的“计划”标签页中启用计划，并设置 cron 格式的时"
-"间。"
+"Want it to run automatically? Enable a schedule in the job editor and set a "
+"cron-style time."
+msgstr "想让任务自动运行？在任务编辑器中启用计划，并设置 cron 格式的时间。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:221
 msgid "Done"
@@ -10399,14 +10390,14 @@ msgstr[0] "{} 个无法访问"
 msgid "Remote"
 msgstr "远程存储"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:80
+#: /home/ggraham/Projects/MtSync/src/window.cpp:88
 msgid "Browse"
 msgstr "浏览"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:88
+#: /home/ggraham/Projects/MtSync/src/window.cpp:96
 msgid "Remotes"
 msgstr "远程存储"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:96
+#: /home/ggraham/Projects/MtSync/src/window.cpp:104
 msgid "About"
 msgstr "关于"

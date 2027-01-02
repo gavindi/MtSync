@@ -50,6 +50,9 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     const std::string focus_color = adw_get_minor_version() >= 6
         ? "color-mix(in srgb, var(--accent-color) 50%, transparent)"
         : "alpha(@accent_color, 0.5)";
+    const std::string error_color = adw_get_minor_version() >= 6
+        ? "color-mix(in srgb, var(--error-color) 50%, transparent)"
+        : "alpha(@error_color, 0.5)";
     css->load_from_data(
         "viewswitcher button:checked {\n"
         "    background-color: #1a5276;\n"
@@ -64,18 +67,29 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
         "    outline: 2px solid " + focus_color + ";\n"
         "    outline-offset: -1px;\n"
         "}\n"
+        "row.expander list.nested > row.entry.error.focused {\n"
+        "    outline-color: " + error_color + ";\n"
+        "}\n"
     );
     Gtk::StyleContext::add_provider_for_display(
         Gdk::Display::get_default(), css, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 
     m_view_stack = adw::view_stack_new();
 
+    // The job form slides in over the tab it is opened from, so the title bar
+    // and its tabs stay in place
+    auto with_navigation = [](Gtk::Widget* view, const char* title) {
+        auto* nav = adw::navigation_view();
+        adw::navigation_view_push_page(nav, adw::navigation_page_new(view, title));
+        return nav;
+    };
+
     auto* page1 = adw::view_stack_add_titled(
-        m_view_stack, &m_browser_view, "browser", _("Browse"));
+        m_view_stack, with_navigation(&m_browser_view, _("Browse")), "browser", _("Browse"));
     adw_view_stack_page_set_icon_name(page1, "folder-symbolic");
 
     auto* page2 = adw::view_stack_add_titled(
-        m_view_stack, &m_job_view, "jobs", _("Jobs"));
+        m_view_stack, with_navigation(&m_job_view, _("Jobs")), "jobs", _("Jobs"));
     adw_view_stack_page_set_icon_name(page2, "emblem-synchronizing-symbolic");
 
     auto* page3 = adw::view_stack_add_titled(
@@ -102,14 +116,11 @@ MtSyncWindow::MtSyncWindow(rclone::RcloneManager& manager, DaemonProxy* daemon_p
     logo->set_tooltip_text("Mt. Sync");
     adw::header_bar_pack_start(header, logo);
 
-    // The job form slides in over the whole window, title bar included
-    auto* nav_view = adw::navigation_view();
     auto* main_page = adw::toolbar_view_with(header, adw::view_stack_widget(m_view_stack));
-    adw::navigation_view_push_page(nav_view, adw::navigation_page_new(main_page, "Mt. Sync"));
 
     // Toast overlay wraps every page
     m_toast_overlay = adw::toast_overlay();
-    adw::toast_overlay_set_child(m_toast_overlay, nav_view);
+    adw::toast_overlay_set_child(m_toast_overlay, main_page);
 
     adw::window_hide_titlebar(*this);
     set_child(*m_toast_overlay);

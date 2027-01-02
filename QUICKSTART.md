@@ -43,7 +43,7 @@ The New Job form slides in with source, destination, and any selected files alre
 In the New Job form:
 - **Dry Run** previews what the job would do, without changing anything, in the Compare window
 - **Run Now** runs the job immediately (no schedule set)
-- **Schedule** (Schedule tab → Enable Schedule) runs it automatically on a cron-style schedule
+- **Schedule** (turn on **Enable Schedule** first) runs it automatically on a cron-style schedule
 - **Save** stores the job without running it
 
 Track progress and history on the **Jobs** tab — each row shows live status, a progress bar, and Run/Stop/Edit/Delete controls. The **Activity Log** below the list records every run.
@@ -52,7 +52,7 @@ Track progress and history on the **Jobs** tab — each row shows live status, a
 
 If you enable **Bi-directional** on a Sync job:
 - The **first run** for a new pair automatically establishes a baseline — this is expected and handled for you.
-- By default, **any deletion on either side blocks the sync** until you review it. If you want deletions to propagate automatically (including large accidental ones — there's no in-between), enable **Force Deletes** in the job's Job tab.
+- By default, **any deletion on either side blocks the sync** until you review it. If you want deletions to propagate automatically (including large accidental ones — there's no in-between), enable **Force Deletes** in the job form.
 
 ## Next Steps
 

@@ -65,6 +65,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.9.57" date="2027-01-02">
+      <description>
+        <p>The job form now shows all its settings on one page instead of three tabs, with the job on the left and its schedule on the right. The main tabs stay visible while it is open.</p>
+      </description>
+    </release>
     <release version="0.9.56" date="2027-01-02">
       <description>
         <p>The empty file filter field in a job no longer shows extra text when you click it.</p>

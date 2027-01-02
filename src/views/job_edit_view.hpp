@@ -33,7 +33,7 @@ namespace rclone { class RcloneManager; }
 class CompareDialog;
 class LocationPickerDialog;
 
-// The form for adding or editing a job, shown as a page of the main window.
+// The form for adding or editing a job, shown in the tab it is opened from.
 class JobEditView : public Gtk::Box {
 public:
     using DoneCallback = std::function<void(rclone::Job)>;
@@ -59,7 +59,7 @@ private:
     std::optional<rclone::Job> m_editing;
     std::vector<std::string>  m_includes;
 
-    // Job tab
+    // Job section
     Gtk::Widget* m_type_combo              = nullptr;
     Gtk::Widget* m_source_entry            = nullptr;
     Gtk::Widget* m_dest_entry              = nullptr;
@@ -73,21 +73,20 @@ private:
     Gtk::Widget* m_mount_startup_switch    = nullptr;
     Gtk::Widget* m_cache_mode_row          = nullptr;
 
-    AdwViewStack* m_stack = nullptr;
-
-    // Advanced tab
+    // Advanced section
+    Gtk::Widget* m_advanced_expander        = nullptr;
     Gtk::Widget* m_bandwidth_entry          = nullptr;
     Gtk::Widget* m_parallel_transfers_entry = nullptr;
     Gtk::Widget* m_retries_entry            = nullptr;
     Gtk::Widget* m_extra_flags_entry        = nullptr;
 
-    // Schedule tab — enable toggle
+    // Schedule section — enable toggle
     Gtk::Widget* m_schedule_switch = nullptr;
 
-    // Schedule tab — watch-for-changes toggle
+    // Schedule section — watch-for-changes toggle
     Gtk::Widget* m_watch_switch = nullptr;
 
-    // Schedule tab — cron editor inputs
+    // Schedule section — cron editor inputs
     Gtk::Widget*      m_preset_combo     = nullptr;
     Gtk::Widget*      m_minute_entry     = nullptr;
     Gtk::Widget*      m_hour_entry       = nullptr;
@@ -96,7 +95,7 @@ private:
     Gtk::CheckButton* m_month_checks[12] = {};
     bool              m_preset_updating  = false;
 
-    // Schedule tab — preview panel
+    // Schedule section — preview panel
     Gtk::Calendar* m_preview_calendar   = nullptr;
     Gtk::Box*      m_upcoming_box       = nullptr;
     Gtk::Label*    m_preview_cron_label = nullptr;
@@ -107,7 +106,7 @@ private:
     Gtk::Button* m_action_btn  = nullptr;
     Gtk::Button* m_save_btn    = nullptr;
 
-    // Number rows on the Advanced tab, checked when focus leaves them and
+    // Number rows in the Advanced section, checked when focus leaves them and
     // before the job is used. Blank means "use the default from Settings".
     struct NumberField {
         Gtk::Widget*        row   = nullptr;

@@ -137,12 +137,12 @@ void WelcomeDialog::build_tour_pages() {
             "field.") },
         { "preferences-system-symbolic", _("Set Job Options"),
           _("Fine-tune the job — dry run, bi-directional sync, checksums, "
-            "cache mode — in the job editor's Job tab.") },
+            "cache mode — in the job editor.") },
         { "media-playback-start-symbolic", _("Run It"),
           _("Hit Run Now, or save it and start it later from the Jobs tab.") },
         { "alarm-symbolic", _("Advanced: Scheduling (optional)"),
           _("Want it to run automatically? Enable a schedule in the job "
-            "editor's Schedule tab and set a cron-style time.") },
+            "editor and set a cron-style time.") },
     };
 
     for (const auto& step : steps) {

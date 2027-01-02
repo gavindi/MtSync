@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MtSync 0.9.56\n"
+"Project-Id-Version: MtSync 0.9.57\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 07:06+1000\n"
+"POT-Creation-Date: 2027-01-02 09:18+1000\n"
 "PO-Revision-Date: 2026-12-27 14:47+1000\n"
 "Last-Translator: Mt. Sync contributors <noreply@github.com>\n"
 "Language-Team: Japanese <https://github.com/gavindi/MtSync>\n"
@@ -9525,7 +9525,7 @@ msgid "Update"
 msgstr "更新"
 
 #: /home/ggraham/Projects/MtSync/src/views/backend_edit_view.cpp:315
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:640
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:589
 msgid "Save"
 msgstr "保存"
 
@@ -9537,7 +9537,7 @@ msgstr "リモートを保存して一覧に戻ります"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:252
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:395
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:322
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:646
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:595
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1011
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1283
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1471
@@ -9642,7 +9642,7 @@ msgstr "リモートを編集"
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:77
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:185
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:815
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:160
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:159
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:161
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1224
 msgid "Copy"
@@ -9660,7 +9660,7 @@ msgstr ""
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:253
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:186
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:820
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:161
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:160
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:163
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1225
 msgid "Move"
@@ -9676,7 +9676,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:93
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:184
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:159
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:158
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:159
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1223
 msgid "Sync"
@@ -9692,7 +9692,7 @@ msgstr ""
 
 #: /home/ggraham/Projects/MtSync/src/views/browser_view.cpp:101
 #: /home/ggraham/Projects/MtSync/src/views/compare_dialog.cpp:187
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:162
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:161
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:165
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1226
 msgid "Mount"
@@ -10031,96 +10031,87 @@ msgstr[0] "{} 個のファイル"
 msgid "Page {} of {}  ({})"
 msgstr "{} / {} ページ  ({})"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:41
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:42
 msgid "Every minute"
 msgstr "毎分"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:42
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:43
 msgid "Hourly"
 msgstr "毎時"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:43
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:44
 msgid "Daily"
 msgstr "毎日"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:44
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:45
 msgid "Weekly"
 msgstr "毎週"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:45
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:46
 msgid "Monthly"
 msgstr "毎月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:46
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:47
 msgid "Custom"
 msgstr "カスタム"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:146
-msgid "Job"
-msgstr "ジョブ"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:154
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:153
 msgid "Job Configuration"
 msgstr "ジョブの設定"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:164
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:163
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:302
 #: /home/ggraham/Projects/MtSync/src/views/log_view_dialog.cpp:63
 msgid "Type"
 msgstr "種類"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:208
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:207
 msgid "Source"
 msgstr "ソース"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:214
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:213
 msgid "Browse for the source"
 msgstr "ソースを参照"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:221
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:220
 msgid "Destination"
 msgstr "宛先"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:227
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:226
 msgid "Browse for the destination"
 msgstr "宛先を参照"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:237
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:236
 msgid "File Include Filters (space-separated patterns)"
 msgstr "対象ファイルのフィルター (スペース区切りのパターン)"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:240
-#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1237
-msgid "All files"
-msgstr "すべてのファイル"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:254
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:632
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:250
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:581
 msgid "Dry Run"
 msgstr "ドライラン"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:255
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:251
 msgid ""
 "Simulate the transfer without moving or modifying any files — useful for "
 "previewing what would change before committing"
 msgstr "ファイルを移動も変更もせずに、何が変わるかを確認します"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:262
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:258
 msgid "Bi-directional sync"
 msgstr "双方向同期"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:263
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:259
 msgid ""
 "Synchronise changes in both directions so that new or modified files on "
 "either side are propagated to the other; uses rclone bisync"
 msgstr ""
 "追加または変更されたファイルを双方向に反映します。rclone bisync を使用します"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:270
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:266
 msgid "Force Deletes"
 msgstr "削除を強制"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:271
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:267
 msgid ""
 "Allow bi-directional sync to propagate deletions. rclone's delete-safety "
 "check is unreliable when run this way, so without this enabled ANY deletion "
@@ -10133,11 +10124,11 @@ msgstr ""
 "たときに、手動で対処するまで同期が停止します。有効にすると、誤って大量に削除"
 "した場合も含め、この保護は完全になくなります。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:279
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:275
 msgid "Enable Checksum"
 msgstr "チェックサムを有効化"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:280
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:276
 msgid ""
 "Verify each transferred file's checksum against the source — slower but "
 "guarantees bit-perfect copies"
@@ -10145,11 +10136,11 @@ msgstr ""
 "転送した各ファイルのチェックサムをソースと照合します。時間はかかりますが、"
 "ビット単位で完全なコピーを保証します"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:287
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:283
 msgid "Mount at Start-up"
 msgstr "起動時にマウント"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:288
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:284
 msgid ""
 "Automatically mount this remote when the Mt. Sync daemon starts, so the "
 "mount point is available on every login without manual intervention"
@@ -10157,21 +10148,51 @@ msgstr ""
 "Mt. Sync デーモンの起動時に、このリモートを自動的にマウントします。ログインす"
 "るとすぐに使えます"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:300
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:296
 msgid "Cache Mode"
 msgstr "キャッシュモード"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:319
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:635
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:713
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:316
+msgid "Advanced"
+msgstr "詳細"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:320
+msgid "Bandwidth Limit (e.g. 10M)"
+msgstr "帯域幅制限 (例: 10M)"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:331
+msgid "Parallel Transfers"
+msgstr "並列転送数"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:340
+msgid "Retries on Failure"
+msgstr "失敗時の再試行回数"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:346
+msgid "Extra rclone Flags"
+msgstr "追加の rclone フラグ"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:353
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:544
+msgid "Parallel transfers must be a whole number, 1 or more."
+msgstr "並列転送数は 1 以上の整数で指定してください。"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:355
+#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:548
+msgid "Retries on failure must be a whole number, 0 or more."
+msgstr "失敗時の再試行回数は 0 以上の整数で指定してください。"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:361
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:584
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:662
 msgid "Schedule"
 msgstr "スケジュール"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:331
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:365
 msgid "Enable Schedule"
 msgstr "スケジュールを有効化"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:332
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:366
 msgid ""
 "Run this job automatically on the cron schedule defined below instead of "
 "only when started manually"
@@ -10179,12 +10200,12 @@ msgstr ""
 "手動での実行に加えて、下の cron スケジュールに従ってこのジョブを自動的に実行"
 "します"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:349
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:376
 msgid "Watch for Changes"
 msgstr "変更を監視"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:350
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:688
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:377
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:637
 msgid ""
 "Automatically run this job shortly after files change in the source "
 "directory, in addition to (or instead of) the schedule above. Requires a "
@@ -10194,11 +10215,11 @@ msgstr ""
 "します。上のスケジュールと併用することも、代わりに使うこともできます。ローカ"
 "ルのソースディレクトリが必要です。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:383
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:390
 msgid "Preset"
 msgstr "プリセット"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:396
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:403
 msgid ""
 "Reset this cron field to wildcard (*), which matches every minute, hour, or "
 "day"
@@ -10206,11 +10227,11 @@ msgstr ""
 "この cron フィールドをワイルドカード (*) に戻します。フィールドに応じて、毎"
 "分、毎時、または毎日を表します"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:404
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:411
 msgid "Minutes / Hours"
 msgstr "分 / 時"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:407
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:414
 msgid ""
 "Use * for every value, a number, a range (1-5), a list (1,3), or a step (*/"
 "2)."
@@ -10218,195 +10239,165 @@ msgstr ""
 "すべての値を表す *、数値、範囲 (1-5)、リスト (1,3)、または間隔 (*/2) を使用し"
 "ます。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:410
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:417
 msgid "Minute"
 msgstr "分"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:411
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:418
 msgid "Hour"
 msgstr "時"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:417
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:424
 msgid "Days"
 msgstr "日"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:420
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:427
 msgid "Day of Month"
 msgstr "日付"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:429
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:445
 msgid "Day of Week"
 msgstr "曜日"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Sun"
 msgstr "日"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Mon"
 msgstr "月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Tue"
 msgstr "火"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Wed"
 msgstr "水"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Thu"
 msgstr "木"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Fri"
 msgstr "金"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:435
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:451
 msgid "Sat"
 msgstr "土"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:446
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:462
 msgid "Months"
 msgstr "月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Jan"
 msgstr "1月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Feb"
 msgstr "2月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Mar"
 msgstr "3月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Apr"
 msgstr "4月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "May"
 msgstr "5月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:455
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:471
 msgid "Jun"
 msgstr "6月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Jul"
 msgstr "7月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Aug"
 msgstr "8月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Sep"
 msgstr "9月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Oct"
 msgstr "10月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Nov"
 msgstr "11月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:456
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:472
 msgid "Dec"
 msgstr "12月"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:510
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:514
 msgid "Schedule Preview"
 msgstr "スケジュールのプレビュー"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:537
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:541
 #, c++-format
 msgid "System Time Zone: {}"
 msgstr "システムのタイムゾーン: {}"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:570
-msgid "Advanced"
-msgstr "詳細"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:580
-msgid "Bandwidth Limit (e.g. 10M)"
-msgstr "帯域幅制限 (例: 10M)"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:591
-msgid "Parallel Transfers"
-msgstr "並列転送数"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:600
-msgid "Retries on Failure"
-msgstr "失敗時の再試行回数"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:606
-msgid "Extra rclone Flags"
-msgstr "追加の rclone フラグ"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:613
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:544
-msgid "Parallel transfers must be a whole number, 1 or more."
-msgstr "並列転送数は 1 以上の整数で指定してください。"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:615
-#: /home/ggraham/Projects/MtSync/src/views/settings_view.cpp:548
-msgid "Retries on failure must be a whole number, 0 or more."
-msgstr "失敗時の再試行回数は 0 以上の整数で指定してください。"
-
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:635
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:713
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:584
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:662
 msgid "Run Now"
 msgstr "今すぐ実行"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:637
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:586
 msgid "Run or schedule this job immediately with the current settings"
 msgstr "現在の設定でこのジョブをすぐに実行またはスケジュールします"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:643
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:592
 msgid "Save this job's configuration without running or scheduling it now"
 msgstr "今は実行もスケジュールもせずに、このジョブを保存します"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:648
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:597
 msgid "Discard any unsaved changes and go back"
 msgstr "保存していない変更を破棄して戻ります"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:689
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:638
 msgid "Watch mode requires a local source directory"
 msgstr "監視にはローカルのソースディレクトリが必要です"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:771
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:720
 msgid "Example: onedrive:Documents"
 msgstr "例: onedrive:Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:772
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:721
 msgid "Example: /home/username/Documents or onedrive:Documents"
 msgstr "例: /home/username/Documents または onedrive:Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:774
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:723
 msgid "Example: /home/username/OneDrive"
 msgstr "例: /home/username/OneDrive"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:775
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:724
 msgid "Example: onedrive:Documents or /home/username/Documents"
 msgstr "例: onedrive:Documents または /home/username/Documents"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:784
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:733
 msgid "Choose Source"
 msgstr "ソースを選択"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:784
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:733
 msgid "Choose Destination"
 msgstr "宛先を選択"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:821
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:770
 msgid "Dry run preview isn't available for bi-directional sync"
 msgstr "双方向同期ではドライランのプレビューを利用できません"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:822
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:771
 msgid ""
 "Simulate this job now with the current settings and preview what would "
 "change. Nothing is modified, regardless of the Dry Run toggle."
@@ -10414,11 +10405,11 @@ msgstr ""
 "現在の設定でこのジョブをシミュレートし、何が変わるかを表示します。「ドライラ"
 "ン」の設定にかかわらず、何も変更されません。"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1051
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1017
 msgid "Edit Job"
 msgstr "ジョブを編集"
 
-#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1051
+#: /home/ggraham/Projects/MtSync/src/views/job_edit_view.cpp:1017
 msgid "New Job"
 msgstr "新しいジョブ"
 
@@ -10439,7 +10430,7 @@ msgid "running"
 msgstr "実行中"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:127
-#: /home/ggraham/Projects/MtSync/src/window.cpp:84
+#: /home/ggraham/Projects/MtSync/src/window.cpp:92
 msgid "Jobs"
 msgstr "ジョブ"
 
@@ -10501,7 +10492,7 @@ msgid "Activity log is off"
 msgstr "アクティビティログはオフです"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:406
-#: /home/ggraham/Projects/MtSync/src/window.cpp:92
+#: /home/ggraham/Projects/MtSync/src/window.cpp:100
 msgid "Settings"
 msgstr "設定"
 
@@ -10633,6 +10624,10 @@ msgstr "マウント解除済み"
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1233
 msgid "Mt. Sync jobs (JSON)"
 msgstr "Mt. Sync ジョブ (JSON)"
+
+#: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1237
+msgid "All files"
+msgstr "すべてのファイル"
 
 #: /home/ggraham/Projects/MtSync/src/views/job_view.cpp:1267
 msgid "There are no jobs to export"
@@ -11108,10 +11103,10 @@ msgstr "ジョブのオプションを設定"
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:139
 msgid ""
 "Fine-tune the job — dry run, bi-directional sync, checksums, cache mode — in "
-"the job editor's Job tab."
+"the job editor."
 msgstr ""
-"ジョブエディターの「ジョブ」タブで、ドライラン、双方向同期、チェックサム、"
-"キャッシュモードなどを調整します。"
+"ジョブエディターで、ドライラン、双方向同期、チェックサム、キャッシュモードな"
+"どを調整します。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:141
 msgid "Run It"
@@ -11128,11 +11123,11 @@ msgstr "詳細: スケジュール (任意)"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:144
 msgid ""
-"Want it to run automatically? Enable a schedule in the job editor's Schedule "
-"tab and set a cron-style time."
+"Want it to run automatically? Enable a schedule in the job editor and set a "
+"cron-style time."
 msgstr ""
-"自動的に実行したい場合は、ジョブエディターの「スケジュール」タブでスケジュー"
-"ルを有効にし、cron 形式で時刻を設定します。"
+"自動的に実行したい場合は、ジョブエディターでスケジュールを有効にし、cron 形式"
+"で時刻を設定します。"
 
 #: /home/ggraham/Projects/MtSync/src/views/welcome_dialog.cpp:221
 msgid "Done"
@@ -11218,14 +11213,14 @@ msgstr[0] "アクセス不可 {} 個"
 msgid "Remote"
 msgstr "リモート"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:80
+#: /home/ggraham/Projects/MtSync/src/window.cpp:88
 msgid "Browse"
 msgstr "ブラウズ"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:88
+#: /home/ggraham/Projects/MtSync/src/window.cpp:96
 msgid "Remotes"
 msgstr "リモート"
 
-#: /home/ggraham/Projects/MtSync/src/window.cpp:96
+#: /home/ggraham/Projects/MtSync/src/window.cpp:104
 msgid "About"
 msgstr "バージョン情報"

@@ -136,7 +136,7 @@ Mounts the **left-pane remote location** as a virtual filesystem **at the right-
 - The **right pane** is the local folder where it will be mounted
 - Use the red **Stop** button on the job row to unmount
 
-Mount-specific options (**Mount at Start-up** and **VFS Cache Mode**) are available on the **Job** tab of the job form.
+Mount-specific options (**Mount at Start-up** and **VFS Cache Mode**) are in the **Job Configuration** section of the job form.
 
 ---
 
@@ -144,9 +144,9 @@ Mount-specific options (**Mount at Start-up** and **VFS Cache Mode**) are availa
 
 Jobs can be added from the **Browser** tab (using the green action buttons) or directly from the **Jobs** tab using the **+** button.
 
-The job form slides in over the main window, and its three tabs replace the main tabs in the title bar until you finish or cancel.
+The job form slides in over the tab you opened it from and shows all settings on one page. The main tabs stay visible, so you can switch to another tab and come back to the form later. **Job Configuration** and **Advanced** are on the left, and **Schedule** is on the right. Each side scrolls separately if the window is too low to show everything.
 
-### Job Tab
+### Job Configuration
 
 | Field | Description |
 |-------|-------------|
@@ -168,11 +168,13 @@ The job form slides in over the main window, and its three tabs replace the main
 
 For a Mount job, Source takes a folder only, and Destination shows only this computer's folders.
 
-### Schedule Tab
+### Schedule
 
-The Schedule tab is split into a **cron editor** on the left and a live **Schedule Preview** on the right.
+The right side of the form has the schedule settings, with a live **Schedule Preview** below them.
 
-**Enable Schedule** — toggle at the top of the tab to activate scheduling for this job.
+**Enable Schedule** — toggle at the top to activate scheduling for this job.
+
+**Watch for Changes** — a separate toggle that lets this job run automatically shortly after files change in its **Source** folder, instead of (or alongside) the cron schedule. See [6. Watch Mode](#6-watch-mode-react-to-file-changes) for details. This toggle is hidden for Mount jobs and disabled if **Source** is a remote location rather than a local folder.
 
 **Preset** — choose a common schedule to fill all fields at once:
 
@@ -198,18 +200,18 @@ Selecting a preset fills all fields instantly. Editing any field automatically s
 - **Day of Month** — text entry (1–31 or `*`), with a × clear button
 - **Day of Week** — seven checkboxes (Sun Mon Tue Wed Thu Fri Sat); all checked means `*` (every day); uncheck days to restrict the schedule
 
-**Months** — twelve checkboxes (Jan–Dec) in two rows; all checked means `*` (every month); uncheck months to restrict the schedule.
+**Months** — twelve checkboxes (Jan–Dec); all checked means `*` (every month); uncheck months to restrict the schedule.
 
-**Schedule Preview** (right panel) updates live as you edit:
+**Schedule Preview** (below the schedule settings) updates live as you edit:
 - The raw cron expression (e.g. `0 2 * * 1`)
 - A plain-English description (e.g. "Every Monday at 02:00")
 - A calendar with run days marked for the current month; use the calendar's navigation arrows to browse other months
 - Your system timezone
 - A scrollable list of the next 15 upcoming execution times
 
-**Watch for Changes** — below the cron editor, a separate toggle lets this job run automatically shortly after files change in its **Source** folder, instead of (or alongside) the cron schedule above. See [6. Watch Mode](#6-watch-mode-react-to-file-changes) for details. This toggle is hidden for Mount jobs and disabled if **Source** is a remote location rather than a local folder.
+### Advanced
 
-### Advanced Tab
+This section is collapsed when the form opens. Click **Advanced** to show its settings.
 
 | Field | Description |
 |-------|-------------|
@@ -224,7 +226,7 @@ Selecting a preset fills all fields instantly. Editing any field automatically s
 - **Run Now** — executes the job immediately and saves it (shown when no schedule is set)
 - **Schedule** — saves the job with its schedule active (shown when Enable Schedule is on)
 - **Save** — saves the job without running it (available when no schedule is set)
-- **Cancel** — returns to where you were without saving. The back button in the title bar and **Esc** do the same
+- **Cancel** — returns to where you were without saving. **Esc** does the same
 
 Press **Enter** or click outside a text field to finish editing it. The job isn't saved until you click one of the buttons above. If **Parallel Transfers** or **Retries on Failure** isn't a valid number, the field is outlined in red and a message explains the allowed values. Correct it, or leave it blank to use the default from Settings, before you save, run or preview the job.
 
@@ -235,13 +237,12 @@ Press **Enter** or click outside a text field to finish editing it. The job isn'
 Any job can be run automatically on a schedule.
 
 1. Open the job form (add new or edit existing)
-2. Switch to the **Schedule** tab
-3. Toggle **Enable Schedule** on
-4. Choose a **Preset** for common schedules, or set the fields manually:
+2. Under **Schedule**, toggle **Enable Schedule** on
+3. Choose a **Preset** for common schedules, or set the fields manually:
    - Enter values in **Minute** and **Hour**; use the × button to reset a field to `*`
    - Tick/untick **Day of Week** checkboxes and **Month** checkboxes to limit which days or months the job runs
-5. Watch the **Schedule Preview** panel on the right — it shows the cron expression, a plain-English description, a calendar with run days highlighted, and the next 15 upcoming times
-6. Click **Schedule** to save
+4. Check the **Schedule Preview** below — it shows the cron expression, a plain-English description, a calendar with run days highlighted, and the next 15 upcoming times
+5. Click **Schedule** to save
 
 Scheduled jobs skip execution if the previous run is still in progress.
 
@@ -252,8 +253,7 @@ Scheduled jobs skip execution if the previous run is still in progress.
 Watch Mode runs a job automatically shortly after files change, instead of waiting for a cron schedule or a manual **Run**. It's useful for keeping a destination close to up to date without picking an arbitrary polling interval.
 
 1. Open the job form (add new or edit existing) for a **Sync**, **Copy**, or **Move** job whose **Source** is a local folder
-2. Switch to the **Schedule** tab
-3. Toggle **Watch for Changes** on
+2. Under **Schedule**, toggle **Watch for Changes** on
 
 Watch Mode and the cron schedule are independent — you can enable either, both, or neither. A common pattern is to enable Watch Mode for fast reaction to local edits and keep a loose cron schedule as a periodic safety net.
 

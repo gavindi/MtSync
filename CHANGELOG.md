@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.57 — Job Form on One Page
+
+- **No more tabs in the job form**: when you add or edit a job, all its settings are now on one page. The job is on the left, with its **Advanced** settings collapsed below it. Click **Advanced** to show them. The schedule is on the right, with its preview below it. This also applies to **Copy**, **Move**, **Sync** and **Mount** in the **Browse** tab
+- **The main tabs stay visible**: the job form now opens inside the **Jobs** or **Browse** tab, as it does for a remote, so you can look at another tab and come back to a half-finished job. **Cancel** and **Esc** close the form without saving
+- **Fixed: schedule presets always in English**: the names in the **Preset** list, such as **Hourly** and **Daily**, now appear in your language
+
 ## 0.9.56 — Cleaner File Filter Field
 
 - **No extra text in a job's file filter** ([#31](https://github.com/gavindi/MtSync/issues/31)): clicking the empty **File Include Filters** field no longer shows **All files** where you type. Leaving the field blank still includes all files

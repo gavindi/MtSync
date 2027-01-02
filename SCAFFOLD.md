@@ -111,7 +111,7 @@ frame and did not update on `NewIcon` alone.
 - Request/Response pattern with `request_id` correlation
 
 **Navigation**: `AdwViewStack` + `AdwViewSwitcher` for 5 top-level views (GNOME HIG pattern).
-`AdwNavigationView` is used at window level, where `JobEditView` slides in over the whole window (title bar included), and inside `BackendsView` for list → edit push/pop.
+`AdwNavigationView` is used around the Browse and Jobs tabs, where `JobEditView` slides in below the main title bar, and inside `BackendsView` for list → edit push/pop.
 
 **Async model**: Both `Gio::Subprocess::communicate_utf8_async()` and
 `soup_session_send_and_read_async()` dispatch on GLib main loop = GTK thread. No manual
